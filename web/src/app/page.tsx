@@ -29,7 +29,11 @@ import {
   pythonProducedEvidenceEnvelope,
   pythonProducedEvents,
 } from "../lib/schemas/fixtures";
-import type { FeedRequestV1, RunBundleV1 } from "../lib/schemas/forge";
+import {
+  FeedRequestV1Schema,
+  type FeedRequestV1,
+  type RunBundleV1,
+} from "../lib/schemas/forge";
 import {
   acceptEvent,
   changeTab,
@@ -42,8 +46,14 @@ import {
   type RequestedSelection,
   type VerifiedRunState,
 } from "../lib/run-store/reducer";
+import {
+  verifyStatelessRun,
+  type StatelessRunResponse,
+} from "../lib/run-store/stateless-run";
 
 const REFERENCE_RUN_ID = pythonProducedEvents[0].run_id;
+const REFERENCE_DOWNLOAD = "/reference/seed-33-forge-bundle.zip";
+const STATELESS_FORGE = process.env.NEXT_PUBLIC_STATELESS_FORGE === "1";
 
 function emptyState(runId: string = REFERENCE_RUN_ID): VerifiedRunState {
   return createVerifiedRunState({ runId, cueMapVersion: 1 });
@@ -104,6 +114,7 @@ interface UrlRequest {
   readonly runId: string | null;
   readonly tab: FieldBookTab | null;
   readonly selection: RequestedSelection;
+  readonly feedRequest: FeedRequestV1 | null;
 }
 
 function parseUrlRequest(url: URL): UrlRequest {
@@ -111,9 +122,16 @@ function parseUrlRequest(url: URL): UrlRequest {
   const tab = FIELD_TABS.find((candidate) => candidate === tabValue) ?? null;
   const shellValue = Number(url.searchParams.get("shell"));
   const focusValue = url.searchParams.get("focus");
+  const feedSeed = url.searchParams.get("feed_seed");
+  const feedStrategy = url.searchParams.get("feed_strategy");
+  const parsedFeed = FeedRequestV1Schema.safeParse({
+    seed: feedSeed === null ? null : Number(feedSeed),
+    narrative_focus: feedStrategy,
+  });
   return {
     runId: url.searchParams.get("run"),
     tab,
+    feedRequest: parsedFeed.success ? parsedFeed.data : null,
     selection: {
       eventId: url.searchParams.get("event"),
       creatureId: url.searchParams.get("creature"),
@@ -129,9 +147,13 @@ function applyUrlRequest(state: VerifiedRunState, request: UrlRequest): Verified
   return request.tab ? changeTab(selected, request.tab) : selected;
 }
 
-function writeUrlState(state: VerifiedRunState): void {
+function writeUrlState(state: VerifiedRunState, feedRequest: FeedRequestV1 | null): void {
   const url = new URL(window.location.pathname, window.location.origin);
   url.searchParams.set("run", state.runId);
+  if (feedRequest) {
+    url.searchParams.set("feed_seed", String(feedRequest.seed));
+    url.searchParams.set("feed_strategy", feedRequest.narrative_focus);
+  }
   const selection = state.selection;
   if (selection.eventId) url.searchParams.set("event", selection.eventId);
   if (selection.creatureId) url.searchParams.set("creature", selection.creatureId);
@@ -148,6 +170,8 @@ export default function ForgeInstrumentShell() {
   const [mode, setMode] = useState<InstrumentMode>("REPLAY");
   const [feedError, setFeedError] = useState<string | null>(null);
   const [rejectedRaw, setRejectedRaw] = useState<unknown>(null);
+  const [activeRequest, setActiveRequest] = useState<FeedRequestV1 | null>(null);
+  const [downloadHref, setDownloadHref] = useState<string | null>(REFERENCE_DOWNLOAD);
   const [mediaBus, setMediaBus] = useState(() => createMediaBus({
     runId: REFERENCE_RUN_ID,
     worldChecksum: pythonProducedBundle.replay_checksum,
@@ -161,6 +185,8 @@ export default function ForgeInstrumentShell() {
     setMode("REPLAY");
     setFeedError(null);
     setRejectedRaw(null);
+    setActiveRequest(null);
+    setDownloadHref(REFERENCE_DOWNLOAD);
     setEvidence(referenceEvidence);
     const verified = await buildReferenceState(requested);
     if (generation === generationRef.current) setState(verified);
@@ -237,6 +263,7 @@ export default function ForgeInstrumentShell() {
             return;
           }
           setEvidence(liveEnvelope.corpus);
+          setDownloadHref(`/api/runs/${runId}/bundle?download=1`);
           setMode("LIVE_PLAYBACK");
           return;
         }
@@ -251,9 +278,45 @@ export default function ForgeInstrumentShell() {
     }
   };
 
-  const startFeed = async (request: FeedRequestV1) => {
+  const startStatelessFeed = async (request: FeedRequestV1, requested: UrlRequest | null = null) => {
+    const generation = ++generationRef.current;
     setFeedError(null);
     setRejectedRaw(null);
+    setActiveRequest(request);
+    setDownloadHref(null);
+    setMode("LIVE_COMPUTING");
+    try {
+      const sealed = await responseJson<StatelessRunResponse>(await fetch("/api/forge_runtime", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(request),
+      }));
+      const verified = await verifyStatelessRun(sealed);
+      if (generation !== generationRef.current) return;
+      const next = requested ? applyUrlRequest(verified.state, requested) : verified.state;
+      setState(next);
+      setEvidence(verified.evidence);
+      setActiveRequest(verified.request);
+      setDownloadHref(verified.downloadHref);
+      setMode("LIVE_PLAYBACK");
+    } catch (error) {
+      if (generation !== generationRef.current) return;
+      const message = error instanceof Error ? error.message : "visitor feed could not seal";
+      setState((current) => rejectRun(current, message));
+      setMode("DECLINED");
+      setFeedError(message);
+    }
+  };
+
+  const startFeed = async (request: FeedRequestV1) => {
+    if (STATELESS_FORGE) {
+      await startStatelessFeed(request);
+      return;
+    }
+    setFeedError(null);
+    setRejectedRaw(null);
+    setActiveRequest(request);
+    setDownloadHref(null);
     sessionRef.current ??= window.crypto.randomUUID();
     try {
       const started = await responseJson<{ run_id: string }>(await fetch("/api/runs", {
@@ -277,6 +340,14 @@ export default function ForgeInstrumentShell() {
   };
 
   const launchCounterfactual = async (request: CounterfactualRequest): Promise<string> => {
+    if (STATELESS_FORGE) {
+      const sealed = await responseJson<StatelessRunResponse>(await fetch("/api/forge_runtime", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(request),
+      }));
+      return (await verifyStatelessRun(sealed)).state.runId;
+    }
     sessionRef.current ??= window.crypto.randomUUID();
     const response = await fetch("/api/runs", {
       method: "POST",
@@ -293,6 +364,10 @@ export default function ForgeInstrumentShell() {
     const requested = parseUrlRequest(new URL(window.location.href));
     const linked = requested.runId;
     if (linked && linked !== REFERENCE_RUN_ID && /^sha256:[0-9a-f]{64}$/.test(linked)) {
+      if (STATELESS_FORGE && requested.feedRequest) {
+        void startStatelessFeed(requested.feedRequest, requested);
+        return () => { generationRef.current += 1; };
+      }
       const generation = ++generationRef.current;
       const next = emptyState(linked);
       setState(next);
@@ -309,8 +384,10 @@ export default function ForgeInstrumentShell() {
   }, []);
 
   useEffect(() => {
-    if (state.lifecycle === "SEALED") writeUrlState(state);
-  }, [state]);
+    if (state.lifecycle === "SEALED" && (mode === "REPLAY" || mode === "LIVE_PLAYBACK")) {
+      writeUrlState(state, activeRequest);
+    }
+  }, [activeRequest, mode, state]);
 
   useEffect(() => {
     setMediaBus((current) => {
@@ -385,9 +462,10 @@ export default function ForgeInstrumentShell() {
           <pre>{JSON.stringify(rejectedRaw, null, 2)}</pre>
         </details>
       ) : null}
-      {state.lifecycle === "SEALED" && mode !== "DECLINED" ? (
+      {state.lifecycle === "SEALED" && downloadHref
+          && (mode === "REPLAY" || mode === "LIVE_PLAYBACK") ? (
         <div className="post-proof">
-          <a className="bundle-download" href={`/api/runs/${state.runId}/bundle?download=1`}>
+          <a className="bundle-download" href={downloadHref}>
             Download verified bundle
           </a>
           <ResearchWalkthroughLink state={state} evidence={evidence} />
