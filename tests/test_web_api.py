@@ -1,13 +1,19 @@
 import json
 import threading
+import tomllib
 import unittest
 import urllib.request
 from http.server import HTTPServer
+from pathlib import Path
 
 from api.forge_runtime import handler
 
 
 class WebApiTests(unittest.TestCase):
+    def test_vercel_entrypoint_targets_the_stateless_handler(self):
+        pyproject = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
+        self.assertEqual(pyproject["tool"]["vercel"]["entrypoint"], "api.forge_runtime:handler")
+
     @classmethod
     def setUpClass(cls):
         cls.server = HTTPServer(("127.0.0.1", 0), handler)
