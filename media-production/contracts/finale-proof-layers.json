@@ -1,0 +1,10 @@
+{
+  "schema": "living_ancestral_forge_finale_proof_registry/v1",
+  "layers": [
+    { "schema": "living_ancestral_forge_finale_proof_layer/v1", "layer_id": "manifest-seal", "proof": "manifest", "flora_layer_id": "flora-seal-crown", "orchestral_layer_id": "orchestra-seal-bell", "withheld_state": "LAYER_WITHHELD", "released_state": "LAYER_RELEASED", "candidate_specific": false },
+    { "schema": "living_ancestral_forge_finale_proof_layer/v1", "layer_id": "receipt-chain", "proof": "receipt_event_chain", "flora_layer_id": "flora-chain-vine", "orchestral_layer_id": "orchestra-chain-ostinato", "withheld_state": "LAYER_WITHHELD", "released_state": "LAYER_RELEASED", "candidate_specific": false },
+    { "schema": "living_ancestral_forge_finale_proof_layer/v1", "layer_id": "source-closure", "proof": "source_closure", "flora_layer_id": "flora-source-root", "orchestral_layer_id": "orchestra-source-bass", "withheld_state": "LAYER_WITHHELD", "released_state": "LAYER_RELEASED", "candidate_specific": false },
+    { "schema": "living_ancestral_forge_finale_proof_layer/v1", "layer_id": "cue-closure", "proof": "cue_closure", "flora_layer_id": "flora-cue-bloom", "orchestral_layer_id": "orchestra-cue-choir", "withheld_state": "LAYER_WITHHELD", "released_state": "LAYER_RELEASED", "candidate_specific": false },
+    { "schema": "living_ancestral_forge_finale_proof_layer/v1", "layer_id": "replay-closure", "proof": "replay", "flora_layer_id": "flora-replay-field", "orchestral_layer_id": "orchestra-replay-tutti", "withheld_state": "LAYER_WITHHELD", "released_state": "LAYER_RELEASED", "candidate_specific": false }
+  ]
+}

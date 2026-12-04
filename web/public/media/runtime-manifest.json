@@ -1,0 +1,39 @@
+{
+  "schema": "living_ancestral_forge_runtime_media/v1",
+  "initial_preloads": [
+    "cabinet-wakes"
+  ],
+  "assets": [
+    {
+      "cue_id": "cabinet-wakes",
+      "event_type": "run.opened",
+      "accessible_event_text": "The nursery cabinet opens, the hidden 33 seed locks into place, and a three-eyed hare-moth wakes with four vellum wings.",
+      "loading": "lazy",
+      "variants": [
+        {
+          "path": "media/cabinet-wakes/atlas.webp",
+          "codec": "webp-atlas",
+          "columns": 6,
+          "rows": 8,
+          "frame_width": 866,
+          "frame_height": 577
+        }
+      ],
+      "hero_film": {
+        "path": "media/cabinet-wakes/hero-awakening-three-eye-v1.mp4",
+        "codec": "h264",
+        "poster": "media/cabinet-wakes/hero-awakening-three-eye-poster-v1.webp",
+        "receipt": "media-production/presentation-receipts/cabinet-wakes-hero-film-v1.json",
+        "presentation_only": true,
+        "evidence_authority": false
+      },
+      "poster": "media/cabinet-wakes/poster.webp",
+      "reduced_stills": [
+        "media/cabinet-wakes/still-beginning.webp",
+        "media/cabinet-wakes/still-seed-etched.webp",
+        "media/cabinet-wakes/still-end.webp"
+      ],
+      "proof_layers": []
+    }
+  ]
+}

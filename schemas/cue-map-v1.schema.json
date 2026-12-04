@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CueMapV1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "ancestral_program_forge_cue_map/v1"
+    },
+    "cue_map_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "entries": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "run.opened",
+          "task.declared",
+          "parents.loaded",
+          "child.bred",
+          "children.ranked",
+          "rollback.snapshot_captured",
+          "public.case_started",
+          "public.case_passed",
+          "public.case_failed",
+          "public.suite.passed",
+          "public.suite.failed",
+          "hidden.access_consumed",
+          "hidden.suite.passed",
+          "hidden.suite.failed",
+          "rollback.restored",
+          "admission.prepared",
+          "admission.committed",
+          "admission.aborted",
+          "lineage.edge_created",
+          "prior.verified_updated",
+          "manifest.sealed"
+        ]
+      },
+      "required": [
+        "run.opened",
+        "task.declared",
+        "parents.loaded",
+        "child.bred",
+        "children.ranked",
+        "rollback.snapshot_captured",
+        "public.case_started",
+        "public.case_passed",
+        "public.case_failed",
+        "public.suite.passed",
+        "public.suite.failed",
+        "hidden.access_consumed",
+        "hidden.suite.passed",
+        "hidden.suite.failed",
+        "rollback.restored",
+        "admission.prepared",
+        "admission.committed",
+        "admission.aborted",
+        "lineage.edge_created",
+        "prior.verified_updated",
+        "manifest.sealed"
+      ],
+      "additionalProperties": {
+        "$ref": "#/$defs/entry"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "cue_map_version",
+    "entries"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "properties": {
+        "accessible_sentence": {
+          "type": "string",
+          "pattern": "[^\\u0009-\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "world_effect": {
+          "type": "string",
+          "pattern": "[^\\u0009-\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "evidence_view": {
+          "type": "string",
+          "pattern": "[^\\u0009-\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "fallback": {
+          "type": "string",
+          "pattern": "[^\\u0009-\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+        },
+        "cue_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "[^\\u0009-\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "accessible_sentence",
+        "world_effect",
+        "evidence_view",
+        "fallback",
+        "cue_id"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

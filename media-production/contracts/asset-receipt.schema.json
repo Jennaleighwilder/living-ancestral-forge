@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wren.example/schemas/living-ancestral-forge-asset-receipt-v1.json",
+  "title": "Living Ancestral Forge authored media receipt v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "contract_id", "cue_map_version", "cue_id", "event_type", "actor", "states", "frame_count", "fps", "safe_cuts", "dope_sheet", "capture", "source_frames", "exports", "licenses", "evidence_mapping"],
+  "properties": {
+    "schema": { "const": "living_ancestral_forge_asset_receipt/v1" },
+    "contract_id": { "$ref": "#/$defs/slug" },
+    "cue_map_version": { "const": 1 },
+    "cue_id": { "$ref": "#/$defs/slug" },
+    "event_type": { "type": "string", "minLength": 1 },
+    "actor": { "enum": ["cabinet", "candidate", "control-twins", "custodian-beetles", "scribe-moth", "hidden-gate-warden", "threadkeeper", "flora-field", "portable-gift"] },
+    "states": { "$ref": "#/$defs/states" },
+    "frame_count": { "type": "integer", "minimum": 3 },
+    "fps": { "type": "number", "exclusiveMinimum": 0, "maximum": 24 },
+    "safe_cuts": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/safeCut" } },
+    "dope_sheet": {
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+      "properties": { "path": { "$ref": "#/$defs/path" }, "sha256": { "$ref": "#/$defs/hash" } }
+    },
+    "capture": { "$ref": "#/$defs/capture" },
+    "source_frames": {
+      "type": "array", "minItems": 3,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["frame", "path", "sha256"],
+        "properties": { "frame": { "type": "integer", "minimum": 0 }, "path": { "$ref": "#/$defs/path" }, "sha256": { "$ref": "#/$defs/hash" } }
+      }
+    },
+    "exports": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["kind", "path", "sha256", "width", "height", "byte_count", "codec", "represented_states"],
+        "properties": {
+          "kind": { "enum": ["motion", "poster", "reduced_still", "proof_layer"] },
+          "path": { "$ref": "#/$defs/path" }, "sha256": { "$ref": "#/$defs/hash" },
+          "width": { "type": "integer", "minimum": 1 }, "height": { "type": "integer", "minimum": 1 },
+          "byte_count": { "type": "integer", "minimum": 1, "maximum": 8388608 },
+          "codec": { "enum": ["webp-atlas", "png-atlas", "webp", "png", "h264", "vp9", "av1"] },
+          "represented_states": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/state" } }
+        }
+      }
+    },
+    "licenses": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["asset", "holder", "terms"],
+        "properties": { "asset": { "type": "string", "minLength": 1 }, "holder": { "type": "string", "minLength": 1 }, "terms": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "evidence_mapping": {
+      "type": "object", "additionalProperties": false, "required": ["event_ids", "evidence_refs"],
+      "properties": {
+        "event_ids": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" } },
+        "evidence_refs": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+      }
+    }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "path": { "type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$" },
+    "state": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]+$" },
+    "states": {
+      "type": "object", "additionalProperties": false, "required": ["beginning", "irreversible", "end"],
+      "properties": { "beginning": { "$ref": "#/$defs/state" }, "irreversible": { "$ref": "#/$defs/state" }, "end": { "$ref": "#/$defs/state" } }
+    },
+    "safeCut": {
+      "type": "object", "additionalProperties": false, "required": ["cut_id", "frame", "state_id"],
+      "properties": { "cut_id": { "$ref": "#/$defs/slug" }, "frame": { "type": "integer", "minimum": 0 }, "state_id": { "$ref": "#/$defs/state" } }
+    },
+    "capture": {
+      "type": "object", "additionalProperties": false, "required": ["method", "camera", "exposure", "lighting"],
+      "properties": {
+        "method": { "enum": ["photographed_practical", "authored_cut_paper"] },
+        "camera": { "type": "string", "minLength": 1 }, "exposure": { "type": "string", "minLength": 1 }, "lighting": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

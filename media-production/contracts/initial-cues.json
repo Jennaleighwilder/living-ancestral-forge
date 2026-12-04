@@ -1,0 +1,248 @@
+{
+  "schema": "living_ancestral_forge_motion_registry/v1",
+  "cue_map_version": 1,
+  "contracts": [
+    {
+      "schema": "living_ancestral_forge_motion_contract/v1",
+      "contract_id": "nursery-waking-cabinet-wakes-cut-paper-v2",
+      "purpose": "nursery_waking",
+      "cue_map_version": 1,
+      "cue_id": "cabinet-wakes",
+      "event_type": "run.opened",
+      "actor": "cabinet",
+      "states": { "beginning": "CABINET_ASLEEP", "irreversible": "SEED_ETCHED", "end": "CABINET_AWAKE" },
+      "frame_count": 48,
+      "fps": 12,
+      "safe_cuts": [
+        { "cut_id": "beginning", "frame": 0, "state_id": "CABINET_ASLEEP" },
+        { "cut_id": "seed-etched", "frame": 23, "state_id": "SEED_ETCHED" },
+        { "cut_id": "end", "frame": 47, "state_id": "CABINET_AWAKE" }
+      ],
+      "dope_sheet_path": "dope-sheets/cabinet-wakes.json",
+      "capture": { "method": "authored_cut_paper", "camera": "locked digital copy stand 01", "exposure": "authored fixed paper palette", "lighting": "authored warm key and cool fill layers" },
+      "evidence_mapping": { "evidence_view": "run-receipt", "evidence_refs": ["event:run.opened", "field:seed"] }
+    },
+    {
+      "schema": "living_ancestral_forge_motion_contract/v1",
+      "contract_id": "twin-inspection-ranking-visible",
+      "purpose": "twin_inspection",
+      "cue_map_version": 1,
+      "cue_id": "twin-inspection",
+      "event_type": "children.ranked",
+      "actor": "control-twins",
+      "states": { "beginning": "NURSERY_ACTIVE", "irreversible": "TWINS_MATCHED", "end": "RANKING_VISIBLE" },
+      "frame_count": 48,
+      "fps": 12,
+      "safe_cuts": [
+        { "cut_id": "beginning", "frame": 0, "state_id": "NURSERY_ACTIVE" },
+        { "cut_id": "twins-matched", "frame": 24, "state_id": "TWINS_MATCHED" },
+        { "cut_id": "end", "frame": 47, "state_id": "RANKING_VISIBLE" }
+      ],
+      "dope_sheet_path": "dope-sheets/twin-inspection.json",
+      "capture": { "method": "authored_cut_paper", "camera": "locked copy stand body 01", "exposure": "manual fixed exposure", "lighting": "registered diffuse top light" },
+      "evidence_mapping": { "evidence_view": "candidate-ledger", "evidence_refs": ["event:children.ranked", "field:rank"] }
+    },
+    {
+      "schema": "living_ancestral_forge_motion_contract/v1",
+      "contract_id": "public-approach-case-active",
+      "purpose": "public_approach",
+      "cue_map_version": 1,
+      "cue_id": "public-approach",
+      "event_type": "public.case_started",
+      "actor": "candidate",
+      "states": { "beginning": "RANKING_VISIBLE", "irreversible": "PUBLIC_CHAMBER_ENTERED", "end": "PUBLIC_CASE_ACTIVE" },
+      "frame_count": 48,
+      "fps": 12,
+      "safe_cuts": [
+        { "cut_id": "beginning", "frame": 0, "state_id": "RANKING_VISIBLE" },
+        { "cut_id": "chamber-entered", "frame": 20, "state_id": "PUBLIC_CHAMBER_ENTERED" },
+        { "cut_id": "end", "frame": 47, "state_id": "PUBLIC_CASE_ACTIVE" }
+      ],
+      "dope_sheet_path": "dope-sheets/public-approach.json",
+      "capture": { "method": "authored_cut_paper", "camera": "locked copy stand body 01", "exposure": "manual fixed exposure", "lighting": "registered chamber key" },
+      "evidence_mapping": { "evidence_view": "public-case", "evidence_refs": ["event:public.case_started", "field:case_id"] }
+    },
+    {
+      "schema": "living_ancestral_forge_motion_contract/v1",
+      "contract_id": "public-case-pass-recorded",
+      "purpose": "case_pass",
+      "cue_map_version": 1,
+      "cue_id": "public-case-pass",
+      "event_type": "public.case_passed",
+      "actor": "candidate",
+      "states": { "beginning": "PUBLIC_CASE_ACTIVE", "irreversible": "PUBLIC_MARK_LIT", "end": "PUBLIC_CASE_RECORDED" },
+      "frame_count": 36,
+      "fps": 12,
+      "safe_cuts": [
+        { "cut_id": "beginning", "frame": 0, "state_id": "PUBLIC_CASE_ACTIVE" },
+        { "cut_id": "mark-lit", "frame": 17, "state_id": "PUBLIC_MARK_LIT" },
+        { "cut_id": "end", "frame": 35, "state_id": "PUBLIC_CASE_RECORDED" }
+      ],
+      "dope_sheet_path": "dope-sheets/public-case-pass.json",
+      "capture": { "method": "photographed_practical", "camera": "locked macro body 02", "exposure": "manual fixed exposure", "lighting": "registered amber practical" },
+      "evidence_mapping": { "evidence_view": "public-case", "evidence_refs": ["event:public.case_passed", "field:expected", "field:actual"] }
+    },
+    {
+      "schema": "living_ancestral_forge_motion_contract/v1",
+      "contract_id": "scar-applied-archived",
+      "purpose": "scar",
+      "cue_map_version": 1,
+      "cue_id": "scar-applied",
+      "event_type": "public.case_failed",
+      "actor": "candidate",
+      "states": { "beginning": "PUBLIC_CASE_ACTIVE", "irreversible": "SCAR_APPLIED", "end": "SCAR_ARCHIVED" },
+      "frame_count": 36,
+      "fps": 12,
+      "safe_cuts": [
+        { "cut_id": "beginning", "frame": 0, "state_id": "PUBLIC_CASE_ACTIVE" },
+        { "cut_id": "scar-applied", "frame": 17, "state_id": "SCAR_APPLIED" },
+        { "cut_id": "end", "frame": 35, "state_id": "SCAR_ARCHIVED" }
+      ],
+      "dope_sheet_path": "dope-sheets/scar-applied.json",
+      "capture": { "method": "photographed_practical", "camera": "locked macro body 02", "exposure": "manual fixed exposure", "lighting": "registered red side light" },
+      "evidence_mapping": { "evidence_view": "public-case", "evidence_refs": ["event:public.case_failed", "field:expected", "field:actual"] }
+    },
+    {
+      "schema": "living_ancestral_forge_motion_contract/v1",
+      "contract_id": "hidden-key-burn-spent",
+      "purpose": "hidden_key_burn",
+      "cue_map_version": 1,
+      "cue_id": "key-burns",
+      "event_type": "hidden.access_consumed",
+      "actor": "hidden-gate-warden",
+      "states": { "beginning": "HIDDEN_GATE_READY", "irreversible": "HIDDEN_KEY_CONSUMED", "end": "HIDDEN_GATE_SPENT" },
+      "frame_count": 48,
+      "fps": 12,
+      "safe_cuts": [
+        { "cut_id": "beginning", "frame": 0, "state_id": "HIDDEN_GATE_READY" },
+        { "cut_id": "key-consumed", "frame": 28, "state_id": "HIDDEN_KEY_CONSUMED" },
+        { "cut_id": "end", "frame": 47, "state_id": "HIDDEN_GATE_SPENT" }
+      ],
+      "dope_sheet_path": "dope-sheets/key-burns.json",
+      "capture": { "method": "photographed_practical", "camera": "locked macro body 02", "exposure": "manual fixed exposure", "lighting": "registered low blue with amber burn practical" },
+      "evidence_mapping": { "evidence_view": "hidden-case", "evidence_refs": ["event:hidden.access_consumed", "field:key_id"] }
+    },
+    {
+      "schema": "living_ancestral_forge_motion_contract/v1",
+      "contract_id": "rollback-restores-chamber",
+      "purpose": "rollback",
+      "cue_map_version": 1,
+      "cue_id": "chamber-restored",
+      "event_type": "rollback.restored",
+      "actor": "custodian-beetles",
+      "states": { "beginning": "ROOM_DISPLACED", "irreversible": "RESTORATION_LOCKED", "end": "ROOM_RESTORED" },
+      "frame_count": 60,
+      "fps": 12,
+      "safe_cuts": [
+        { "cut_id": "beginning", "frame": 0, "state_id": "ROOM_DISPLACED" },
+        { "cut_id": "restoration-locked", "frame": 35, "state_id": "RESTORATION_LOCKED" },
+        { "cut_id": "end", "frame": 59, "state_id": "ROOM_RESTORED" }
+      ],
+      "dope_sheet_path": "dope-sheets/chamber-restored.json",
+      "capture": { "method": "authored_cut_paper", "camera": "locked copy stand body 01", "exposure": "manual fixed exposure", "lighting": "registered neutral restoration light" },
+      "evidence_mapping": { "evidence_view": "rollback-proof", "evidence_refs": ["event:rollback.restored", "field:before_sha256", "field:after_sha256"] }
+    },
+    {
+      "schema": "living_ancestral_forge_motion_contract/v1",
+      "contract_id": "admission-prepared-page-unsealed",
+      "purpose": "admission_prepared",
+      "cue_map_version": 1,
+      "cue_id": "scribe-arrives",
+      "event_type": "admission.prepared",
+      "actor": "scribe-moth",
+      "states": { "beginning": "ADMISSION_QUEUE", "irreversible": "RECEIPT_PREPARED", "end": "PAGE_UNSEALED" },
+      "frame_count": 48,
+      "fps": 12,
+      "safe_cuts": [
+        { "cut_id": "beginning", "frame": 0, "state_id": "ADMISSION_QUEUE" },
+        { "cut_id": "receipt-prepared", "frame": 27, "state_id": "RECEIPT_PREPARED" },
+        { "cut_id": "end", "frame": 47, "state_id": "PAGE_UNSEALED" }
+      ],
+      "dope_sheet_path": "dope-sheets/admission-prepared.json",
+      "capture": { "method": "authored_cut_paper", "camera": "locked copy stand body 01", "exposure": "manual fixed exposure", "lighting": "registered paper lantern practical" },
+      "evidence_mapping": { "evidence_view": "admission-receipt", "evidence_refs": ["event:admission.prepared", "field:receipt_id"] }
+    },
+    {
+      "schema": "living_ancestral_forge_motion_contract/v1",
+      "contract_id": "admission-aborted-page-blackened",
+      "purpose": "admission_aborted",
+      "cue_map_version": 1,
+      "cue_id": "admission-aborted-page",
+      "event_type": "admission.aborted",
+      "actor": "scribe-moth",
+      "states": { "beginning": "PAGE_UNSEALED", "irreversible": "PAGE_BLACKENED", "end": "ADMISSION_ABORTED" },
+      "frame_count": 48,
+      "fps": 12,
+      "safe_cuts": [
+        { "cut_id": "beginning", "frame": 0, "state_id": "PAGE_UNSEALED" },
+        { "cut_id": "page-blackened", "frame": 24, "state_id": "PAGE_BLACKENED" },
+        { "cut_id": "end", "frame": 47, "state_id": "ADMISSION_ABORTED" }
+      ],
+      "dope_sheet_path": "dope-sheets/admission-aborted.json",
+      "capture": { "method": "authored_cut_paper", "camera": "locked copy stand body 01", "exposure": "manual fixed exposure", "lighting": "registered paper lantern practical" },
+      "evidence_mapping": { "evidence_view": "admission-receipt", "evidence_refs": ["event:admission.aborted", "field:reason"] }
+    },
+    {
+      "schema": "living_ancestral_forge_motion_contract/v1",
+      "contract_id": "admission-committed-lineage-rooted",
+      "purpose": "admission_committed_lineage",
+      "cue_map_version": 1,
+      "cue_id": "root-joins",
+      "event_type": "lineage.edge_created",
+      "actor": "threadkeeper",
+      "states": { "beginning": "PAGE_UNSEALED", "irreversible": "RECEIPT_COMMITTED", "end": "LINEAGE_ROOTED" },
+      "frame_count": 60,
+      "fps": 12,
+      "safe_cuts": [
+        { "cut_id": "beginning", "frame": 0, "state_id": "PAGE_UNSEALED" },
+        { "cut_id": "receipt-committed", "frame": 29, "state_id": "RECEIPT_COMMITTED" },
+        { "cut_id": "end", "frame": 59, "state_id": "LINEAGE_ROOTED" }
+      ],
+      "dope_sheet_path": "dope-sheets/lineage-rooted.json",
+      "capture": { "method": "authored_cut_paper", "camera": "locked copy stand body 01", "exposure": "manual fixed exposure", "lighting": "registered gold thread practical" },
+      "evidence_mapping": { "evidence_view": "lineage-proof", "evidence_refs": ["event:lineage.edge_created", "field:parent_ids", "field:child_id"] }
+    },
+    {
+      "schema": "living_ancestral_forge_motion_contract/v1",
+      "contract_id": "flora-field-portable-gift",
+      "purpose": "flora_portable_gift",
+      "cue_map_version": 1,
+      "cue_id": "portable-gift-assembly",
+      "event_type": "manifest.sealed",
+      "actor": "flora-field",
+      "states": { "beginning": "MANIFEST_SEALED", "irreversible": "GIFT_ASSEMBLING", "end": "GIFT_VERIFIED" },
+      "frame_count": 96,
+      "fps": 12,
+      "safe_cuts": [
+        { "cut_id": "beginning", "frame": 0, "state_id": "MANIFEST_SEALED" },
+        { "cut_id": "germination", "frame": 20, "state_id": "FLORA_GERMINATED" },
+        { "cut_id": "full-field", "frame": 46, "state_id": "FLORA_FIELD" },
+        { "cut_id": "artifact-assembly", "frame": 71, "state_id": "GIFT_ASSEMBLING" },
+        { "cut_id": "completed-gift", "frame": 95, "state_id": "GIFT_VERIFIED" }
+      ],
+      "dope_sheet_path": "dope-sheets/portable-gift-assembly.json",
+      "capture": { "method": "photographed_practical", "camera": "locked overhead body 01", "exposure": "manual fixed exposure", "lighting": "registered daylight-to-gold progression" },
+      "evidence_mapping": { "evidence_view": "manifest-proof", "evidence_refs": ["event:manifest.sealed", "field:manifest_sha256"] }
+    },
+    {
+      "schema": "living_ancestral_forge_motion_contract/v1",
+      "contract_id": "inherited-memory-prior-visible",
+      "purpose": "inherited_memory",
+      "cue_map_version": 1,
+      "cue_id": "inherited-memory",
+      "event_type": "prior.verified_updated",
+      "actor": "threadkeeper",
+      "states": { "beginning": "LINEAGE_ROOTED", "irreversible": "PRIOR_INHERITED", "end": "NURSERY_PRIOR_VISIBLE" },
+      "frame_count": 48,
+      "fps": 12,
+      "safe_cuts": [
+        { "cut_id": "beginning", "frame": 0, "state_id": "LINEAGE_ROOTED" },
+        { "cut_id": "prior-inherited", "frame": 23, "state_id": "PRIOR_INHERITED" },
+        { "cut_id": "end", "frame": 47, "state_id": "NURSERY_PRIOR_VISIBLE" }
+      ],
+      "dope_sheet_path": "dope-sheets/inherited-memory.json",
+      "capture": { "method": "authored_cut_paper", "camera": "locked copy stand body 01", "exposure": "manual fixed exposure", "lighting": "registered gold root backlight" },
+      "evidence_mapping": { "evidence_view": "prior-proof", "evidence_refs": ["event:prior.verified_updated", "field:priors"] }
+    }
+  ]
+}

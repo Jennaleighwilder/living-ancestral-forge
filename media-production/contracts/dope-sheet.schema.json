@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wren.example/schemas/living-ancestral-forge-dope-sheet-v1.json",
+  "title": "Living Ancestral Forge frame-complete dope sheet v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "production_status",
+    "contract_id",
+    "cue_id",
+    "event_type",
+    "actor",
+    "frame_count",
+    "fps",
+    "capture",
+    "safe_cuts",
+    "source_frame_directory",
+    "references",
+    "identity_checklist",
+    "evidence_mapping",
+    "frame_actions"
+  ],
+  "properties": {
+    "schema": { "const": "living_ancestral_forge_dope_sheet/v1" },
+    "production_status": { "enum": ["AWAITING_PRACTICAL_CAPTURE", "AWAITING_SOURCE_FRAME_AUTHORING", "CAPTURED_PENDING_REVIEW", "ACCEPTED"] },
+    "contract_id": { "$ref": "#/$defs/slug" },
+    "cue_id": { "$ref": "#/$defs/slug" },
+    "event_type": { "type": "string", "minLength": 1 },
+    "actor": { "enum": ["cabinet", "candidate", "control-twins", "custodian-beetles", "scribe-moth", "hidden-gate-warden", "threadkeeper", "flora-field", "portable-gift"] },
+    "frame_count": { "type": "integer", "minimum": 3 },
+    "fps": { "type": "number", "exclusiveMinimum": 0, "maximum": 24 },
+    "capture": { "$ref": "#/$defs/capture" },
+    "safe_cuts": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/safeCut" } },
+    "source_frame_directory": { "$ref": "#/$defs/path" },
+    "references": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["reference_id", "role", "path", "sha256", "status", "note"],
+        "properties": {
+          "reference_id": { "$ref": "#/$defs/slug" },
+          "role": { "$ref": "#/$defs/slug" },
+          "path": { "$ref": "#/$defs/path" },
+          "sha256": { "$ref": "#/$defs/hash" },
+          "status": { "const": "PREVISUAL_ONLY" },
+          "note": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "identity_checklist": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "evidence_mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_view", "evidence_refs"],
+      "properties": {
+        "evidence_view": { "$ref": "#/$defs/slug" },
+        "evidence_refs": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "frame_actions": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["frame", "event_phase", "state_id", "pose", "action"],
+        "properties": {
+          "frame": { "type": "integer", "minimum": 0 },
+          "event_phase": { "enum": ["beginning", "transition", "irreversible", "end"] },
+          "state_id": { "$ref": "#/$defs/state" },
+          "pose": { "type": "string", "minLength": 1 },
+          "action": { "type": "string", "minLength": 1 },
+          "safe_cut_id": { "$ref": "#/$defs/slug" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "path": { "type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$" },
+    "state": {
+      "enum": [
+        "CABINET_ASLEEP", "SEED_ETCHED", "CABINET_AWAKE", "NURSERY_ACTIVE", "TWINS_MATCHED", "RANKING_VISIBLE",
+        "PUBLIC_CHAMBER_ENTERED", "PUBLIC_CASE_ACTIVE", "PUBLIC_MARK_LIT", "PUBLIC_CASE_RECORDED", "SCAR_APPLIED", "SCAR_ARCHIVED",
+        "HIDDEN_GATE_READY", "HIDDEN_KEY_CONSUMED", "HIDDEN_GATE_SPENT", "ROOM_DISPLACED", "RESTORATION_LOCKED", "ROOM_RESTORED",
+        "ADMISSION_QUEUE", "RECEIPT_PREPARED", "PAGE_UNSEALED", "PAGE_BLACKENED", "ADMISSION_ABORTED", "RECEIPT_COMMITTED",
+        "LINEAGE_ROOTED", "MANIFEST_SEALED", "FLORA_GERMINATED", "FLORA_FIELD", "GIFT_ASSEMBLING", "GIFT_VERIFIED",
+        "PRIOR_INHERITED", "NURSERY_PRIOR_VISIBLE", "LAYER_WITHHELD", "LAYER_RELEASED"
+      ]
+    },
+    "safeCut": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cut_id", "frame", "state_id"],
+      "properties": {
+        "cut_id": { "$ref": "#/$defs/slug" },
+        "frame": { "type": "integer", "minimum": 0 },
+        "state_id": { "$ref": "#/$defs/state" }
+      }
+    },
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "camera", "exposure", "lighting"],
+      "properties": {
+        "method": { "enum": ["photographed_practical", "authored_cut_paper"] },
+        "camera": { "type": "string", "minLength": 1 },
+        "exposure": { "type": "string", "minLength": 1 },
+        "lighting": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

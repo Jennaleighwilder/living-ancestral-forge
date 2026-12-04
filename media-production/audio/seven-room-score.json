@@ -1,0 +1,258 @@
+{
+  "schema": "living_ancestral_forge_score_registry/v1",
+  "title": "The Room Remembers",
+  "tempo_bpm": 72,
+  "meter": "6/8",
+  "launch_audio_status": "AWAITING_APPROVED_MASTERS",
+  "movements": [
+    {
+      "movement_id": "commission-declare",
+      "room_number": 1,
+      "room_name": "Commission",
+      "research_verb": "declare",
+      "allowed_event_types": ["run.opened", "task.declared"],
+      "allowed_cue_ids": ["cabinet-wakes"],
+      "motif_ids": ["seed-pulse-v1"],
+      "entry_condition": "A chain-verified run.opened event names the seed and immutable request digest.",
+      "exit_condition": "task.declared freezes the problem family, candidate budget, public case-set commitment, and stop rule.",
+      "muted_fallback": "State the seed, request digest, declared task, limits, and stop rule in text.",
+      "evidence_refs": ["event:run.opened", "event:task.declared", "view:task-limits"],
+      "asset_status": "TIMING_ONLY",
+      "timing_watermark": "TEMPORARY TIMING GUIDE — NOT A LAUNCH MASTER",
+      "stems": ["felt-piano-seed", "relay-pulse", "sleeping-room-breath"],
+      "one_shots": ["cabinet-wake-click"],
+      "accent_routes": [
+        { "event_type": "run.opened", "asset_id": "cabinet-wake-click", "asset_kind": "one_shot" },
+        { "event_type": "task.declared", "asset_id": "relay-pulse", "asset_kind": "stem" }
+      ],
+      "song_brief": {
+        "research_action": "Declare one bounded experiment: name the seed, freeze the request digest, case-set commitment, candidate budget, and stop rule before anything is allowed to breed.",
+        "emotional_turn": "A dark cabinet hears a knock, recognizes a lawful offering, and wakes without yet promising success.",
+        "lyric_imagery": ["a seed placed in a brass mouth", "a breath behind cabinet glass", "a rule etched before the first footstep"],
+        "evidence_permitted": ["the request was hashed and fixed", "the seed and ranking lens were declared", "the experiment is bounded by a recorded stop rule"],
+        "withheld_claims": ["do not claim a winner exists", "do not sing any hidden fixture value", "do not imply the declared task has already passed"],
+        "inherited_motifs": [],
+        "stem_deliverables": ["full room master", "seed pulse stem", "cabinet wake one-shot", "muted text-state timing map"],
+        "handoff": "End on two mirrored unanswered notes that the Twin Nursery can inherit as matched source material."
+      },
+      "finale_returns": [],
+      "proof_layers": []
+    },
+    {
+      "movement_id": "twin-nursery-match",
+      "room_number": 2,
+      "room_name": "Twin Nursery",
+      "research_verb": "match",
+      "allowed_event_types": ["parents.loaded", "child.bred", "children.ranked"],
+      "allowed_cue_ids": ["twin-inspection"],
+      "motif_ids": ["child-five-v1", "twin-mirror-v1"],
+      "entry_condition": "Recorded parents and a declared task exist for the same run.",
+      "exit_condition": "All candidates have immutable child, source, lineage, family, and ranking records.",
+      "muted_fallback": "List parents, candidates, mutation families, and verified procession order.",
+      "evidence_refs": ["event:parents.loaded", "event:child.bred", "event:children.ranked"],
+      "asset_status": "TIMING_ONLY",
+      "timing_watermark": "TEMPORARY TIMING GUIDE — NOT A LAUNCH MASTER",
+      "stems": ["mirrored-celesta", "paired-bowed-glass", "five-note-child"],
+      "one_shots": ["candidate-emergence"],
+      "accent_routes": [
+        { "event_type": "child.bred", "asset_id": "candidate-emergence", "asset_kind": "one_shot" },
+        { "event_type": "children.ranked", "asset_id": "mirrored-celesta", "asset_kind": "stem" }
+      ],
+      "song_brief": {
+        "research_action": "Breed candidates from the same recorded parents, preserve each mutation-family signature, and let fixed, random, and lineage ranking change order without changing source material.",
+        "emotional_turn": "One source becomes many possible children; tenderness is held inside strict matched controls.",
+        "lyric_imagery": ["two cradles cut from one page", "bone-white wings under glass", "five small notes learning different names"],
+        "evidence_permitted": ["each child has recorded parents and hashes", "mutation-family anatomy remains stable", "ranking order changes while source identity remains matched"],
+        "withheld_claims": ["do not call any candidate GOLD", "do not imply ranking is hidden verification", "do not treat a child as autonomous or alive"],
+        "inherited_motifs": ["seed-pulse-v1"],
+        "stem_deliverables": ["full room master", "five-note birth motif", "mirrored control stem", "one emergence accent per child"],
+        "handoff": "Leave the five-note child motif incomplete so the Public Corridor can mark what each threshold actually did."
+      },
+      "finale_returns": [],
+      "proof_layers": []
+    },
+    {
+      "movement_id": "public-corridor-test",
+      "room_number": 3,
+      "room_name": "Public Corridor",
+      "research_verb": "test",
+      "allowed_event_types": ["public.case_started", "public.case_passed", "public.case_failed", "public.suite.passed", "public.suite.failed"],
+      "allowed_cue_ids": ["public-approach", "public-case-pass", "scar-applied"],
+      "motif_ids": ["threshold-mark-v1", "scar-detune-v1"],
+      "entry_condition": "A ranked candidate enters a declared public case.",
+      "exit_condition": "Every public case has a recorded actual, expected value, and terminal suite result.",
+      "muted_fallback": "Announce each public case start, pass, or failure and preserve the visible expected/actual evidence.",
+      "evidence_refs": ["event:public.case_started", "event:public.case_passed", "event:public.case_failed", "view:public-case"],
+      "asset_status": "TIMING_ONLY",
+      "timing_watermark": "TEMPORARY TIMING GUIDE — NOT A LAUNCH MASTER",
+      "stems": ["tactile-threshold-rhythm", "pass-mark", "scar-detune"],
+      "one_shots": ["public-pass", "public-fail-char"],
+      "accent_routes": [
+        { "event_type": "public.case_passed", "asset_id": "public-pass", "asset_kind": "one_shot" },
+        { "event_type": "public.case_failed", "asset_id": "public-fail-char", "asset_kind": "one_shot" },
+        { "event_type": "public.suite.passed", "asset_id": "pass-mark", "asset_kind": "stem" },
+        { "event_type": "public.suite.failed", "asset_id": "scar-detune", "asset_kind": "stem" }
+      ],
+      "song_brief": {
+        "research_action": "Walk one candidate through each visible threshold, sound a mark only from the recorded expected/actual result, and keep a failed mechanism as permanent SCAR evidence.",
+        "emotional_turn": "Curiosity becomes consequence: the corridor answers each attempt without cruelty and without erasing failure.",
+        "lyric_imagery": ["small feet crossing lit thresholds", "a charcoal notch that stays", "doors that answer in public"],
+        "evidence_permitted": ["public expected and actual results are visible", "SCAR records a failed mechanism", "a passed public suite may approach the one-use gate"],
+        "withheld_claims": ["do not reveal hidden cases", "do not equate public success with GOLD", "do not describe SCAR as death or punishment"],
+        "inherited_motifs": ["child-five-v1", "twin-mirror-v1"],
+        "stem_deliverables": ["full room master", "case pulse bed", "pass one-shot", "SCAR detune/remove-one-note one-shot"],
+        "handoff": "A public pass ends on withheld harmony; a public failure closes into the archive route without sounding a hidden key."
+      },
+      "finale_returns": [],
+      "proof_layers": []
+    },
+    {
+      "movement_id": "hidden-gate-generalize",
+      "room_number": 4,
+      "room_name": "One-use Hidden Gate",
+      "research_verb": "generalize",
+      "allowed_event_types": ["hidden.access_consumed", "hidden.suite.passed", "hidden.suite.failed"],
+      "allowed_cue_ids": ["key-burns"],
+      "motif_ids": ["key-burn-v1", "withheld-harmony-v1"],
+      "entry_condition": "The candidate has a verified public-suite pass and one unconsumed trial key.",
+      "exit_condition": "Access count is exactly one and only aggregate hidden-suite status is allowed to shape the score.",
+      "muted_fallback": "State the pack commitment, one-use access count, and aggregate result without exposing hidden values.",
+      "evidence_refs": ["event:hidden.access_consumed", "event:hidden.suite.passed", "event:hidden.suite.failed", "view:hidden-case"],
+      "asset_status": "TIMING_ONLY",
+      "timing_watermark": "TEMPORARY TIMING GUIDE — NOT A LAUNCH MASTER",
+      "stems": ["withheld-harmony", "bass-clarinet-gate", "key-burn-gesture"],
+      "one_shots": ["irreversible-key-burn"],
+      "accent_routes": [
+        { "event_type": "hidden.access_consumed", "asset_id": "irreversible-key-burn", "asset_kind": "one_shot" },
+        { "event_type": "hidden.suite.passed", "asset_id": "withheld-harmony", "asset_kind": "stem" },
+        { "event_type": "hidden.suite.failed", "asset_id": "withheld-harmony", "asset_kind": "stem" }
+      ],
+      "song_brief": {
+        "research_action": "Consume one physical key after public success and let only the fixture-pack commitment, pack identity, access count, and aggregate pass/fail record alter the music.",
+        "emotional_turn": "The room holds its breath around an irreversible act; certainty arrives only as an aggregate, never as stolen hidden content.",
+        "lyric_imagery": ["one key becoming ember", "a harmony heard through a sealed wall", "a gate that remembers one crossing"],
+        "evidence_permitted": ["one hidden access was consumed", "the fixture pack and commitment are named", "aggregate passed count, total, status, and reason may be stated"],
+        "withheld_claims": ["never sing active hidden fixture inputs, expected values, actual values, or salt", "do not imply a retry", "do not claim GOLD before committed admission and lineage"],
+        "inherited_motifs": ["child-five-v1", "threshold-mark-v1"],
+        "stem_deliverables": ["full room master", "withheld harmony stem", "key-burn one-shot", "aggregate-pass and aggregate-fail accents"],
+        "handoff": "Let the burned key fall into a beetle-sized silence that begins restoration rather than reversing evaluation."
+      },
+      "finale_returns": [],
+      "proof_layers": []
+    },
+    {
+      "movement_id": "restoration-chamber-restore",
+      "room_number": 5,
+      "room_name": "Restoration Chamber",
+      "research_verb": "restore",
+      "allowed_event_types": ["rollback.snapshot_captured", "rollback.restored"],
+      "allowed_cue_ids": ["chamber-restored"],
+      "motif_ids": ["restoration-fragment-v1", "beetle-percussion-v1"],
+      "entry_condition": "Custodian beetles hold a before-tree snapshot for the current trial.",
+      "exit_condition": "The recorded after hash equals the before hash and restored is true; otherwise the phrase stays unresolved.",
+      "muted_fallback": "Display the before/after hashes and restoration boolean; never describe evaluation as running backward.",
+      "evidence_refs": ["event:rollback.snapshot_captured", "event:rollback.restored", "view:rollback-proof"],
+      "asset_status": "TIMING_ONLY",
+      "timing_watermark": "TEMPORARY TIMING GUIDE — NOT A LAUNCH MASTER",
+      "stems": ["beetle-percussion", "amber-fragments", "authored-reverse-fragment"],
+      "one_shots": ["hash-equality-close"],
+      "accent_routes": [
+        { "event_type": "rollback.snapshot_captured", "asset_id": "beetle-percussion", "asset_kind": "stem" },
+        { "event_type": "rollback.restored", "asset_id": "hash-equality-close", "asset_kind": "one_shot" }
+      ],
+      "song_brief": {
+        "research_action": "Inventory the room, carry displaced fragments, and resolve only when the verified after-tree hash equals the captured before-tree hash.",
+        "emotional_turn": "After the irreversible gate, care appears as exact repair: the world is returned, not the test undone.",
+        "lyric_imagery": ["dark-glass beetles counting splinters", "amber fragments walking home", "two hashes closing like matched wings"],
+        "evidence_permitted": ["a snapshot was captured before the trial", "restoration hash equality may resolve the phrase", "rollback restores the tree and does not reverse evaluation"],
+        "withheld_claims": ["do not claim time ran backward", "do not use the success cadence on hash mismatch", "do not erase the candidate's terminal evidence"],
+        "inherited_motifs": ["key-burn-v1"],
+        "stem_deliverables": ["full room master", "beetle percussion stem", "separately authored reverse fragment", "hash-equality resolution one-shot"],
+        "handoff": "Restored fragments become archival paper rhythm; an unresolved mismatch hands forward silence instead of a false cadence."
+      },
+      "finale_returns": [],
+      "proof_layers": []
+    },
+    {
+      "movement_id": "admission-archive-admit",
+      "room_number": 6,
+      "room_name": "Admission Archive",
+      "research_verb": "admit",
+      "allowed_event_types": ["admission.prepared", "admission.committed", "admission.aborted", "lineage.edge_created", "prior.verified_updated"],
+      "allowed_cue_ids": ["scribe-arrives", "admission-aborted-page", "root-joins", "inherited-memory"],
+      "motif_ids": ["prepared-suspension-v1", "gold-interval-v1", "lineage-inheritance-v1"],
+      "entry_condition": "A terminal outcome receipt has been prepared for storage.",
+      "exit_condition": "COMMITTED resolves the recorded status, ABORTED blackens the page, and GOLD receives a full interval only after a verified lineage edge.",
+      "muted_fallback": "State PREPARED, COMMITTED, or ABORTED and show receipt and lineage evidence independently.",
+      "evidence_refs": ["event:admission.prepared", "event:admission.committed", "event:admission.aborted", "event:lineage.edge_created", "event:prior.verified_updated"],
+      "asset_status": "TIMING_ONLY",
+      "timing_watermark": "TEMPORARY TIMING GUIDE — NOT A LAUNCH MASTER",
+      "stems": ["paper-rhythm", "prepared-suspension", "gold-full-interval", "lineage-counterline"],
+      "one_shots": ["receipt-seal", "page-blacken", "root-join"],
+      "accent_routes": [
+        { "event_type": "admission.prepared", "asset_id": "prepared-suspension", "asset_kind": "stem" },
+        { "event_type": "admission.committed", "asset_id": "receipt-seal", "asset_kind": "one_shot" },
+        { "event_type": "admission.aborted", "asset_id": "page-blacken", "asset_kind": "one_shot" },
+        { "event_type": "lineage.edge_created", "asset_id": "root-join", "asset_kind": "one_shot" },
+        { "event_type": "prior.verified_updated", "asset_id": "lineage-counterline", "asset_kind": "stem" }
+      ],
+      "song_brief": {
+        "research_action": "Suspend on PREPARED, follow the actual storage transaction to COMMITTED or ABORTED, and introduce the gold-root counterline only after the database accepts the lineage edge.",
+        "emotional_turn": "Possibility becomes record. The archive does not reward desire; it sings only what storage and ancestry actually accepted.",
+        "lyric_imagery": ["a moth carrying an unsealed page", "ink blackening at an aborted ledge", "one gold thread entering a living ledger"],
+        "evidence_permitted": ["PREPARED is not yet committed", "COMMITTED or ABORTED is the storage truth", "verified lineage may inherit a transformed motif and update priors"],
+        "withheld_claims": ["do not sound the full GOLD interval from PREPARED alone", "do not root a SCAR outcome", "do not let one candidate borrow another candidate's cadence or lyric claim"],
+        "inherited_motifs": ["child-five-v1", "restoration-fragment-v1"],
+        "stem_deliverables": ["full room master", "paper rhythm stem", "PREPARED suspension", "COMMITTED GOLD interval", "ABORTED cut", "lineage counterline"],
+        "handoff": "The accepted lineage thread rises without full resolution and calls the prior five rooms back in causal order."
+      },
+      "finale_returns": [],
+      "proof_layers": []
+    },
+    {
+      "movement_id": "portable-gift-transfer",
+      "room_number": 7,
+      "room_name": "Portable Gift Forge",
+      "research_verb": "transfer",
+      "allowed_event_types": ["manifest.sealed"],
+      "allowed_cue_ids": ["portable-gift-assembly"],
+      "motif_ids": ["gift-theme-v1", "finale-proof-layers-v1"],
+      "entry_condition": "The manifest is sealed and each of the five machine proof selectors independently reports its layer state.",
+      "exit_condition": "The completed field, artifact gift, and full cadence require manifest, receipt/event chain, source closure, cue closure, and replay proof.",
+      "muted_fallback": "Expose every released or withheld proof layer and retain the downloadable verifiable artifact.",
+      "evidence_refs": ["event:manifest.sealed", "view:manifest-proof", "artifact:replay-state.json"],
+      "asset_status": "TIMING_ONLY",
+      "timing_watermark": "TEMPORARY TIMING GUIDE — NOT A LAUNCH MASTER",
+      "stems": ["full-orchestra-bed", "wordless-choir-texture", "gift-theme", "five-proof-layer-stems"],
+      "one_shots": ["gift-verifier-success"],
+      "accent_routes": [
+        { "event_type": "manifest.sealed", "asset_id": "gift-verifier-success", "asset_kind": "one_shot" }
+      ],
+      "song_brief": {
+        "research_action": "Transfer the sealed specimen as a portable verifiable gift; release one identifiable flora and orchestral layer for each machine-verified final proof and complete only when all five are present.",
+        "emotional_turn": "Everything the rooms honestly earned returns at once: not triumph pasted on top, but recognition assembled from proof into a field of living artwork.",
+        "lyric_imagery": ["a field germinating from authored paper", "six old motifs entering one by one", "a portable artifact folding itself from verified flowers"],
+        "evidence_permitted": ["the manifest, event/receipt chains, source closure, cue closure, and replay checksum can each release a named layer", "a machine-verified visitor gift may complete without rerunning the launch cold-AI evaluation", "the final artifact remains downloadable and independently verifiable"],
+        "withheld_claims": ["do not complete the bloom or cadence with any failed proof", "do not imply generated motion or unapproved artwork custody", "do not let a selected SCAR candidate borrow another child's GOLD identity"],
+        "inherited_motifs": ["seed-pulse-v1", "child-five-v1", "threshold-mark-v1", "key-burn-v1", "restoration-fragment-v1", "gold-interval-v1"],
+        "stem_deliverables": ["full orchestral master", "six independently addressable returning-room motifs", "five independently addressable proof layers", "wordless choir texture", "gift-verifier success one-shot", "muted proof-state timing map"],
+        "handoff": "Resolve the gift theme only at GIFT_VERIFIED, then leave one quiet five-note child motif available for the next system to continue."
+      },
+      "finale_returns": [
+        { "motif_id": "seed-pulse-v1", "origin_movement_id": "commission-declare", "origin_event_types": ["run.opened", "task.declared"], "candidate_specific": false, "identity_fields": [] },
+        { "motif_id": "child-five-v1", "origin_movement_id": "twin-nursery-match", "origin_event_types": ["child.bred"], "candidate_specific": true, "identity_fields": ["event_id", "child_id"] },
+        { "motif_id": "threshold-mark-v1", "origin_movement_id": "public-corridor-test", "origin_event_types": ["public.case_passed", "public.case_failed"], "candidate_specific": true, "identity_fields": ["event_id", "child_id"] },
+        { "motif_id": "key-burn-v1", "origin_movement_id": "hidden-gate-generalize", "origin_event_types": ["hidden.access_consumed"], "candidate_specific": true, "identity_fields": ["event_id", "child_id"] },
+        { "motif_id": "restoration-fragment-v1", "origin_movement_id": "restoration-chamber-restore", "origin_event_types": ["rollback.restored"], "candidate_specific": true, "identity_fields": ["event_id", "child_id"] },
+        { "motif_id": "gold-interval-v1", "origin_movement_id": "admission-archive-admit", "origin_event_types": ["lineage.edge_created"], "candidate_specific": true, "identity_fields": ["event_id", "child_id"] }
+      ],
+      "proof_layers": [
+        { "proof": "manifest", "orchestral_layer_id": "orchestra-seal-bell" },
+        { "proof": "receipt_event_chain", "orchestral_layer_id": "orchestra-chain-ostinato" },
+        { "proof": "source_closure", "orchestral_layer_id": "orchestra-source-bass" },
+        { "proof": "cue_closure", "orchestral_layer_id": "orchestra-cue-choir" },
+        { "proof": "replay", "orchestral_layer_id": "orchestra-replay-tutti" }
+      ]
+    }
+  ]
+}

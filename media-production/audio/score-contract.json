@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wren.example/schemas/living-ancestral-forge-score-v1.json",
+  "title": "Living Ancestral Forge seven-room score contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "title", "tempo_bpm", "meter", "launch_audio_status", "movements"],
+  "properties": {
+    "schema": { "const": "living_ancestral_forge_score_registry/v1" },
+    "title": { "const": "The Room Remembers" },
+    "tempo_bpm": { "type": "number", "minimum": 40, "maximum": 120 },
+    "meter": { "const": "6/8" },
+    "launch_audio_status": { "enum": ["AWAITING_APPROVED_MASTERS", "APPROVED"] },
+    "movements": { "type": "array", "minItems": 7, "maxItems": 7, "items": { "$ref": "#/$defs/movement" } }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "path": { "type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$" },
+    "text": { "type": "string", "minLength": 1 },
+    "texts": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } },
+    "asset": {
+      "type": "object", "additionalProperties": false, "required": ["asset_id", "path", "sha256"],
+      "properties": {
+        "asset_id": { "$ref": "#/$defs/slug" },
+        "path": { "$ref": "#/$defs/path" },
+        "sha256": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "brief": {
+      "type": "object", "additionalProperties": false,
+      "required": ["research_action", "emotional_turn", "lyric_imagery", "evidence_permitted", "withheld_claims", "inherited_motifs", "stem_deliverables", "handoff"],
+      "properties": {
+        "research_action": { "$ref": "#/$defs/text" }, "emotional_turn": { "$ref": "#/$defs/text" },
+        "lyric_imagery": { "$ref": "#/$defs/texts" }, "evidence_permitted": { "$ref": "#/$defs/texts" },
+        "withheld_claims": { "$ref": "#/$defs/texts" }, "inherited_motifs": { "type": "array", "items": { "$ref": "#/$defs/slug" } },
+        "stem_deliverables": { "$ref": "#/$defs/texts" }, "handoff": { "$ref": "#/$defs/text" }
+      }
+    },
+    "return": {
+      "type": "object", "additionalProperties": false,
+      "required": ["motif_id", "origin_movement_id", "origin_event_types", "candidate_specific", "identity_fields"],
+      "properties": {
+        "motif_id": { "$ref": "#/$defs/slug" }, "origin_movement_id": { "$ref": "#/$defs/slug" },
+        "origin_event_types": { "$ref": "#/$defs/texts" }, "candidate_specific": { "type": "boolean" },
+        "identity_fields": { "type": "array", "items": { "enum": ["event_id", "child_id"] } }
+      }
+    },
+    "movement": {
+      "type": "object", "additionalProperties": false,
+      "required": ["movement_id", "room_number", "room_name", "research_verb", "allowed_event_types", "allowed_cue_ids", "motif_ids", "entry_condition", "exit_condition", "muted_fallback", "evidence_refs", "asset_status", "timing_watermark", "stems", "one_shots", "accent_routes", "song_brief", "finale_returns", "proof_layers"],
+      "properties": {
+        "movement_id": { "$ref": "#/$defs/slug" }, "room_number": { "type": "integer", "minimum": 1, "maximum": 7 },
+        "room_name": { "$ref": "#/$defs/text" }, "research_verb": { "enum": ["declare", "match", "test", "generalize", "restore", "admit", "transfer"] },
+        "allowed_event_types": { "$ref": "#/$defs/texts" }, "allowed_cue_ids": { "$ref": "#/$defs/texts" },
+        "motif_ids": { "$ref": "#/$defs/texts" }, "entry_condition": { "$ref": "#/$defs/text" }, "exit_condition": { "$ref": "#/$defs/text" },
+        "muted_fallback": { "$ref": "#/$defs/text" }, "evidence_refs": { "$ref": "#/$defs/texts" },
+        "asset_status": { "enum": ["TIMING_ONLY", "APPROVED_MASTER"] }, "timing_watermark": { "$ref": "#/$defs/text" },
+        "stems": { "$ref": "#/$defs/texts" }, "one_shots": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "accent_routes": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false, "required": ["event_type", "asset_id", "asset_kind"],
+            "properties": {
+              "event_type": { "$ref": "#/$defs/text" },
+              "asset_id": { "$ref": "#/$defs/slug" },
+              "asset_kind": { "enum": ["stem", "one_shot"] }
+            }
+          }
+        },
+        "master_asset": { "$ref": "#/$defs/asset" },
+        "stem_assets": { "type": "array", "items": { "$ref": "#/$defs/asset" } },
+        "one_shot_assets": { "type": "array", "items": { "$ref": "#/$defs/asset" } },
+        "song_brief": { "$ref": "#/$defs/brief" }, "finale_returns": { "type": "array", "items": { "$ref": "#/$defs/return" } },
+        "proof_layers": { "type": "array", "items": { "type": "object" } }
+      }
+    }
+  }
+}

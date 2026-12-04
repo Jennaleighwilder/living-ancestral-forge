@@ -1,0 +1,398 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+import { FieldBook } from "../components/FieldBook";
+import { AudioControls } from "../components/audio/AudioControls";
+import { FeedRitual } from "../components/feed/FeedRitual";
+import { RunStatus, type InstrumentMode } from "../components/feed/RunStatus";
+import { ResearchWalkthroughLink } from "../components/meeting/ResearchWalkthroughLink";
+import { ReplayControls } from "../components/replay/ReplayControls";
+import { referenceEvidence } from "../lib/evidence/reference-evidence";
+import {
+  allowAutoplay,
+  bindMediaBusChecksum,
+  changeMediaBusRun,
+  createMediaBus,
+  muteMediaBus,
+  scheduleEventAccent,
+} from "../lib/audio/media-bus";
+import { roomMovementRegistry } from "../lib/audio/room-movement-registry";
+import { verifyEvidenceSeal } from "../lib/evidence/verify-seal";
+import type {
+  CounterfactualRequest,
+  EvidenceCorpus,
+  SealedEvidenceEnvelope,
+} from "../lib/evidence/types";
+import {
+  pythonProducedBundle,
+  pythonProducedEvidenceEnvelope,
+  pythonProducedEvents,
+} from "../lib/schemas/fixtures";
+import type { FeedRequestV1, RunBundleV1 } from "../lib/schemas/forge";
+import {
+  acceptEvent,
+  changeTab,
+  createVerifiedRunState,
+  rejectRun,
+  resolveRequestedSelection,
+  sealRun,
+  setPresentationCursor,
+  type FieldBookTab,
+  type RequestedSelection,
+  type VerifiedRunState,
+} from "../lib/run-store/reducer";
+
+const REFERENCE_RUN_ID = pythonProducedEvents[0].run_id;
+
+function emptyState(runId: string = REFERENCE_RUN_ID): VerifiedRunState {
+  return createVerifiedRunState({ runId, cueMapVersion: 1 });
+}
+
+function withheldEvidence(runId: string): EvidenceCorpus {
+  return {
+    receipts: [],
+    report: {},
+    claims: {
+      run_id: runId,
+      schema: "ancestral_program_forge_claims/v1",
+      claims: [],
+    },
+    replayState: null,
+    sourceInventory: {},
+    sourceFiles: {},
+    heldoutCommitments: {},
+    heldoutDisclosure: {},
+    traceBatch: [],
+  };
+}
+
+async function buildReferenceState(requested: UrlRequest | null): Promise<VerifiedRunState> {
+  let next = emptyState();
+  for (const event of pythonProducedEvents) next = await acceptEvent(next, event);
+  const verification = await verifyEvidenceSeal(
+    next,
+    pythonProducedBundle,
+    pythonProducedEvidenceEnvelope as unknown as SealedEvidenceEnvelope,
+  );
+  next = sealRun(next, verification);
+  return requested ? applyUrlRequest(next, requested) : next;
+}
+
+async function responseJson<T>(response: Response): Promise<T> {
+  const body = await response.json() as T & { error?: string };
+  if (!response.ok) throw new Error(body.error ?? `request failed with ${response.status}`);
+  return body;
+}
+
+function wait(milliseconds: number): Promise<void> {
+  return new Promise((resolve) => window.setTimeout(resolve, milliseconds));
+}
+
+interface EventPageResponse {
+  readonly events: readonly unknown[];
+  readonly status: "QUEUED" | "COMPUTING" | "SEALED" | "FAILED";
+  readonly cursor: { readonly seq: number; readonly head: string } | null;
+  readonly error?: string;
+  readonly rejectedRaw?: unknown;
+}
+
+const FIELD_TABS: readonly FieldBookTab[] = ["Room", "Trace", "Evidence", "Experiments", "Specimen"];
+const CAUSAL_FOCI = new Set(["Forward", "Reverse", "Lateral", "Recursive"]);
+
+interface UrlRequest {
+  readonly runId: string | null;
+  readonly tab: FieldBookTab | null;
+  readonly selection: RequestedSelection;
+}
+
+function parseUrlRequest(url: URL): UrlRequest {
+  const tabValue = url.searchParams.get("tab");
+  const tab = FIELD_TABS.find((candidate) => candidate === tabValue) ?? null;
+  const shellValue = Number(url.searchParams.get("shell"));
+  const focusValue = url.searchParams.get("focus");
+  return {
+    runId: url.searchParams.get("run"),
+    tab,
+    selection: {
+      eventId: url.searchParams.get("event"),
+      creatureId: url.searchParams.get("creature"),
+      shell: Number.isInteger(shellValue) && shellValue >= 1 && shellValue <= 7 ? shellValue : null,
+      causalFocus: focusValue && CAUSAL_FOCI.has(focusValue) ? focusValue : null,
+      claimId: url.searchParams.get("claim"),
+    },
+  };
+}
+
+function applyUrlRequest(state: VerifiedRunState, request: UrlRequest): VerifiedRunState {
+  const selected = resolveRequestedSelection(state, request.selection);
+  return request.tab ? changeTab(selected, request.tab) : selected;
+}
+
+function writeUrlState(state: VerifiedRunState): void {
+  const url = new URL(window.location.pathname, window.location.origin);
+  url.searchParams.set("run", state.runId);
+  const selection = state.selection;
+  if (selection.eventId) url.searchParams.set("event", selection.eventId);
+  if (selection.creatureId) url.searchParams.set("creature", selection.creatureId);
+  if (selection.shell !== null) url.searchParams.set("shell", String(selection.shell));
+  if (selection.causalFocus) url.searchParams.set("focus", selection.causalFocus);
+  if (selection.claimId) url.searchParams.set("claim", selection.claimId);
+  if (selection.tab !== "Room") url.searchParams.set("tab", selection.tab);
+  window.history.replaceState(null, "", url);
+}
+
+export default function ForgeInstrumentShell() {
+  const [state, setState] = useState<VerifiedRunState>(() => emptyState());
+  const [evidence, setEvidence] = useState<EvidenceCorpus>(referenceEvidence);
+  const [mode, setMode] = useState<InstrumentMode>("REPLAY");
+  const [feedError, setFeedError] = useState<string | null>(null);
+  const [rejectedRaw, setRejectedRaw] = useState<unknown>(null);
+  const [mediaBus, setMediaBus] = useState(() => createMediaBus({
+    runId: REFERENCE_RUN_ID,
+    worldChecksum: pythonProducedBundle.replay_checksum,
+    autoplayAllowed: false,
+  }));
+  const generationRef = useRef(0);
+  const sessionRef = useRef<string | null>(null);
+
+  const showReferenceReplay = async (requested: UrlRequest | null = null) => {
+    const generation = ++generationRef.current;
+    setMode("REPLAY");
+    setFeedError(null);
+    setRejectedRaw(null);
+    setEvidence(referenceEvidence);
+    const verified = await buildReferenceState(requested);
+    if (generation === generationRef.current) setState(verified);
+  };
+
+  const consumeRun = async (
+    runId: string,
+    generation: number,
+    startingState: VerifiedRunState,
+  ) => {
+    let next = startingState;
+    let transientFailures = 0;
+    try {
+      for (;;) {
+        if (generation !== generationRef.current) return;
+        const verifiedHead = next.events.at(-1);
+        const query = verifiedHead
+          ? `?seq=${verifiedHead.seq}&head=${encodeURIComponent(verifiedHead.event_hash)}`
+          : "";
+        let page: EventPageResponse;
+        try {
+          page = await responseJson<EventPageResponse>(
+            await fetch(`/api/runs/${runId}/events${query}`, { cache: "no-store" }),
+          );
+          transientFailures = 0;
+        } catch (error) {
+          transientFailures += 1;
+          if (transientFailures > 3) throw error;
+          await wait(100 * transientFailures);
+          continue;
+        }
+        if (generation !== generationRef.current) return;
+        if (page.status === "QUEUED" || page.status === "COMPUTING") setMode("LIVE_COMPUTING");
+        for (const rawEvent of page.events) {
+          next = await acceptEvent(next, rawEvent);
+          if (generation !== generationRef.current) return;
+          if (next.lifecycle === "REJECTED") {
+            setRejectedRaw(rawEvent);
+            setState(next);
+            setMode("DECLINED");
+            return;
+          }
+        }
+        const acceptedHead = next.events.at(-1);
+        const cursorMatches = acceptedHead
+          ? page.cursor?.seq === acceptedHead.seq && page.cursor.head === acceptedHead.event_hash
+          : page.cursor === null;
+        if (!cursorMatches) {
+          next = rejectRun(next, "returned cursor conflicts with the browser-verified head");
+          setState(next);
+          setMode("DECLINED");
+          return;
+        }
+        setState(next);
+        if (page.rejectedRaw !== undefined && page.rejectedRaw !== null) {
+          setRejectedRaw(page.rejectedRaw);
+          next = rejectRun(next, page.error ?? "worker returned an unrecognized raw event");
+          setState(next);
+          setMode("DECLINED");
+          return;
+        }
+        if (page.status === "FAILED") throw new Error(page.error ?? "Forge worker failed");
+        if (page.status === "SEALED") {
+          const [bundle, liveEnvelope] = await Promise.all([
+            responseJson<RunBundleV1>(await fetch(`/api/runs/${runId}/bundle`, { cache: "no-store" })),
+            responseJson<SealedEvidenceEnvelope>(await fetch(`/api/runs/${runId}/evidence`, { cache: "no-store" })),
+          ]);
+          if (generation !== generationRef.current) return;
+          const verification = await verifyEvidenceSeal(next, bundle, liveEnvelope);
+          next = sealRun(next, verification);
+          setState(next);
+          if (next.lifecycle === "REJECTED") {
+            setMode("DECLINED");
+            return;
+          }
+          setEvidence(liveEnvelope.corpus);
+          setMode("LIVE_PLAYBACK");
+          return;
+        }
+        await wait(100);
+      }
+    } catch (error) {
+      if (generation !== generationRef.current) return;
+      const message = error instanceof Error ? error.message : "visitor run failed";
+      setState((current) => rejectRun(current, message));
+      setMode("DECLINED");
+      setFeedError(message);
+    }
+  };
+
+  const startFeed = async (request: FeedRequestV1) => {
+    setFeedError(null);
+    setRejectedRaw(null);
+    sessionRef.current ??= window.crypto.randomUUID();
+    try {
+      const started = await responseJson<{ run_id: string }>(await fetch("/api/runs", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-forge-session": sessionRef.current,
+        },
+        body: JSON.stringify(request),
+      }));
+      const generation = ++generationRef.current;
+      const next = emptyState(started.run_id);
+      setState(next);
+      setMode("LIVE_COMPUTING");
+      setEvidence(withheldEvidence(started.run_id));
+      void consumeRun(started.run_id, generation, next);
+    } catch (error) {
+      setMode("DECLINED");
+      setFeedError(error instanceof Error ? error.message : "visitor feed could not start");
+    }
+  };
+
+  const launchCounterfactual = async (request: CounterfactualRequest): Promise<string> => {
+    sessionRef.current ??= window.crypto.randomUUID();
+    const response = await fetch("/api/runs", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-forge-session": sessionRef.current,
+      },
+      body: JSON.stringify(request),
+    });
+    return (await responseJson<{ run_id: string }>(response)).run_id;
+  };
+
+  useEffect(() => {
+    const requested = parseUrlRequest(new URL(window.location.href));
+    const linked = requested.runId;
+    if (linked && linked !== REFERENCE_RUN_ID && /^sha256:[0-9a-f]{64}$/.test(linked)) {
+      const generation = ++generationRef.current;
+      const next = emptyState(linked);
+      setState(next);
+      setMode("RESTORING");
+      setEvidence(withheldEvidence(linked));
+      void consumeRun(linked, generation, next);
+    } else {
+      void showReferenceReplay(requested);
+    }
+    return () => { generationRef.current += 1; };
+    // The first client load owns direct-link restoration. Later run changes
+    // are handled by the verified stream and history replacement above.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (state.lifecycle === "SEALED") writeUrlState(state);
+  }, [state]);
+
+  useEffect(() => {
+    setMediaBus((current) => {
+      if (current.runId !== state.runId) {
+        return changeMediaBusRun(current, state.runId, state.bundle?.replay_checksum ?? state.headHash);
+      }
+      if (state.bundle?.replay_checksum && current.worldChecksum !== state.bundle.replay_checksum) {
+        return bindMediaBusChecksum(current, state.bundle.replay_checksum);
+      }
+      return current;
+    });
+  }, [state.bundle?.replay_checksum, state.headHash, state.runId]);
+
+  const presentedEvent = state.presentation.cursor > 0
+    ? state.events[Math.min(state.presentation.cursor, state.events.length) - 1] ?? null
+    : null;
+  const presentedMovement = presentedEvent
+    ? roomMovementRegistry.movements.find((movement) => movement.allowed_event_types.includes(presentedEvent.event_type)) ?? null
+    : null;
+
+  useEffect(() => {
+    if (!presentedEvent || !presentedMovement) return;
+    const eventPayload = presentedEvent.payload as Record<string, unknown>;
+    setMediaBus((current) => scheduleEventAccent(current, {
+      runId: state.runId,
+      eventId: presentedEvent.event_id,
+      eventType: presentedEvent.event_type,
+      childId: typeof eventPayload.child_id === "string" ? eventPayload.child_id : null,
+      evidenceRef: presentedEvent.evidence_refs[0] ?? presentedEvent.source_ref.path,
+      presentationTime: state.presentation.cursor,
+      payload: eventPayload,
+    }));
+  }, [mediaBus.autoplay, mediaBus.muted, presentedEvent, presentedMovement, state.presentation.cursor, state.runId]);
+
+  useEffect(() => {
+    if (state.presentation.paused || state.presentation.cursor >= state.events.length
+      || (mode !== "REPLAY" && mode !== "LIVE_PLAYBACK")) return;
+    const timer = window.setTimeout(() => {
+      setState((current) => setPresentationCursor(current, current.presentation.cursor + 1));
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [mode, state.events.length, state.presentation.cursor, state.presentation.paused]);
+
+  return (
+    <>
+      <div className="instrument-controls">
+        <FeedRitual
+          disabled={mode === "LIVE_COMPUTING"}
+          externalError={feedError}
+          onFeed={startFeed}
+          onUseReplay={() => void showReferenceReplay()}
+        />
+        <RunStatus mode={mode} state={state} />
+        <ReplayControls state={state} onStateChange={setState} />
+        <AudioControls
+          bus={mediaBus}
+          onMutedChange={(muted) => setMediaBus((current) => muteMediaBus(current, muted))}
+          onRequestAudio={() => setMediaBus((current) => allowAutoplay(current))}
+        />
+      </div>
+      <FieldBook
+        state={state}
+        evidence={evidence}
+        mediaBus={mediaBus}
+        onStateChange={setState}
+        onCounterfactual={launchCounterfactual}
+        rejectedRaw={rejectedRaw}
+      />
+      {rejectedRaw ? (
+        <details className="rejected-event" open>
+          <summary>Raw rejected event</summary>
+          <pre>{JSON.stringify(rejectedRaw, null, 2)}</pre>
+        </details>
+      ) : null}
+      {state.lifecycle === "SEALED" && mode !== "DECLINED" ? (
+        <div className="post-proof">
+          <a className="bundle-download" href={`/api/runs/${state.runId}/bundle?download=1`}>
+            Download verified bundle
+          </a>
+          <ResearchWalkthroughLink state={state} evidence={evidence} />
+        </div>
+      ) : null}
+    </>
+  );
+}

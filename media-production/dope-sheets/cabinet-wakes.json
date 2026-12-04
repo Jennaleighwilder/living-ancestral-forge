@@ -1,0 +1,112 @@
+{
+  "schema": "living_ancestral_forge_dope_sheet/v1",
+  "production_status": "ACCEPTED",
+  "contract_id": "nursery-waking-cabinet-wakes-cut-paper-v2",
+  "cue_id": "cabinet-wakes",
+  "event_type": "run.opened",
+  "actor": "cabinet",
+  "frame_count": 48,
+  "fps": 12,
+  "capture": {
+    "method": "authored_cut_paper",
+    "camera": "locked digital copy stand 01",
+    "exposure": "authored fixed paper palette",
+    "lighting": "authored warm key and cool fill layers"
+  },
+  "safe_cuts": [
+    { "cut_id": "beginning", "frame": 0, "state_id": "CABINET_ASLEEP" },
+    { "cut_id": "seed-etched", "frame": 23, "state_id": "SEED_ETCHED" },
+    { "cut_id": "end", "frame": 47, "state_id": "CABINET_AWAKE" }
+  ],
+  "source_frame_directory": "media/stop-motion/production/cabinet-wakes/frames",
+  "references": [
+    {
+      "reference_id": "room-01-collage-film",
+      "role": "previsual-timing",
+      "path": "media/stop-motion/preproduction/review/room-01/contact-sheet-collage-film-authored-v2-2fps.png",
+      "sha256": "7c6f7566bcffeff0ba1d3bff1e5ea6bb9297162b2073e66a86f30a93ebbd6ac0",
+      "status": "PREVISUAL_ONLY",
+      "note": "Four-beat timing and cabinet-light reference only; never a production source frame."
+    },
+    {
+      "reference_id": "room-01-collage-bridge",
+      "role": "previsual-transition",
+      "path": "media/stop-motion/preproduction/review/room-01/contact-sheet-collage-bridge-authored-v1-4fps.png",
+      "sha256": "0162e848be6abce2cf753eb4ca94151cb1b8693b45bf99c3c128c0bf13ecdb51",
+      "status": "PREVISUAL_ONLY",
+      "note": "Torn-paper replacement rhythm reference only; the generated endpoints cannot ship."
+    },
+    {
+      "reference_id": "candidate-child-identity",
+      "role": "previsual-identity",
+      "path": "media/stop-motion/preproduction/midjourney/candidate-child-identity-lock-v1.png",
+      "sha256": "a09d0d41b577ff625450281e9c902b51b8007f713b651ef03a1f50321cf044b8",
+      "status": "PREVISUAL_ONLY",
+      "note": "Countable anatomy and silhouette reference for authoring an original cut-paper replacement actor."
+    }
+  ],
+  "identity_checklist": [
+    "one original cut-paper cabinet with one amber-glass cradle",
+    "one original bone-white hare-moth replacement actor",
+    "exactly three gold bead eyes in one triangle",
+    "exactly two long asymmetrical ears",
+    "exactly four vellum wings with one stable vein map",
+    "one thin tail filament ending in one pearl",
+    "one stable readable 33 with no other mutable lettering",
+    "locked canvas, fixed cabinet architecture, and registered paper-light layers"
+  ],
+  "evidence_mapping": {
+    "evidence_view": "run-receipt",
+    "evidence_refs": ["event:run.opened", "field:seed"]
+  },
+  "frame_actions": [
+    { "frame": 0, "event_phase": "beginning", "state_id": "CABINET_ASLEEP", "pose": "actor asleep; wings folded; eyes dark; blank cradle", "action": "Author the calibrated locked beginning state before any seed mark appears.", "safe_cut_id": "beginning" },
+    { "frame": 1, "event_phase": "transition", "state_id": "CABINET_ASLEEP", "pose": "beginning hold 1", "action": "Hold every cut-paper layer exactly on its registered mark." },
+    { "frame": 2, "event_phase": "transition", "state_id": "CABINET_ASLEEP", "pose": "beginning hold 2", "action": "Hold the sleeping cut-paper actor and blank cradle." },
+    { "frame": 3, "event_phase": "transition", "state_id": "CABINET_ASLEEP", "pose": "beginning hold 3", "action": "Hold the sleeping cut-paper actor and blank cradle." },
+    { "frame": 4, "event_phase": "transition", "state_id": "CABINET_ASLEEP", "pose": "beginning hold 4", "action": "Hold the sleeping cut-paper actor and blank cradle." },
+    { "frame": 5, "event_phase": "transition", "state_id": "CABINET_ASLEEP", "pose": "beginning hold 5", "action": "Hold the sleeping actor and blank cradle for the final pre-etch frame." },
+    { "frame": 6, "event_phase": "transition", "state_id": "CABINET_ASLEEP", "pose": "seed stroke 1", "action": "Place the first short amber paper stroke of the upper 3 without moving the actor." },
+    { "frame": 7, "event_phase": "transition", "state_id": "CABINET_ASLEEP", "pose": "seed stroke 2", "action": "Replace with the second upper-arc stroke of the first 3." },
+    { "frame": 8, "event_phase": "transition", "state_id": "CABINET_ASLEEP", "pose": "seed stroke 3", "action": "Extend the first 3 through its upper arc." },
+    { "frame": 9, "event_phase": "transition", "state_id": "CABINET_ASLEEP", "pose": "seed stroke 4", "action": "Replace with the center join of the first 3." },
+    { "frame": 10, "event_phase": "transition", "state_id": "CABINET_ASLEEP", "pose": "seed stroke 5", "action": "Extend the lower arc of the first 3." },
+    { "frame": 11, "event_phase": "transition", "state_id": "CABINET_ASLEEP", "pose": "first 3 complete", "action": "Complete the first readable 3; actor remains asleep." },
+    { "frame": 12, "event_phase": "transition", "state_id": "CABINET_ASLEEP", "pose": "seed stroke 6", "action": "Place the first short amber paper stroke of the second 3." },
+    { "frame": 13, "event_phase": "transition", "state_id": "CABINET_ASLEEP", "pose": "seed stroke 7", "action": "Replace with the second upper-arc stroke of the second 3." },
+    { "frame": 14, "event_phase": "transition", "state_id": "CABINET_ASLEEP", "pose": "seed stroke 8", "action": "Extend the second 3 through its upper arc." },
+    { "frame": 15, "event_phase": "transition", "state_id": "CABINET_ASLEEP", "pose": "seed stroke 9", "action": "Replace with the center join of the second 3." },
+    { "frame": 16, "event_phase": "transition", "state_id": "CABINET_ASLEEP", "pose": "seed stroke 10", "action": "Extend the lower arc of the second 3." },
+    { "frame": 17, "event_phase": "transition", "state_id": "CABINET_ASLEEP", "pose": "33 complete dim", "action": "Complete one stable readable 33 while the actor remains asleep." },
+    { "frame": 18, "event_phase": "transition", "state_id": "CABINET_ASLEEP", "pose": "33 glow 1", "action": "Add the first authored amber paper-light increment behind the complete 33." },
+    { "frame": 19, "event_phase": "transition", "state_id": "CABINET_ASLEEP", "pose": "33 glow 2", "action": "Increase only the registered amber cradle light." },
+    { "frame": 20, "event_phase": "transition", "state_id": "CABINET_ASLEEP", "pose": "33 glow 3", "action": "Increase the amber cradle light; keep cut-paper anatomy frozen." },
+    { "frame": 21, "event_phase": "transition", "state_id": "CABINET_ASLEEP", "pose": "33 glow 4", "action": "Bring the etched seed to its near-final paper-light glow." },
+    { "frame": 22, "event_phase": "transition", "state_id": "CABINET_ASLEEP", "pose": "33 pre-lock", "action": "Hold the complete 33 one frame before the irreversible state." },
+    { "frame": 23, "event_phase": "irreversible", "state_id": "SEED_ETCHED", "pose": "33 etched and locked", "action": "Author the exact irreversible seed-etched state with no actor movement.", "safe_cut_id": "seed-etched" },
+    { "frame": 24, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "root circuit 1", "action": "Add the first lower gold-root paper-light branch." },
+    { "frame": 25, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "root circuit 2", "action": "Add the second lower gold-root branch while preserving the 33." },
+    { "frame": 26, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "root circuit 3", "action": "Add the first cabinet-door root branch." },
+    { "frame": 27, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "root circuit 4", "action": "Complete the registered paper-light root pattern." },
+    { "frame": 28, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "ear lift 1", "action": "Replace the left ear with its first raised cut-paper state." },
+    { "frame": 29, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "ear lift 2", "action": "Replace the right ear with its first raised cut-paper state." },
+    { "frame": 30, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "head lift 1", "action": "Replace the head and neck with the first lifted state; eye beads stay dark." },
+    { "frame": 31, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "head lift 2", "action": "Replace the head and neck with the full lifted state." },
+    { "frame": 32, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "lower wings opening 1", "action": "Replace both lower wings at one-quarter open." },
+    { "frame": 33, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "lower wings opening 2", "action": "Replace both lower wings at one-half open." },
+    { "frame": 34, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "lower wings opening 3", "action": "Replace both lower wings at three-quarters open." },
+    { "frame": 35, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "lower wings open", "action": "Lock both lower wings in the final open state." },
+    { "frame": 36, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "upper wings opening 1", "action": "Replace both upper wings at one-quarter open." },
+    { "frame": 37, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "upper wings opening 2", "action": "Replace both upper wings at one-half open." },
+    { "frame": 38, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "upper wings opening 3", "action": "Replace both upper wings at three-quarters open." },
+    { "frame": 39, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "all four wings open", "action": "Lock all four wings in the final open geometry and verify the vein map." },
+    { "frame": 40, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "lower-left eye lit", "action": "Light the lower-left gold bead eye; retain exactly three physical eye beads." },
+    { "frame": 41, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "two lower eyes lit", "action": "Light the lower-right gold bead eye without moving the first." },
+    { "frame": 42, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "three-eye triangle lit", "action": "Light the upper gold bead eye to complete the locked three-eye triangle." },
+    { "frame": 43, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "awake settle 1", "action": "Raise the pearl tail terminal to its first awake mark." },
+    { "frame": 44, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "awake settle 2", "action": "Set the forelimbs on their final awake registration marks." },
+    { "frame": 45, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "awake settle 3", "action": "Hold the complete actor identity and stabilize every paper-light layer." },
+    { "frame": 46, "event_phase": "transition", "state_id": "SEED_ETCHED", "pose": "awake pre-lock", "action": "Check one cabinet, one actor, three eyes, two ears, four wings, one pearl tail, and one 33." },
+    { "frame": 47, "event_phase": "end", "state_id": "CABINET_AWAKE", "pose": "registered awake endpoint", "action": "Author the exact awake endpoint for the room-state handoff.", "safe_cut_id": "end" }
+  ]
+}

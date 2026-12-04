@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wren.example/schemas/living-ancestral-forge-motion-registry-v1.json",
+  "title": "Living Ancestral Forge motion contract registry v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "cue_map_version", "contracts"],
+  "properties": {
+    "schema": { "const": "living_ancestral_forge_motion_registry/v1" },
+    "cue_map_version": { "const": 1 },
+    "contracts": { "type": "array", "minItems": 12, "maxItems": 12, "items": { "$ref": "#/$defs/contract" } }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "path": { "type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$" },
+    "state": {
+      "enum": [
+        "CABINET_ASLEEP", "SEED_ETCHED", "CABINET_AWAKE", "NURSERY_ACTIVE", "TWINS_MATCHED", "RANKING_VISIBLE",
+        "PUBLIC_CHAMBER_ENTERED", "PUBLIC_CASE_ACTIVE", "PUBLIC_MARK_LIT", "PUBLIC_CASE_RECORDED", "SCAR_APPLIED", "SCAR_ARCHIVED",
+        "HIDDEN_GATE_READY", "HIDDEN_KEY_CONSUMED", "HIDDEN_GATE_SPENT", "ROOM_DISPLACED", "RESTORATION_LOCKED", "ROOM_RESTORED",
+        "ADMISSION_QUEUE", "RECEIPT_PREPARED", "PAGE_UNSEALED", "PAGE_BLACKENED", "ADMISSION_ABORTED", "RECEIPT_COMMITTED",
+        "LINEAGE_ROOTED", "MANIFEST_SEALED", "FLORA_GERMINATED", "FLORA_FIELD", "GIFT_ASSEMBLING", "GIFT_VERIFIED",
+        "PRIOR_INHERITED", "NURSERY_PRIOR_VISIBLE", "LAYER_WITHHELD", "LAYER_RELEASED"
+      ]
+    },
+    "states": {
+      "type": "object", "additionalProperties": false, "required": ["beginning", "irreversible", "end"],
+      "properties": { "beginning": { "$ref": "#/$defs/state" }, "irreversible": { "$ref": "#/$defs/state" }, "end": { "$ref": "#/$defs/state" } }
+    },
+    "safeCut": {
+      "type": "object", "additionalProperties": false, "required": ["cut_id", "frame", "state_id"],
+      "properties": { "cut_id": { "$ref": "#/$defs/slug" }, "frame": { "type": "integer", "minimum": 0 }, "state_id": { "$ref": "#/$defs/state" } }
+    },
+    "capture": {
+      "type": "object", "additionalProperties": false, "required": ["method", "camera", "exposure", "lighting"],
+      "properties": {
+        "method": { "enum": ["photographed_practical", "authored_cut_paper"] },
+        "camera": { "type": "string", "minLength": 1 }, "exposure": { "type": "string", "minLength": 1 }, "lighting": { "type": "string", "minLength": 1 }
+      }
+    },
+    "contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "contract_id", "purpose", "cue_map_version", "cue_id", "event_type", "actor", "states", "frame_count", "fps", "safe_cuts", "dope_sheet_path", "capture", "evidence_mapping"],
+      "properties": {
+        "schema": { "const": "living_ancestral_forge_motion_contract/v1" },
+        "contract_id": { "$ref": "#/$defs/slug" },
+        "purpose": { "enum": ["nursery_waking", "twin_inspection", "public_approach", "case_pass", "scar", "hidden_key_burn", "rollback", "admission_prepared", "admission_aborted", "admission_committed_lineage", "flora_portable_gift", "inherited_memory"] },
+        "cue_map_version": { "const": 1 },
+        "cue_id": { "$ref": "#/$defs/slug" },
+        "event_type": { "type": "string", "minLength": 1 },
+        "actor": { "enum": ["cabinet", "candidate", "control-twins", "custodian-beetles", "scribe-moth", "hidden-gate-warden", "threadkeeper", "flora-field", "portable-gift"] },
+        "states": { "$ref": "#/$defs/states" },
+        "frame_count": { "type": "integer", "minimum": 3 },
+        "fps": { "type": "number", "exclusiveMinimum": 0, "maximum": 24 },
+        "safe_cuts": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/safeCut" } },
+        "dope_sheet_path": { "$ref": "#/$defs/path" },
+        "capture": { "$ref": "#/$defs/capture" },
+        "evidence_mapping": {
+          "type": "object", "additionalProperties": false, "required": ["evidence_view", "evidence_refs"],
+          "properties": { "evidence_view": { "$ref": "#/$defs/slug" }, "evidence_refs": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } } }
+        }
+      }
+    }
+  }
+}

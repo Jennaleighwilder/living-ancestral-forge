@@ -1,0 +1,80 @@
+{
+  "schema": "living_ancestral_forge_presentation_film_receipt/v1",
+  "cue_id": "cabinet-wakes",
+  "event_type": "run.opened",
+  "presentation_only": true,
+  "evidence_authority": false,
+  "generation_method": "midjourney_source_plate_to_grok_collaborative_image_to_video",
+  "source_plate": {
+    "path": "media/stop-motion/preproduction/midjourney/room-01-hero-plate-job-6fd13b16-v1.jpeg",
+    "sha256": "952d7773c05ec6f8fe0091d78cb94fde8ccafa7d8d9de0c75a5e7daec4cbc1c6",
+    "provider": "Midjourney",
+    "job_id": "6fd13b16-eefc-4414-b98f-bb02b23d381c",
+    "candidate_index": 0,
+    "width": 1344,
+    "height": 896
+  },
+  "raw_outputs": [
+    {
+      "path": "media/stop-motion/preproduction/grok/room-01-hero-awakening-five-eye-rejected-v1.mp4",
+      "sha256": "6e5a385c92d284943ba6a058f3f6a007bcab8c0b0a95965ab064610eda94d1dc",
+      "provider": "Grok",
+      "accepted": false,
+      "review": "Rejected for identity drift: the source three-eye triangle expanded to five eyes during the head turn. Cabinet, 33, wing choreography, and pearl-tail were retained."
+    },
+    {
+      "path": "media/stop-motion/preproduction/grok/room-01-hero-awakening-three-eye-accepted-v2.mp4",
+      "sha256": "c62a8f4eb37981b8561dfdfe1ff9c5d74c139fe725dbd0884b891b1f7d4dd056",
+      "provider": "Grok",
+      "accepted": true,
+      "review": "Accepted after Grok inspected seven frames and regenerated from the locked source plate. Exactly three eyes persist through the turn and ignition; two ears, four wings, pearl-tail, cabinet, and readable 33 remain visible."
+    }
+  ],
+  "conversation_receipt": {
+    "path": "media/stop-motion/preproduction/grok/room-01-hero-repair-chat-receipt-v1.jpg",
+    "sha256": "65732fce991868419e3defa6ccd5a50b4076fb3ad27ef37fbe9fd9f144249e84",
+    "conversation_url": "https://grok.com/c/87b1a439-ff85-4029-8657-595251c99db6"
+  },
+  "review_contact_sheet": {
+    "path": "media/stop-motion/preproduction/review/room-01/hero-awakening-three-eye-contact-sheet-v1.png",
+    "sha256": "26ed26820cde8217f8c4d039eb042407060ea017e4128e98fe7b4d9a924badb7"
+  },
+  "export": {
+    "path": "web/public/media/cabinet-wakes/hero-awakening-three-eye-v1.mp4",
+    "sha256": "267b0df95e4a76ae7763c350d29dbc89a244411cdae224c0892fb77304733d64",
+    "codec": "h264",
+    "width": 1168,
+    "height": 784,
+    "fps": 24,
+    "duration_seconds": 6.041667,
+    "byte_count": 2244816,
+    "audio_streams": 0
+  },
+  "poster": {
+    "path": "web/public/media/cabinet-wakes/hero-awakening-three-eye-poster-v1.webp",
+    "sha256": "da55e47714c28a3470ddab6a1d036bd90e00c83846b96789e18c6cb098c09a19",
+    "codec": "webp",
+    "width": 1168,
+    "height": 784,
+    "byte_count": 148526
+  },
+  "identity_lock": {
+    "eyes": 3,
+    "ears": 2,
+    "wings": 4,
+    "pearl_tails": 1,
+    "seed_text": "33",
+    "camera": "locked"
+  },
+  "reviewed_keyframes_seconds": [
+    0.1,
+    2.75,
+    4.75,
+    5.9
+  ],
+  "fallback": {
+    "kind": "receipted_authored_cut_paper_atlas",
+    "path": "web/public/media/cabinet-wakes/atlas.webp",
+    "reason": "The deterministic authored atlas remains available for video failure and reduced-motion playback."
+  }
+}

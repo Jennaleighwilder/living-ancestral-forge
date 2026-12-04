@@ -1,0 +1,141 @@
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { FINAL_PROOFS, initialMediaCueRegistry } from "../../lib/media/cue-registry";
+import type { FinalProofSelection } from "../../lib/media/playback-machine";
+import { UnlockTransition } from "./UnlockTransition";
+
+const EVENT_ID = `sha256:${"a".repeat(64)}`;
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+describe("finale visual proof gate", () => {
+  it("shows the four released modular layers but never offers the completed gift while any proof is withheld", async () => {
+    const cue = initialMediaCueRegistry.byCueId["portable-gift-assembly"];
+    const all = Object.fromEntries(FINAL_PROOFS.map((proof) => [proof, true])) as unknown as FinalProofSelection;
+    for (const missing of FINAL_PROOFS) {
+      cleanup();
+      const fetchMedia = vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          schema: "living_ancestral_forge_runtime_media/v1",
+          initial_preloads: [],
+          assets: [{
+            cue_id: cue.cue_id,
+            event_type: cue.event_type,
+            accessible_event_text: "Completed verified gift.",
+            loading: "lazy",
+            variants: [{ path: "media/gift/atlas.webp", codec: "webp-atlas", columns: 8, rows: 12, frame_width: 1, frame_height: 1 }],
+            poster: "media/gift/poster.webp",
+            reduced_stills: ["media/gift/a.webp", "media/gift/b.webp", "media/gift/c.webp"],
+            proof_layers: FINAL_PROOFS.map((proof) => ({
+              proof,
+              path: `media/gift/${proof}.webp`,
+              accessible_text: `${proof} released flora layer.`,
+            })),
+          }],
+        }),
+      });
+      vi.stubGlobal("fetch", fetchMedia);
+      render(
+        <UnlockTransition
+          runId="run-fixture"
+          eventId={EVENT_ID}
+          eventType={cue.event_type}
+          childId={null}
+          cue={cue}
+          finalProofs={{ ...all, [missing]: false }}
+          onDismiss={() => undefined}
+        />,
+      );
+      await waitFor(() => expect(fetchMedia).toHaveBeenCalledTimes(1));
+      expect(screen.getByRole("status")).toHaveTextContent("withheld");
+      expect(screen.queryByRole("button", { name: "Use authored stills" })).not.toBeInTheDocument();
+      expect(screen.getAllByText(/RELEASED|WITHHELD/)).toHaveLength(5);
+      await waitFor(() => expect(screen.getAllByRole("img", { name: /released flora layer/ })).toHaveLength(4));
+      expect(screen.queryByRole("img", { name: `${missing} released flora layer.` })).not.toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: "Skip authored cue" }));
+      expect(screen.getByText("MANIFEST_SEALED")).toBeInTheDocument();
+      expect(screen.queryByText("GIFT_VERIFIED")).not.toBeInTheDocument();
+    }
+  });
+});
+
+describe("Room I hero film", () => {
+  function roomOneManifest() {
+    return {
+      schema: "living_ancestral_forge_runtime_media/v1",
+      initial_preloads: ["cabinet-wakes"],
+      assets: [{
+        cue_id: "cabinet-wakes",
+        event_type: "run.opened",
+        accessible_event_text: "The cabinet wakes around the locked seed 33.",
+        loading: "lazy",
+        variants: [{
+          path: "media/cabinet-wakes/atlas.webp",
+          codec: "webp-atlas",
+          columns: 6,
+          rows: 8,
+          frame_width: 16,
+          frame_height: 16,
+        }],
+        hero_film: {
+          path: "media/cabinet-wakes/hero-awakening.mp4",
+          codec: "h264",
+          poster: "media/cabinet-wakes/hero-awakening-poster.webp",
+          presentation_only: true,
+          evidence_authority: false,
+        },
+        poster: "media/cabinet-wakes/poster.webp",
+        reduced_stills: [
+          "media/cabinet-wakes/a.webp",
+          "media/cabinet-wakes/b.webp",
+          "media/cabinet-wakes/c.webp",
+        ],
+        proof_layers: [],
+      }],
+    };
+  }
+
+  it("lands on CABINET_AWAKE only when the optional hero film ends", async () => {
+    const cue = initialMediaCueRegistry.byCueId["cabinet-wakes"];
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => roomOneManifest() }));
+    render(
+      <UnlockTransition
+        runId="run-room-one"
+        eventId={EVENT_ID}
+        eventType={cue.event_type}
+        childId={null}
+        cue={cue}
+        onDismiss={() => undefined}
+      />,
+    );
+
+    const film = await screen.findByLabelText("Room I AI-assisted hero film");
+    expect(screen.queryByText("CABINET_AWAKE")).not.toBeInTheDocument();
+    fireEvent.ended(film);
+    expect(await screen.findByText(/cue-completed/)).toBeInTheDocument();
+    expect(screen.getByText("CABINET_AWAKE")).toBeInTheDocument();
+  });
+
+  it("falls back to the receipted authored atlas when the hero film request fails", async () => {
+    const cue = initialMediaCueRegistry.byCueId["cabinet-wakes"];
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => roomOneManifest() }));
+    render(
+      <UnlockTransition
+        runId="run-room-one-fallback"
+        eventId={EVENT_ID}
+        eventType={cue.event_type}
+        childId={null}
+        cue={cue}
+        onDismiss={() => undefined}
+      />,
+    );
+
+    fireEvent.error(await screen.findByLabelText("Room I AI-assisted hero film"));
+    expect(await screen.findByRole("figure", { name: "Authored frame atlas cabinet-wakes" })).toBeInTheDocument();
+  });
+});

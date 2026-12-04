@@ -1,0 +1,365 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "checksum": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "event_chain_head": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "event_count": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "rankings": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "arm": {
+            "enum": [
+              "training",
+              "fixed",
+              "random",
+              "lineage"
+            ]
+          },
+          "child_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "strategy": {
+            "enum": [
+              "fixed",
+              "random",
+              "lineage"
+            ]
+          },
+          "task_id": {
+            "type": "string"
+          },
+          "verified_priors": {
+            "additionalProperties": false,
+            "properties": {
+              "always_retain": {
+                "type": "integer"
+              },
+              "high_threshold_only": {
+                "type": "integer"
+              },
+              "inverted_state_retention": {
+                "type": "integer"
+              },
+              "low_threshold_only": {
+                "type": "integer"
+              },
+              "ordered_threshold_state_retention": {
+                "type": "integer"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "arm",
+          "child_ids",
+          "strategy",
+          "task_id",
+          "verified_priors"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "receipt_chain_head": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "request": {
+      "additionalProperties": false,
+      "properties": {
+        "narrative_focus": {
+          "enum": [
+            "fixed",
+            "random",
+            "lineage"
+          ],
+          "type": "string"
+        },
+        "seed": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "seed",
+        "narrative_focus"
+      ],
+      "type": "object"
+    },
+    "run_id": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "schema": {
+      "const": "ancestral_program_forge_replay_state/v1"
+    },
+    "tasks": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "children": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "child_id": {
+                  "type": "string"
+                },
+                "lineage_sha256": {
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "mutation_family": {
+                  "type": "string"
+                },
+                "parent_ids": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "source_sha256": {
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "void_blessing": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "child_id",
+                "lineage_sha256",
+                "mutation_family",
+                "parent_ids",
+                "source_sha256",
+                "void_blessing"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "heldout_commitment_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "problem_family": {
+            "type": "string"
+          },
+          "public_case_set_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "children",
+          "heldout_commitment_sha256",
+          "problem_family",
+          "public_case_set_sha256",
+          "task_id"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "trials": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "arm": {
+            "enum": [
+              "training",
+              "fixed",
+              "random",
+              "lineage"
+            ]
+          },
+          "attempt_id": {
+            "type": "string"
+          },
+          "before_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "child_id": {
+            "type": "string"
+          },
+          "edge_hash": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              }
+            ]
+          },
+          "hidden_passed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hidden_passed_count": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "hidden_total": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "prepared_receipt_hash": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "public_cases": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "actual": {
+                  "type": "boolean"
+                },
+                "case_id": {
+                  "type": "string"
+                },
+                "error": {
+                  "type": "null"
+                },
+                "expected": {
+                  "type": "boolean"
+                },
+                "passed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "actual",
+                "case_id",
+                "error",
+                "expected",
+                "passed"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "public_fixtures": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "case_id": {
+                  "type": "string"
+                },
+                "expected": {
+                  "type": "boolean"
+                },
+                "high": {
+                  "type": "number"
+                },
+                "low": {
+                  "type": "number"
+                },
+                "signal": {
+                  "type": "number"
+                },
+                "state": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "case_id",
+                "expected",
+                "high",
+                "low",
+                "signal",
+                "state"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "public_passed": {
+            "type": "boolean"
+          },
+          "receipt_hash": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "SCAR",
+              "GOLD"
+            ]
+          },
+          "task_id": {
+            "type": "string"
+          },
+          "terminal_reason": {
+            "type": "string"
+          },
+          "trial_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "arm",
+          "attempt_id",
+          "before_sha256",
+          "child_id",
+          "edge_hash",
+          "hidden_passed",
+          "hidden_passed_count",
+          "hidden_total",
+          "prepared_receipt_hash",
+          "public_cases",
+          "public_fixtures",
+          "public_passed",
+          "receipt_hash",
+          "status",
+          "task_id",
+          "terminal_reason",
+          "trial_id"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "checksum",
+    "event_chain_head",
+    "event_count",
+    "rankings",
+    "receipt_chain_head",
+    "request",
+    "run_id",
+    "schema",
+    "tasks",
+    "trials"
+  ],
+  "title": "ReplayStateV1",
+  "type": "object"
+}

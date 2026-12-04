@@ -1,0 +1,1178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DomainEventV1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "ancestral_program_forge_event/v1"
+    },
+    "run_id": {
+      "$ref": "#/$defs/id"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "event_type": {
+      "enum": [
+        "run.opened",
+        "task.declared",
+        "parents.loaded",
+        "child.bred",
+        "children.ranked",
+        "rollback.snapshot_captured",
+        "public.case_started",
+        "public.case_passed",
+        "public.case_failed",
+        "public.suite.passed",
+        "public.suite.failed",
+        "hidden.access_consumed",
+        "hidden.suite.passed",
+        "hidden.suite.failed",
+        "rollback.restored",
+        "admission.prepared",
+        "admission.committed",
+        "admission.aborted",
+        "lineage.edge_created",
+        "prior.verified_updated",
+        "manifest.sealed"
+      ]
+    },
+    "caused_by": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source_ref": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^(?:[.]*[A-Za-z0-9_-][A-Za-z0-9._-]*/)*[.]*[A-Za-z0-9_-][A-Za-z0-9._-]*[.]py(?![^\\n]|\\n)"
+        },
+        "start_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "file_sha256": {
+          "$ref": "#/$defs/hash"
+        }
+      },
+      "required": [
+        "path",
+        "start_line",
+        "end_line",
+        "file_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/portableString",
+        "pattern": "[^\\u0009-\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]"
+      }
+    },
+    "payload": {
+      "type": "object"
+    },
+    "event_id": {
+      "$ref": "#/$defs/id"
+    },
+    "prev_hash": {
+      "$ref": "#/$defs/hash"
+    },
+    "event_hash": {
+      "$ref": "#/$defs/hash"
+    }
+  },
+  "required": [
+    "schema",
+    "run_id",
+    "seq",
+    "event_type",
+    "caused_by",
+    "source_ref",
+    "evidence_refs",
+    "payload",
+    "event_id",
+    "prev_hash",
+    "event_hash"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "event_type": {
+        "const": "run.opened"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "seq": {
+        "const": 0
+      },
+      "caused_by": {
+        "type": "null"
+      },
+      "prev_hash": {
+        "const": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "seq": {
+        "minimum": 1
+      },
+      "caused_by": {
+        "$ref": "#/$defs/id"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "portableString": {
+      "type": "string",
+      "not": {
+        "anyOf": [
+          {
+            "pattern": "^(?:[/\\\\]|[A-Za-z]:[/\\\\]|file:/{1,3})"
+          },
+          {
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt ][0-9]{2}:[0-9]{2}:"
+          }
+        ]
+      }
+    },
+    "payloadTypes": {
+      "identifier": {
+        "type": "string",
+        "pattern": "^(?![0-9]{4}-[0-9]{2}-[0-9]{2}[Tt ][0-9]{2}:)(?![A-Za-z]:)[A-Za-z0-9][A-Za-z0-9._:-]*(?![^\\n]|\\n)"
+      },
+      "identifiers": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^(?![0-9]{4}-[0-9]{2}-[0-9]{2}[Tt ][0-9]{2}:)(?![A-Za-z]:)[A-Za-z0-9][A-Za-z0-9._:-]*(?![^\\n]|\\n)"
+        }
+      },
+      "digest": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}(?![^\\n]|\\n)"
+      },
+      "count": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "seed": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4294967295
+      },
+      "boolean": {
+        "type": "boolean"
+      },
+      "text": {
+        "type": "string",
+        "pattern": "^(?![0-9]{4}-[0-9]{2}-[0-9]{2}[Tt ][0-9]{2}:)(?![A-Za-z]:)(?=[^\\x00-\\x1f]*[^\\u0009-\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF])[^/\\\\\\x00-\\x1f]+(?![^\\n]|\\n)"
+      },
+      "optionalText": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "pattern": "^(?![0-9]{4}-[0-9]{2}-[0-9]{2}[Tt ][0-9]{2}:)(?![A-Za-z]:)(?=[^\\x00-\\x1f]*[^\\u0009-\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF])[^/\\\\\\x00-\\x1f]+(?![^\\n]|\\n)"
+      },
+      "actual": {
+        "type": [
+          "boolean",
+          "null",
+          "number",
+          "string"
+        ],
+        "pattern": "^(?![0-9]{4}-[0-9]{2}-[0-9]{2}[Tt ][0-9]{2}:)(?![A-Za-z]:)(?=[^\\x00-\\x1f]*[^\\u0009-\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF])[^/\\\\\\x00-\\x1f]+(?![^\\n]|\\n)"
+      },
+      "strategy": {
+        "type": "string",
+        "enum": [
+          "fixed",
+          "random",
+          "lineage"
+        ]
+      },
+      "mutationFamily": {
+        "type": "string",
+        "enum": [
+          "high_threshold_only",
+          "low_threshold_only",
+          "ordered_threshold_state_retention",
+          "inverted_state_retention",
+          "always_retain"
+        ]
+      },
+      "inputs": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "boolean"
+          },
+          "signal": {
+            "type": "number"
+          },
+          "low": {
+            "type": "number"
+          },
+          "high": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "state",
+          "signal",
+          "low",
+          "high"
+        ]
+      },
+      "priors": {
+        "type": "object",
+        "properties": {
+          "high_threshold_only": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "low_threshold_only": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "ordered_threshold_state_retention": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "inverted_state_retention": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "always_retain": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "run.opened"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "seed": {
+                "$ref": "#/$defs/payloadTypes/seed"
+              },
+              "narrative_focus": {
+                "$ref": "#/$defs/payloadTypes/strategy"
+              },
+              "request_sha256": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              },
+              "environment_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "fixture_pack_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "heldout_commitment_sha256": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "seed",
+              "narrative_focus",
+              "request_sha256",
+              "environment_id",
+              "fixture_pack_id",
+              "heldout_commitment_sha256"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "task.declared"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "task_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "problem_family": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "candidate_budget": {
+                "$ref": "#/$defs/payloadTypes/count"
+              },
+              "stop_rule": {
+                "$ref": "#/$defs/payloadTypes/text"
+              },
+              "public_case_set_sha256": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              },
+              "heldout_commitment_sha256": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              },
+              "fixture_pack_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "task_id",
+              "problem_family",
+              "candidate_budget",
+              "stop_rule",
+              "public_case_set_sha256",
+              "heldout_commitment_sha256",
+              "fixture_pack_id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "parents.loaded"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "task_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "parent_ids": {
+                "$ref": "#/$defs/payloadTypes/identifiers"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "task_id",
+              "parent_ids"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "child.bred"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "task_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "child_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "parent_ids": {
+                "$ref": "#/$defs/payloadTypes/identifiers"
+              },
+              "mutation_family": {
+                "$ref": "#/$defs/payloadTypes/mutationFamily"
+              },
+              "source_sha256": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              },
+              "lineage_sha256": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              },
+              "void_blessing": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "task_id",
+              "child_id",
+              "parent_ids",
+              "mutation_family",
+              "source_sha256",
+              "lineage_sha256",
+              "void_blessing"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "children.ranked"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "task_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "strategy": {
+                "$ref": "#/$defs/payloadTypes/strategy"
+              },
+              "seed": {
+                "$ref": "#/$defs/payloadTypes/seed"
+              },
+              "child_ids": {
+                "$ref": "#/$defs/payloadTypes/identifiers"
+              },
+              "verified_priors": {
+                "$ref": "#/$defs/payloadTypes/priors"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "task_id",
+              "strategy",
+              "seed",
+              "child_ids",
+              "verified_priors"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "rollback.snapshot_captured"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "trial_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "child_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "before_sha256": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "trial_id",
+              "child_id",
+              "before_sha256"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "public.case_started"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "trial_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "child_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "case_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "inputs": {
+                "$ref": "#/$defs/payloadTypes/inputs"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "trial_id",
+              "child_id",
+              "case_id",
+              "inputs"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "public.case_passed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "trial_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "child_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "case_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "expected": {
+                "$ref": "#/$defs/payloadTypes/boolean"
+              },
+              "actual": {
+                "$ref": "#/$defs/payloadTypes/actual"
+              },
+              "error": {
+                "$ref": "#/$defs/payloadTypes/optionalText"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "trial_id",
+              "child_id",
+              "case_id",
+              "expected",
+              "actual",
+              "error"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "public.case_failed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "trial_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "child_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "case_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "expected": {
+                "$ref": "#/$defs/payloadTypes/boolean"
+              },
+              "actual": {
+                "$ref": "#/$defs/payloadTypes/actual"
+              },
+              "error": {
+                "$ref": "#/$defs/payloadTypes/optionalText"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "trial_id",
+              "child_id",
+              "case_id",
+              "expected",
+              "actual",
+              "error"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "public.suite.passed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "trial_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "child_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "passed_count": {
+                "$ref": "#/$defs/payloadTypes/count"
+              },
+              "total": {
+                "$ref": "#/$defs/payloadTypes/count"
+              },
+              "status": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "reason": {
+                "$ref": "#/$defs/payloadTypes/optionalText"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "trial_id",
+              "child_id",
+              "passed_count",
+              "total",
+              "status",
+              "reason"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "public.suite.failed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "trial_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "child_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "passed_count": {
+                "$ref": "#/$defs/payloadTypes/count"
+              },
+              "total": {
+                "$ref": "#/$defs/payloadTypes/count"
+              },
+              "status": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "reason": {
+                "$ref": "#/$defs/payloadTypes/optionalText"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "trial_id",
+              "child_id",
+              "passed_count",
+              "total",
+              "status",
+              "reason"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "hidden.access_consumed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "trial_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "child_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "fixture_pack_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "heldout_commitment_sha256": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              },
+              "access_count": {
+                "$ref": "#/$defs/payloadTypes/count"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "trial_id",
+              "child_id",
+              "fixture_pack_id",
+              "heldout_commitment_sha256",
+              "access_count"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "hidden.suite.passed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "trial_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "child_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "fixture_pack_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "heldout_commitment_sha256": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              },
+              "access_count": {
+                "$ref": "#/$defs/payloadTypes/count"
+              },
+              "passed_count": {
+                "$ref": "#/$defs/payloadTypes/count"
+              },
+              "total": {
+                "$ref": "#/$defs/payloadTypes/count"
+              },
+              "status": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "reason": {
+                "$ref": "#/$defs/payloadTypes/optionalText"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "trial_id",
+              "child_id",
+              "fixture_pack_id",
+              "heldout_commitment_sha256",
+              "access_count",
+              "passed_count",
+              "total",
+              "status",
+              "reason"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "hidden.suite.failed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "trial_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "child_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "fixture_pack_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "heldout_commitment_sha256": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              },
+              "access_count": {
+                "$ref": "#/$defs/payloadTypes/count"
+              },
+              "passed_count": {
+                "$ref": "#/$defs/payloadTypes/count"
+              },
+              "total": {
+                "$ref": "#/$defs/payloadTypes/count"
+              },
+              "status": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "reason": {
+                "$ref": "#/$defs/payloadTypes/optionalText"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "trial_id",
+              "child_id",
+              "fixture_pack_id",
+              "heldout_commitment_sha256",
+              "access_count",
+              "passed_count",
+              "total",
+              "status",
+              "reason"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "rollback.restored"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "trial_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "child_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "before_sha256": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              },
+              "after_sha256": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              },
+              "restored": {
+                "$ref": "#/$defs/payloadTypes/boolean"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "trial_id",
+              "child_id",
+              "before_sha256",
+              "after_sha256",
+              "restored"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "admission.prepared"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "trial_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "child_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "outcome_status": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "prepared_receipt_hash": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "trial_id",
+              "child_id",
+              "outcome_status",
+              "prepared_receipt_hash"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "admission.committed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "trial_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "child_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "outcome_status": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "receipt_hash": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              },
+              "terminal_reason": {
+                "$ref": "#/$defs/payloadTypes/optionalText"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "trial_id",
+              "child_id",
+              "outcome_status",
+              "receipt_hash",
+              "terminal_reason"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "admission.aborted"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "trial_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "child_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "prepared_receipt_hash": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              },
+              "aborted_receipt_hash": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              },
+              "error_code": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "trial_id",
+              "child_id",
+              "prepared_receipt_hash",
+              "aborted_receipt_hash",
+              "error_code"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "lineage.edge_created"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "child_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              },
+              "parent_ids": {
+                "$ref": "#/$defs/payloadTypes/identifiers"
+              },
+              "lineage_sha256": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              },
+              "edge_hash": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "child_id",
+              "parent_ids",
+              "lineage_sha256",
+              "edge_hash"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "prior.verified_updated"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "mutation_family": {
+                "$ref": "#/$defs/payloadTypes/mutationFamily"
+              },
+              "prior_before": {
+                "$ref": "#/$defs/payloadTypes/count"
+              },
+              "prior_after": {
+                "$ref": "#/$defs/payloadTypes/count"
+              },
+              "outcome_id": {
+                "$ref": "#/$defs/payloadTypes/identifier"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "mutation_family",
+              "prior_before",
+              "prior_after",
+              "outcome_id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "manifest.sealed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "properties": {
+              "manifest_sha256": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              },
+              "receipt_chain_head": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              },
+              "event_chain_head": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              },
+              "trace_sha256": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              },
+              "replay_checksum": {
+                "$ref": "#/$defs/payloadTypes/digest"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "manifest_sha256",
+              "receipt_chain_head"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
