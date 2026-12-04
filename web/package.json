@@ -6,14 +6,15 @@
   "scripts": {
     "schemas:generate": "python3 ../scripts/export_web_schemas.py",
     "schemas:check": "python3 ../scripts/export_web_schemas.py --check",
+    "deployment:contract": "node --test ../scripts/deployment_contract.test.mjs",
     "media:verify": "node ../scripts/validate_media_assets.mjs",
     "media:provenance": "node --test ../scripts/media_provenance.test.mjs ../scripts/runtime_media.test.mjs",
     "media:atlas": "node ../scripts/build_frame_atlases.mjs",
     "media:budget": "node ../scripts/check_media_budget.mjs",
     "dev": "next dev",
-    "test": "npm run schemas:check && vitest run",
+    "test": "npm run deployment:contract && npm run schemas:check && vitest run",
     "typecheck": "tsc --noEmit",
-    "build": "npm run schemas:check && next build",
+    "build": "npm run schemas:generate && npm run schemas:check && next build",
     "test:e2e": "playwright test"
   },
   "dependencies": {
