@@ -4,11 +4,8 @@ from __future__ import annotations
 
 import argparse
 import copy
-import gzip
 import json
 import sys
-import tempfile
-from dataclasses import asdict
 from pathlib import Path
 
 
@@ -162,99 +159,33 @@ def _event_float_paths(schema: dict) -> dict[str, list[str]]:
     return mapping
 
 
-def _read_json(path: Path) -> object:
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-def _read_jsonl(path: Path) -> list[dict]:
-    with path.open(encoding="utf-8") as stream:
-        return [json.loads(line) for line in stream]
-
-
-def _bounded_trace(path: Path) -> list[dict]:
-    """Keep the first and last executed pulse for each emitted event."""
-    first: dict[str, dict] = {}
-    last: dict[str, dict] = {}
-    with gzip.open(path, "rt", encoding="utf-8") as stream:
-        for line in stream:
-            row = json.loads(line)
-            event_id = row.get("event_id")
-            if not event_id:
-                continue
-            first.setdefault(event_id, row)
-            last[event_id] = row
-    rows: list[dict] = []
-    for event_id, opening in first.items():
-        rows.append(opening)
-        closing = last[event_id]
-        if closing["seq"] != opening["seq"]:
-            rows.append(closing)
-    return sorted(rows, key=lambda row: row["seq"])
-
-
 def _python_fixture() -> dict[str, object]:
     sys.path.insert(0, str(ROOT / "src"))
-    from ancestral_forge.bundle import archive_run_bundle, compile_run_bundle, verify_run_bundle
-    from ancestral_forge.instrumented import run_instrumented_experiment
     from ancestral_forge.run_contracts import FeedRequestV1
+    from ancestral_forge.web_runtime import build_web_run
 
-    with tempfile.TemporaryDirectory(prefix="forge-web-schema-") as directory:
-        output = Path(directory) / "seed-33"
-        run_instrumented_experiment(output, FeedRequestV1(33, "lineage"), trace_enabled=True)
-        bundle = asdict(compile_run_bundle(output))
-        verification = asdict(verify_run_bundle(output))
-        source_inventory = _read_json(output / "observation" / "source-inventory.json")
-        source_files = {
-            entry["path"]: (output / "source" / entry["path"]).read_text(encoding="utf-8")
-            for entry in source_inventory["files"]
-        }
-        archive = Path(directory) / "seed-33-forge-bundle.zip"
-        archive_run_bundle(output, archive)
-        evidence = {
-            "receipts": _read_jsonl(output / "v1" / "receipts.jsonl"),
-            "report": _read_json(output / "v1" / "experiment-report.json"),
-            "claims": _read_json(output / "claims.json"),
-            "source_inventory": source_inventory,
-            "source_files": source_files,
-            "heldout_commitments": _read_json(output / "observation" / "heldout-commitments.json"),
-            "heldout_disclosure": _read_json(output / "observation" / "heldout-disclosure.json"),
-            "trace_batch": _bounded_trace(output / "observation" / "trace.jsonl.gz"),
-        }
-        corpus = {
-            "receipts": evidence["receipts"],
-            "report": evidence["report"],
-            "claims": evidence["claims"],
-            "replayState": _read_json(output / "replay-state.json"),
-            "sourceInventory": evidence["source_inventory"],
-            "sourceFiles": evidence["source_files"],
-            "heldoutCommitments": evidence["heldout_commitments"],
-            "heldoutDisclosure": evidence["heldout_disclosure"],
-            "traceBatch": evidence["trace_batch"],
-        }
-        result = {
-            "events": _read_jsonl(output / "observation" / "events.jsonl"),
-            "bundle": bundle,
-            "cue_map": _read_json(output / "cue-map.json"),
-            "replay": _read_json(output / "replay-state.json"),
-            "evidence": evidence,
-            "evidence_envelope": {
-                "corpus": corpus,
-                "verification": verification,
-                "canonicalPayload": _read_json(output / "canonical-payload.json"),
-                "canonicalPayloadText": (output / "canonical-payload.json").read_text(encoding="utf-8"),
-                "cueMap": _read_json(output / "cue-map.json"),
-                "cueMapText": (output / "cue-map.json").read_text(encoding="utf-8"),
-                "claimsArtifact": _read_json(output / "claims.json"),
-                "claimsArtifactText": (output / "claims.json").read_text(encoding="utf-8"),
-                "replayStateText": (output / "replay-state.json").read_text(encoding="utf-8"),
-                "eventsText": (output / "observation" / "events.jsonl").read_text(encoding="utf-8"),
-                "receiptsText": (output / "v1" / "receipts.jsonl").read_text(encoding="utf-8"),
-                "sourceInventoryArtifact": source_inventory,
-                "sourceInventoryText": (output / "observation" / "source-inventory.json").read_text(encoding="utf-8"),
-            },
-            "archive_bytes": archive.read_bytes(),
-        }
-    return result
+    built = build_web_run(FeedRequestV1(33, "lineage"))
+    response = built.response
+    envelope = response["evidence"]
+    corpus = envelope["corpus"]
+    return {
+        "events": response["events"],
+        "bundle": response["bundle"],
+        "cue_map": envelope["cueMap"],
+        "replay": corpus["replayState"],
+        "evidence": {
+            "receipts": corpus["receipts"],
+            "report": corpus["report"],
+            "claims": corpus["claims"],
+            "source_inventory": corpus["sourceInventory"],
+            "source_files": corpus["sourceFiles"],
+            "heldout_commitments": corpus["heldoutCommitments"],
+            "heldout_disclosure": corpus["heldoutDisclosure"],
+            "trace_batch": corpus["traceBatch"],
+        },
+        "evidence_envelope": envelope,
+        "archive_bytes": built.archive_bytes,
+    }
 
 
 def _forge_source(event_schema: dict, bundle_schema: dict, cue_schema: dict, replay_schema: dict) -> str:
