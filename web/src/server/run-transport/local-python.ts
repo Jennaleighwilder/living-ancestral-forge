@@ -352,6 +352,7 @@ export class LocalPythonRunTransport implements RunTransport {
     return {
       events: suffix,
       status: record.state,
+      error: record.error,
       cursor: last ? { seq: last.seq, headHash: last.event_hash } : null,
       rejectedRaw: record.rejectedRaw,
     };

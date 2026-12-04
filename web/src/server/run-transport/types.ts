@@ -27,6 +27,7 @@ export interface RunCursor {
 export interface RunEventPage {
   readonly events: readonly DomainEventV1[];
   readonly status: WorkerState;
+  readonly error: string | null;
   readonly cursor: RunCursor | null;
   readonly rejectedRaw: unknown | null;
 }

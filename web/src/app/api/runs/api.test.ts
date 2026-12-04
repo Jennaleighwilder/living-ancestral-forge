@@ -113,4 +113,31 @@ describe("run API routes", () => {
     expect(downloadResponse.headers.get("content-type")).toBe("application/zip");
     expect(Buffer.from(await downloadResponse.arrayBuffer()).subarray(0, 2).toString("ascii")).toBe("PK");
   }, 20_000);
+
+  it("returns the worker diagnostic when a run fails", async () => {
+    const failedTransport = new LocalPythonRunTransport({
+      repoRoot: join(root, "missing-repository"),
+      store: new FilesystemRunStore(join(root, "failed-runs")),
+    });
+    configureRunTransport(failedTransport);
+    const started = await failedTransport.start(
+      { seed: 34, narrative_focus: "lineage" },
+      "api-failed-worker",
+    );
+    const deadline = Date.now() + 3_000;
+    while ((await failedTransport.status(started.runId)).state !== "FAILED") {
+      if (Date.now() >= deadline) throw new Error("failed worker did not report its terminal state");
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+
+    const response = await getEvents(
+      new Request(`http://local/api/runs/${started.runId}/events`),
+      { params: Promise.resolve({ runId: started.runId }) },
+    );
+    const body = await response.json();
+
+    expect(response.status).toBe(200);
+    expect(body.status).toBe("FAILED");
+    expect(body.error).toMatch(/ENOENT|no such file or directory/i);
+  });
 });

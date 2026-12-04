@@ -17,6 +17,7 @@ export async function GET(
     return Response.json({
       events: page.events,
       status: page.status,
+      error: page.error,
       cursor: page.cursor ? { seq: page.cursor.seq, head: page.cursor.headHash } : null,
       rejectedRaw: page.rejectedRaw,
     });
