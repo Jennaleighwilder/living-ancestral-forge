@@ -61,6 +61,7 @@ def _reflection_batch(run, observations: list[dict[str, object]]) -> dict[str, o
     author = _digest({
         "schema": "chimera_foundry.mirror_reflection_author/v1",
         "requestedModelId": "openai/gpt-5.4",
+        "requestedProviderId": "openai",
         "protocol": "mirror_dyad_phase_two/v1",
         "privacy": {"zeroDataRetention": True, "disallowPromptTraining": True},
     })
@@ -73,6 +74,7 @@ def _reflection_batch(run, observations: list[dict[str, object]]) -> dict[str, o
         "authorIdentityDigest": author,
         "model": {
             "requestedModelId": "openai/gpt-5.4",
+            "requestedProviderId": "openai",
             "responseModelId": "gpt-5.4-2026-03-05",
             "responseId": "gateway-response-fixture",
             "generatedAt": "2026-12-05T03:00:00.000Z",
@@ -171,6 +173,32 @@ class MirrorGiftCompilerTests(unittest.TestCase):
         batch["batchDigest"] = _digest({key: value for key, value in batch.items() if key != "batchDigest"})
 
         with self.assertRaisesRegex(ValueError, "author identity"):
+            compile_mirror_wren_gift(
+                run=self.web_run,
+                observations=self.observations,
+                reflection_batch=batch,
+                human_subject_token=_digest({"subject": "test-human"}),
+                consent={
+                    "displayed_before_capture": True,
+                    "verbatim_export_authorized": True,
+                    "derived_export_authorized": True,
+                    "ai_handoff_authorized": True,
+                },
+            )
+
+    def test_rejects_a_batch_bound_to_another_gateway_provider(self) -> None:
+        batch = deepcopy(self.batch)
+        batch["model"]["requestedProviderId"] = "azure"
+        batch["authorIdentityDigest"] = _digest({
+            "schema": "chimera_foundry.mirror_reflection_author/v1",
+            "requestedModelId": batch["model"]["requestedModelId"],
+            "requestedProviderId": "azure",
+            "protocol": "mirror_dyad_phase_two/v1",
+            "privacy": {"zeroDataRetention": True, "disallowPromptTraining": True},
+        })
+        batch["batchDigest"] = _digest({key: value for key, value in batch.items() if key != "batchDigest"})
+
+        with self.assertRaisesRegex(ValueError, "configured provider"):
             compile_mirror_wren_gift(
                 run=self.web_run,
                 observations=self.observations,

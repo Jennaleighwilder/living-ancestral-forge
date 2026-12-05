@@ -66,6 +66,7 @@ describe("Mirror Phase Two reflection engine", () => {
 
     expect(runner).toHaveBeenCalledWith(expect.objectContaining({
       model: "openai/gpt-5.4",
+      provider: "openai",
       zeroDataRetention: true,
       disallowPromptTraining: true,
     }));
@@ -74,6 +75,7 @@ describe("Mirror Phase Two reflection engine", () => {
     expect(batch.authorIdentityDigest).toMatch(/^sha256:[0-9a-f]{64}$/);
     expect(batch.batchDigest).toMatch(/^sha256:[0-9a-f]{64}$/);
     expect(batch.model.requestedModelId).toBe("openai/gpt-5.4");
+    expect(batch.model.requestedProviderId).toBe("openai");
     expect(batch.model.responseId).toBe("gateway-response-1");
     expect(batch.eventChainHead).toBe("2".repeat(64));
   });

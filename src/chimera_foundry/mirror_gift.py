@@ -37,6 +37,7 @@ _BATCH_SCHEMA = "chimera_foundry.mirror_reflection_batch/v1"
 _HANDOFF_SCHEMA = "chimera_foundry.mirror_gift_handoff/v1"
 _ENGINE_VERSION = "west-os-mirror-features/2026-12-04"
 _CONFIGURED_REFLECTION_MODEL = os.environ.get("MIRROR_REFLECTION_MODEL", "openai/gpt-5.4")
+_CONFIGURED_REFLECTION_PROVIDER = os.environ.get("MIRROR_REFLECTION_PROVIDER", "openai")
 _TERMINAL_EVENT_PRIORITY = {
     1: ("run.opened", "task.declared"),
     2: ("children.ranked",),
@@ -167,12 +168,12 @@ def _validate_model_batch(
     model = _exact_keys(
         batch["model"],
         (
-            "requestedModelId", "responseModelId", "responseId", "generatedAt", "inputTokens", "outputTokens",
+            "requestedModelId", "requestedProviderId", "responseModelId", "responseId", "generatedAt", "inputTokens", "outputTokens",
             "zeroDataRetentionRequired", "promptTrainingDisallowed",
         ),
         "reflection_batch/model",
     )
-    for key in ("requestedModelId", "responseModelId", "responseId", "generatedAt"):
+    for key in ("requestedModelId", "requestedProviderId", "responseModelId", "responseId", "generatedAt"):
         _text(model[key], f"reflection_batch/model/{key}", 1_000)
     _integer(model["inputTokens"], "reflection_batch/model/inputTokens")
     _integer(model["outputTokens"], "reflection_batch/model/outputTokens")
@@ -181,11 +182,13 @@ def _validate_model_batch(
     expected_author = _content_digest({
         "schema": "chimera_foundry.mirror_reflection_author/v1",
         "requestedModelId": model["requestedModelId"],
+        "requestedProviderId": model["requestedProviderId"],
         "protocol": _MODEL_PROTOCOL,
         "privacy": {"zeroDataRetention": True, "disallowPromptTraining": True},
     })
     _require(batch["authorIdentityDigest"] == expected_author, "reflection batch author identity does not match its model receipt")
     _require(model["requestedModelId"] == _CONFIGURED_REFLECTION_MODEL, "reflection batch did not use the configured model")
+    _require(model["requestedProviderId"] == _CONFIGURED_REFLECTION_PROVIDER, "reflection batch did not use the configured provider")
 
     reflections = batch["reflections"]
     _require(type(reflections) is list and len(reflections) == 7, "reflection batch requires seven reflections")

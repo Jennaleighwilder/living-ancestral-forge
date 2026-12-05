@@ -23,6 +23,7 @@ const batch = {
   authorIdentityDigest: `sha256:${"d".repeat(64)}`,
   model: {
     requestedModelId: "openai/gpt-5.4",
+    requestedProviderId: "openai",
     responseModelId: "gpt-5.4-2026-03-05",
     responseId: "response-1",
     generatedAt: "2026-12-05T03:00:00.000Z",

@@ -11,6 +11,7 @@ const SYMBOL = /^[a-z][a-z0-9_]{0,63}$/u;
 const CLAIM_ID = /^[a-z][a-z0-9_]{0,127}$/u;
 
 export const MIRROR_REFLECTION_MODEL = process.env.MIRROR_REFLECTION_MODEL ?? "openai/gpt-5.4";
+export const MIRROR_REFLECTION_PROVIDER = process.env.MIRROR_REFLECTION_PROVIDER ?? "openai";
 export const MIRROR_REFLECTION_PROTOCOL = "mirror_dyad_phase_two/v1";
 
 const ObservationSchema = z.object({
@@ -70,6 +71,7 @@ export interface MirrorModelGeneration {
 
 export interface MirrorModelRunnerInput {
   model: string;
+  provider: string;
   instructions: string;
   prompt: string;
   zeroDataRetention: true;
@@ -87,6 +89,7 @@ interface MirrorReflectionBatch {
   authorIdentityDigest: string;
   model: {
     requestedModelId: string;
+    requestedProviderId: string;
     responseModelId: string;
     responseId: string;
     generatedAt: string;
@@ -180,6 +183,7 @@ async function runConfiguredModel(input: MirrorModelRunnerInput): Promise<Mirror
     prompt: input.prompt,
     providerOptions: {
       gateway: {
+        only: [input.provider],
         zeroDataRetention: input.zeroDataRetention,
         disallowPromptTraining: input.disallowPromptTraining,
         has: ["structured-output"],
@@ -207,6 +211,7 @@ export async function generateMirrorReflectionBatch(
   const request = validateRequest(raw);
   const modelInput: MirrorModelRunnerInput = {
     model: MIRROR_REFLECTION_MODEL,
+    provider: MIRROR_REFLECTION_PROVIDER,
     instructions: [
       "You are the Phase Two reflection engine inside Jennifer's Mirror Protocol.",
       "Follow the locked four-layer order: Surface Truth → Sensory/Metaphor → Hidden Cost → Risk If Unchanged.",
@@ -221,6 +226,7 @@ export async function generateMirrorReflectionBatch(
   const authorIdentityDigest = digest({
     schema: "chimera_foundry.mirror_reflection_author/v1",
     requestedModelId: modelInput.model,
+    requestedProviderId: modelInput.provider,
     protocol: MIRROR_REFLECTION_PROTOCOL as typeof MIRROR_REFLECTION_PROTOCOL,
     privacy: { zeroDataRetention: true, disallowPromptTraining: true },
   });
@@ -233,6 +239,7 @@ export async function generateMirrorReflectionBatch(
     authorIdentityDigest,
     model: {
       requestedModelId: modelInput.model,
+      requestedProviderId: modelInput.provider,
       responseModelId: generation.receipt.responseModelId,
       responseId: generation.receipt.responseId,
       generatedAt: generation.receipt.generatedAt,
