@@ -111,6 +111,29 @@
         "media/chamber-restored-evidence-v1/still-end.webp"
       ],
       "proof_layers": []
+    },
+    {
+      "cue_id": "scribe-arrives",
+      "event_type": "admission.prepared",
+      "accessible_event_text": "The scribe moth carries one event-bound receipt into the archive and leaves it visibly PREPARED but unsealed, without claiming commit, GOLD, or ancestry.",
+      "loading": "lazy",
+      "variants": [
+        {
+          "path": "media/scribe-arrives-evidence-v1/atlas.webp",
+          "codec": "webp-atlas",
+          "columns": 6,
+          "rows": 8,
+          "frame_width": 866,
+          "frame_height": 577
+        }
+      ],
+      "poster": "media/scribe-arrives-evidence-v1/poster.webp",
+      "reduced_stills": [
+        "media/scribe-arrives-evidence-v1/still-beginning.webp",
+        "media/scribe-arrives-evidence-v1/still-receipt-prepared.webp",
+        "media/scribe-arrives-evidence-v1/still-end.webp"
+      ],
+      "proof_layers": []
     }
   ]
 }

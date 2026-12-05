@@ -1,0 +1,364 @@
+{
+  "schema": "living_ancestral_forge_asset_receipt/v1",
+  "contract_id": "admission-prepared-page-unsealed",
+  "cue_map_version": 1,
+  "cue_id": "scribe-arrives",
+  "event_type": "admission.prepared",
+  "actor": "scribe-moth",
+  "states": {
+    "beginning": "ADMISSION_QUEUE",
+    "irreversible": "RECEIPT_PREPARED",
+    "end": "PAGE_UNSEALED"
+  },
+  "frame_count": 48,
+  "fps": 12,
+  "safe_cuts": [
+    {
+      "cut_id": "beginning",
+      "frame": 0,
+      "state_id": "ADMISSION_QUEUE"
+    },
+    {
+      "cut_id": "receipt-prepared",
+      "frame": 27,
+      "state_id": "RECEIPT_PREPARED"
+    },
+    {
+      "cut_id": "end",
+      "frame": 47,
+      "state_id": "PAGE_UNSEALED"
+    }
+  ],
+  "dope_sheet": {
+    "path": "dope-sheets/admission-prepared.json",
+    "sha256": "37428f4516dbbd8bd41d84d30354862d6c150005f9fc2250edb33563a4b1cbba"
+  },
+  "capture": {
+    "method": "authored_cut_paper",
+    "camera": "locked copy stand body 01",
+    "exposure": "manual fixed exposure",
+    "lighting": "registered paper lantern practical"
+  },
+  "source_frames": [
+    {
+      "frame": 0,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0000.png",
+      "sha256": "d406f4a064939350e8d38d6fdc88a025132601cfffbdbb3890ace0eb964a39c1"
+    },
+    {
+      "frame": 1,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0001.png",
+      "sha256": "d406f4a064939350e8d38d6fdc88a025132601cfffbdbb3890ace0eb964a39c1"
+    },
+    {
+      "frame": 2,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0002.png",
+      "sha256": "542319b666aa5bb3634c6e8f4557939b10f950fd2908f10ee641e0243074e02b"
+    },
+    {
+      "frame": 3,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0003.png",
+      "sha256": "542319b666aa5bb3634c6e8f4557939b10f950fd2908f10ee641e0243074e02b"
+    },
+    {
+      "frame": 4,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0004.png",
+      "sha256": "542319b666aa5bb3634c6e8f4557939b10f950fd2908f10ee641e0243074e02b"
+    },
+    {
+      "frame": 5,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0005.png",
+      "sha256": "d406f4a064939350e8d38d6fdc88a025132601cfffbdbb3890ace0eb964a39c1"
+    },
+    {
+      "frame": 6,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0006.png",
+      "sha256": "4ca0b3e60231b344a0d36a82fa7b97b5445732588bbdedb535a21813bad5d838"
+    },
+    {
+      "frame": 7,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0007.png",
+      "sha256": "70ce59244b814ed6cece39e40d2743d72823ff60878e512d87b7f9ddec258d03"
+    },
+    {
+      "frame": 8,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0008.png",
+      "sha256": "96636c0fc64215e3a951b51eb15f353d78d96c15da2e290ff920756cc6a0fbb6"
+    },
+    {
+      "frame": 9,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0009.png",
+      "sha256": "d21349a1dd5004d2cb236e63e61f1df0a5c6fa2186a58962cb69a93d73a58a7c"
+    },
+    {
+      "frame": 10,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0010.png",
+      "sha256": "146a7f4267b32bcc06a949034892259a82ac291e9df57925854b189ae8983674"
+    },
+    {
+      "frame": 11,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0011.png",
+      "sha256": "0696074bf8d3e67e8feb66093a6679780fffdc4de96f2afe1ed21e9606731427"
+    },
+    {
+      "frame": 12,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0012.png",
+      "sha256": "d75671dcd7d9811f9f6e6258e3760f20dbf5e85a355e199a5a6112ed35e56bdb"
+    },
+    {
+      "frame": 13,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0013.png",
+      "sha256": "7856cc8e9d5ff5ca346026ccc7374f5d2a53f9cbaf4bbe3effb954a1b3fc7b45"
+    },
+    {
+      "frame": 14,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0014.png",
+      "sha256": "552c53cc3b9b25729658314fbd65fb8861effd90545683fe6703b02bbb640428"
+    },
+    {
+      "frame": 15,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0015.png",
+      "sha256": "26b4f37d525dfc9209dc4b4c34fea8ce7002175a40cda763748e3966c17dc199"
+    },
+    {
+      "frame": 16,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0016.png",
+      "sha256": "8d4be4b19d9ad08d5fb19ba355ff9d5349c141c1694a1aa7dffb8662b5640e11"
+    },
+    {
+      "frame": 17,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0017.png",
+      "sha256": "948ab2c39bdfcd68dca2fe0890d7adee51eb423fc69cb15462aec8740ca5bb34"
+    },
+    {
+      "frame": 18,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0018.png",
+      "sha256": "1b72fbe563ba003559336c18af4a4c0086c9fc4f7b35336ea8457ef6d1ce3cb2"
+    },
+    {
+      "frame": 19,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0019.png",
+      "sha256": "24a2601366c6034dcb5b837112a57743238da4027d38d0eb0e0812ed70a1cfb3"
+    },
+    {
+      "frame": 20,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0020.png",
+      "sha256": "f23afabc9dae0fb38a4a8fbf16bb79a8333b9068b5db3e9eae0c71d6398e87a9"
+    },
+    {
+      "frame": 21,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0021.png",
+      "sha256": "ba1477dae04b093a9756f704d983ebb7acf5367ab2ae5e0e9efe75aead04a268"
+    },
+    {
+      "frame": 22,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0022.png",
+      "sha256": "798d02ff3a0c3aa00c7796b01f808e84983dbc7515e1d7bffd2e7bc5fb071b85"
+    },
+    {
+      "frame": 23,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0023.png",
+      "sha256": "baa7bb579490da2f8a68be86e767c89dedecf4d930da1a2da3edfbc7ce141075"
+    },
+    {
+      "frame": 24,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0024.png",
+      "sha256": "9fbb7761951027bc09a0545b00bf0134e062d73ba7d7d2857514ad57aa726d8b"
+    },
+    {
+      "frame": 25,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0025.png",
+      "sha256": "52199b896c3cd165ac8c11d9d20fe4b8d076505e8624e898d68082fafca8816e"
+    },
+    {
+      "frame": 26,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0026.png",
+      "sha256": "b24bcc273ec36ecc825645e0a2359b2d49e763eb5d583ea6a0d946364a0c0461"
+    },
+    {
+      "frame": 27,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0027.png",
+      "sha256": "ae0e4aaff3a18f9e655d036e7c6fea8e3bb0c677240b99aad9e04dfbfcef1134"
+    },
+    {
+      "frame": 28,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0028.png",
+      "sha256": "5e9e8b234db16d2b65085e946db124362c2817b0d9354e1a59f79e3495e88bb2"
+    },
+    {
+      "frame": 29,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0029.png",
+      "sha256": "fd994de09cbaa1b58a99f6b47010d7b68619afe2060701a736780d72e9498856"
+    },
+    {
+      "frame": 30,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0030.png",
+      "sha256": "c1232cf18fd3aa31f13bbb0e967d33d02ac0a1e5c7557b2196949ba5b836251d"
+    },
+    {
+      "frame": 31,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0031.png",
+      "sha256": "495aa1d425bb8ffd2afb55f268364f4b87d4804ba8c3fa5fa346073cebe623c8"
+    },
+    {
+      "frame": 32,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0032.png",
+      "sha256": "1a8195b4c7c5fca20a748583e9733412e7ddaebfe6d8ffa17470c4e489932bc1"
+    },
+    {
+      "frame": 33,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0033.png",
+      "sha256": "dd488d6d093af6f1dccc67bec278b6b0ae369681dadfdd9423a2b29b3edb0b5c"
+    },
+    {
+      "frame": 34,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0034.png",
+      "sha256": "53d6e5ad24db5fa9253036d709363177a7705889d18360aeea648e75455b539f"
+    },
+    {
+      "frame": 35,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0035.png",
+      "sha256": "2a52e0d6490e3b63f009a2101380624f99610ad843c8f149f66d2a94e3eddeec"
+    },
+    {
+      "frame": 36,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0036.png",
+      "sha256": "33b2f027ad92b56c8076e0fa06527ff167d5d54ccf7191b81a071bc668cfa1b7"
+    },
+    {
+      "frame": 37,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0037.png",
+      "sha256": "e3fef7bee711cc9639115abbb4360a32fd6c5958457386b3ae7bf0f41c67997c"
+    },
+    {
+      "frame": 38,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0038.png",
+      "sha256": "67b7fa727faf55230529b70b539e70c04f86010b8def65884b60e99db9153f04"
+    },
+    {
+      "frame": 39,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0039.png",
+      "sha256": "bc831573be1ff6c9c22a0ce3d9251b093ab5e022e7c3075a38801c5aad671592"
+    },
+    {
+      "frame": 40,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0040.png",
+      "sha256": "c7d173cec4e8cc1d1358988b705f719315200e78b7387b9ff7c8843971a3754b"
+    },
+    {
+      "frame": 41,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0041.png",
+      "sha256": "f4c5ecd86444b8f54ba1dcc4d8a67fd95c59b6255da272cf2a1e0671d9f88409"
+    },
+    {
+      "frame": 42,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0042.png",
+      "sha256": "1bac3162c2a4c7bc505b6e7a7f2ea042d9ea11ed0cbf371d1f370480b5ea1b20"
+    },
+    {
+      "frame": 43,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0043.png",
+      "sha256": "45be8e2dd15f82341bb1ae84597ce8bc102eea64828908e021e74ad77453cdc4"
+    },
+    {
+      "frame": 44,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0044.png",
+      "sha256": "2fd481fb59662b5af6de3dc0b6a01900d28b58494924022554cd1af55dda98ca"
+    },
+    {
+      "frame": 45,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0045.png",
+      "sha256": "cc66374b060caf0970231500516cff84219cdc1edd729a7eb25bcd588c809c97"
+    },
+    {
+      "frame": 46,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0046.png",
+      "sha256": "5b7827f649fc0640f7ce2262a4da1cd550a2654277bf8a62d0a6a6d3afdff68b"
+    },
+    {
+      "frame": 47,
+      "path": "media/stop-motion/production/scribe-arrives/frames/frame-0047.png",
+      "sha256": "18e0b65df49b721b765bcb2c38dff295a2fc25bc778ffaec43e4727dc7a5a876"
+    }
+  ],
+  "exports": [
+    {
+      "kind": "motion",
+      "path": "media/scribe-arrives-evidence-v1/atlas.webp",
+      "sha256": "5675a060ac6706655ef14a4db11a2598657a4bf37d55e419c3dff4949cfdd03f",
+      "width": 5196,
+      "height": 4616,
+      "byte_count": 960570,
+      "codec": "webp-atlas",
+      "represented_states": [
+        "ADMISSION_QUEUE",
+        "RECEIPT_PREPARED",
+        "PAGE_UNSEALED"
+      ]
+    },
+    {
+      "kind": "poster",
+      "path": "media/scribe-arrives-evidence-v1/poster.webp",
+      "sha256": "ae90ffba1188e8ca65590cde4cbfb8ddb41943839309339e21d5a9c423c47df8",
+      "width": 866,
+      "height": 577,
+      "byte_count": 19580,
+      "codec": "webp",
+      "represented_states": [
+        "ADMISSION_QUEUE"
+      ]
+    },
+    {
+      "kind": "reduced_still",
+      "path": "media/scribe-arrives-evidence-v1/still-beginning.webp",
+      "sha256": "ae90ffba1188e8ca65590cde4cbfb8ddb41943839309339e21d5a9c423c47df8",
+      "width": 866,
+      "height": 577,
+      "byte_count": 19580,
+      "codec": "webp",
+      "represented_states": [
+        "ADMISSION_QUEUE"
+      ]
+    },
+    {
+      "kind": "reduced_still",
+      "path": "media/scribe-arrives-evidence-v1/still-receipt-prepared.webp",
+      "sha256": "ce85bddbfb24177a10e71e41ee328e25a2dec06fec45be9dbe74728e580062a1",
+      "width": 866,
+      "height": 577,
+      "byte_count": 21760,
+      "codec": "webp",
+      "represented_states": [
+        "RECEIPT_PREPARED"
+      ]
+    },
+    {
+      "kind": "reduced_still",
+      "path": "media/scribe-arrives-evidence-v1/still-end.webp",
+      "sha256": "b65453c7b402f6f6b3ca04b81bda14de7b820add8f166e57ae3ef7cc01be244a",
+      "width": 866,
+      "height": 577,
+      "byte_count": 22820,
+      "codec": "webp",
+      "represented_states": [
+        "PAGE_UNSEALED"
+      ]
+    }
+  ],
+  "licenses": [
+    {
+      "asset": "Room VI Admission Archive, scribe moth, unsealed prepared receipt, drawers, desk, and lantern",
+      "holder": "Wren Research project",
+      "terms": "original locally authored project asset; no external pixel sources"
+    }
+  ],
+  "evidence_mapping": {
+    "event_ids": [
+      "sha256:67c9903d42e9a3d33c31d980bd78d896c0020f1520ec8d8d6c464adb43d74b12"
+    ],
+    "evidence_refs": [
+      "event:admission.prepared",
+      "field:receipt_id"
+    ]
+  }
+}

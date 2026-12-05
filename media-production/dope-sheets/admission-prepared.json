@@ -1,0 +1,399 @@
+{
+  "schema": "living_ancestral_forge_dope_sheet/v1",
+  "production_status": "ACCEPTED",
+  "contract_id": "admission-prepared-page-unsealed",
+  "cue_id": "scribe-arrives",
+  "event_type": "admission.prepared",
+  "actor": "scribe-moth",
+  "frame_count": 48,
+  "fps": 12,
+  "capture": {
+    "method": "authored_cut_paper",
+    "camera": "locked copy stand body 01",
+    "exposure": "manual fixed exposure",
+    "lighting": "registered paper lantern practical"
+  },
+  "safe_cuts": [
+    {
+      "cut_id": "beginning",
+      "frame": 0,
+      "state_id": "ADMISSION_QUEUE"
+    },
+    {
+      "cut_id": "receipt-prepared",
+      "frame": 27,
+      "state_id": "RECEIPT_PREPARED"
+    },
+    {
+      "cut_id": "end",
+      "frame": 47,
+      "state_id": "PAGE_UNSEALED"
+    }
+  ],
+  "source_frame_directory": "media/stop-motion/production/scribe-arrives/frames",
+  "references": [
+    {
+      "reference_id": "restoration-palette-handoff",
+      "role": "previsual-palette",
+      "path": "web/public/media/chamber-restored-evidence-v1/still-end.webp",
+      "sha256": "509ae659c5723b2fee5ac2bf52e0f335effea49dea805ccae3cfdfde5035b67e",
+      "status": "PREVISUAL_ONLY",
+      "note": "Room V's terminal still registers the black-glass, paper, and amber palette only; all Admission Archive production pixels are independently authored."
+    }
+  ],
+  "identity_checklist": [
+    "one three-eye scribe moth with four countable paper wings",
+    "one event-bound prepared receipt remains visibly unsealed",
+    "fifteen fixed archive drawers and one fixed paper desk",
+    "no commit seal, GOLD status, lineage edge, or ancestry mark",
+    "locked canvas with original local SVG layers and no interpolated production frames"
+  ],
+  "evidence_mapping": {
+    "evidence_view": "admission-receipt",
+    "evidence_refs": [
+      "event:admission.prepared",
+      "field:receipt_id"
+    ]
+  },
+  "frame_actions": [
+    {
+      "frame": 0,
+      "event_phase": "beginning",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 0",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal.",
+      "safe_cut_id": "beginning"
+    },
+    {
+      "frame": 1,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 0",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 2,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 1",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 3,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 2",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 4,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 3",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 5,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 0",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 6,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 1",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 7,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 2",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 8,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 3",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 9,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 0",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 10,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 1",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 11,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 2",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 12,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 3",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 13,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 0",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 14,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 1",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 15,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 2",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 16,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 3",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 17,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 0",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 18,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 1",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 19,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 2",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 20,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 3",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 21,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 0",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 22,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 1",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 23,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 2",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 24,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 3",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 25,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 0",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 26,
+      "event_phase": "transition",
+      "state_id": "ADMISSION_QUEUE",
+      "pose": "scribe carries unsealed page; wing pose 1",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 27,
+      "event_phase": "irreversible",
+      "state_id": "RECEIPT_PREPARED",
+      "pose": "unsealed page on desk; 1 prepared lines visible",
+      "action": "Lock the event-bound PREPARED receipt while keeping the page visibly unsealed.",
+      "safe_cut_id": "receipt-prepared"
+    },
+    {
+      "frame": 28,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_PREPARED",
+      "pose": "unsealed page on desk; 1 prepared lines visible",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 29,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_PREPARED",
+      "pose": "unsealed page on desk; 1 prepared lines visible",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 30,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_PREPARED",
+      "pose": "unsealed page on desk; 2 prepared lines visible",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 31,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_PREPARED",
+      "pose": "unsealed page on desk; 2 prepared lines visible",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 32,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_PREPARED",
+      "pose": "unsealed page on desk; 3 prepared lines visible",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 33,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_PREPARED",
+      "pose": "unsealed page on desk; 3 prepared lines visible",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 34,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_PREPARED",
+      "pose": "unsealed page on desk; 4 prepared lines visible",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 35,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_PREPARED",
+      "pose": "unsealed page on desk; 4 prepared lines visible",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 36,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_PREPARED",
+      "pose": "unsealed page on desk; 5 prepared lines visible",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 37,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_PREPARED",
+      "pose": "unsealed page on desk; 5 prepared lines visible",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 38,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_PREPARED",
+      "pose": "unsealed page on desk; 5 prepared lines visible",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 39,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_PREPARED",
+      "pose": "unsealed page on desk; 5 prepared lines visible",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 40,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_PREPARED",
+      "pose": "unsealed page on desk; 5 prepared lines visible",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 41,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_PREPARED",
+      "pose": "unsealed page on desk; 5 prepared lines visible",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 42,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_PREPARED",
+      "pose": "unsealed page on desk; 5 prepared lines visible",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 43,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_PREPARED",
+      "pose": "unsealed page on desk; 5 prepared lines visible",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 44,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_PREPARED",
+      "pose": "unsealed page on desk; 5 prepared lines visible",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 45,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_PREPARED",
+      "pose": "unsealed page on desk; 5 prepared lines visible",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 46,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_PREPARED",
+      "pose": "unsealed page on desk; 5 prepared lines visible",
+      "action": "Replace only the declared moth, page, ink, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 47,
+      "event_phase": "end",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page on desk; 5 prepared lines visible",
+      "action": "Settle the unsealed page without claiming commit, GOLD, or a lineage edge.",
+      "safe_cut_id": "end"
+    }
+  ]
+}
