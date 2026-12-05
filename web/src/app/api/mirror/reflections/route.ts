@@ -7,7 +7,7 @@ import {
 } from "../../../../server/mirror/reflection-engine";
 
 export const runtime = "nodejs";
-export const maxDuration = 60;
+export const maxDuration = 300;
 
 const MAX_REQUEST_BYTES = 800_000;
 

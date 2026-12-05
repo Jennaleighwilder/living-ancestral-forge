@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { ROOMS } from "../../../../components/room/room-contracts";
-import { createMirrorReflectionPost } from "./route";
+import { createMirrorReflectionPost, maxDuration } from "./route";
 
 const DIGEST = (value: string) => `sha256:${value.repeat(64)}`;
 
@@ -20,6 +20,10 @@ function body() {
 }
 
 describe("Mirror reflection route", () => {
+  it("allows the structured seven-room model read to use the Fluid Compute duration", () => {
+    expect(maxDuration).toBe(300);
+  });
+
   it("returns only the validated reflection batch produced by the configured engine", async () => {
     const batch = { schema: "chimera_foundry.mirror_reflection_batch/v1", batchDigest: DIGEST("a") };
     const generate = vi.fn().mockResolvedValue(batch);
