@@ -1,0 +1,485 @@
+{
+  "schema": "living_ancestral_forge_dope_sheet/v1",
+  "production_status": "ACCEPTED",
+  "contract_id": "admission-committed-lineage-rooted",
+  "cue_id": "root-joins",
+  "event_type": "lineage.edge_created",
+  "actor": "threadkeeper",
+  "frame_count": 60,
+  "fps": 12,
+  "capture": {
+    "method": "authored_cut_paper",
+    "camera": "locked copy stand body 01",
+    "exposure": "manual fixed exposure",
+    "lighting": "registered gold thread practical"
+  },
+  "safe_cuts": [
+    {
+      "cut_id": "beginning",
+      "frame": 0,
+      "state_id": "PAGE_UNSEALED"
+    },
+    {
+      "cut_id": "receipt-committed",
+      "frame": 29,
+      "state_id": "RECEIPT_COMMITTED"
+    },
+    {
+      "cut_id": "end",
+      "frame": 59,
+      "state_id": "LINEAGE_ROOTED"
+    }
+  ],
+  "source_frame_directory": "media/stop-motion/production/root-joins/frames",
+  "references": [
+    {
+      "reference_id": "unsealed-page-palette-handoff",
+      "role": "previsual-palette",
+      "path": "web/public/media/scribe-arrives-evidence-v1/still-end.webp",
+      "sha256": "b65453c7b402f6f6b3ca04b81bda14de7b820add8f166e57ae3ef7cc01be244a",
+      "status": "PREVISUAL_ONLY",
+      "note": "The PREPARED terminal still registers only the archive palette and unsealed starting state; all root-joins production pixels are independently authored."
+    }
+  ],
+  "identity_checklist": [
+    "one three-eye brass-spool threadkeeper with six countable paper legs",
+    "two recorded parent nodes and exactly one recorded GOLD child node",
+    "no gold root is visible before the COMMITTED seal at frame 29",
+    "no SCAR outcome can acquire a lineage root",
+    "the final two-branch root is authority-bound to lineage.edge_created",
+    "locked canvas with original local SVG layers and no interpolated production frames"
+  ],
+  "evidence_mapping": {
+    "evidence_view": "lineage-proof",
+    "evidence_refs": [
+      "event:lineage.edge_created",
+      "field:parent_ids",
+      "field:child_id"
+    ]
+  },
+  "frame_actions": [
+    {
+      "frame": 0,
+      "event_phase": "beginning",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 0; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld.",
+      "safe_cut_id": "beginning"
+    },
+    {
+      "frame": 1,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 0; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 2,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 1; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 3,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 2; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 4,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 3; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 5,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 0; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 6,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 1; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 7,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 2; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 8,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 3; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 9,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 0; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 10,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 1; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 11,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 2; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 12,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 3; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 13,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 0; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 14,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 1; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 15,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 2; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 16,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 3; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 17,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 0; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 18,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 1; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 19,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 2; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 20,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 3; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 21,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 0; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 22,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 1; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 23,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 2; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 24,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 3; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 25,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 0; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 26,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 1; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 27,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 2; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 28,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "threadkeeper pose 3; commit seal 0; declared root length 0 of 31",
+      "action": "Move the threadkeeper around the unsealed page; keep every ancestry filament withheld."
+    },
+    {
+      "frame": 29,
+      "event_phase": "irreversible",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 0; commit seal 1; declared root length 1 of 31",
+      "action": "Apply the event-bound COMMITTED GOLD seal and admit the first visible unit of the recorded lineage edge.",
+      "safe_cut_id": "receipt-committed"
+    },
+    {
+      "frame": 30,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 1; commit seal 1; declared root length 2 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 31,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 2; commit seal 1; declared root length 3 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 32,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 3; commit seal 1; declared root length 4 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 33,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 0; commit seal 1; declared root length 5 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 34,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 1; commit seal 1; declared root length 6 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 35,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 2; commit seal 1; declared root length 7 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 36,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 3; commit seal 1; declared root length 8 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 37,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 0; commit seal 1; declared root length 9 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 38,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 1; commit seal 1; declared root length 10 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 39,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 2; commit seal 1; declared root length 11 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 40,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 3; commit seal 1; declared root length 12 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 41,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 0; commit seal 1; declared root length 13 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 42,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 1; commit seal 1; declared root length 14 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 43,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 2; commit seal 1; declared root length 15 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 44,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 3; commit seal 1; declared root length 16 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 45,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 0; commit seal 1; declared root length 17 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 46,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 1; commit seal 1; declared root length 18 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 47,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 2; commit seal 1; declared root length 19 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 48,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 3; commit seal 1; declared root length 20 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 49,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 0; commit seal 1; declared root length 21 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 50,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 1; commit seal 1; declared root length 22 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 51,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 2; commit seal 1; declared root length 23 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 52,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 3; commit seal 1; declared root length 24 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 53,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 0; commit seal 1; declared root length 25 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 54,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 1; commit seal 1; declared root length 26 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 55,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 2; commit seal 1; declared root length 27 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 56,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 3; commit seal 1; declared root length 28 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 57,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 0; commit seal 1; declared root length 29 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 58,
+      "event_phase": "transition",
+      "state_id": "RECEIPT_COMMITTED",
+      "pose": "threadkeeper pose 1; commit seal 1; declared root length 30 of 31",
+      "action": "Replace the declared gold-root segment and threadkeeper pose without interpolation or inferred ancestry."
+    },
+    {
+      "frame": 59,
+      "event_phase": "end",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 0; commit seal 1; declared root length 31 of 31",
+      "action": "Settle two recorded parent roots into the one recorded GOLD child only after the lineage edge exists.",
+      "safe_cut_id": "end"
+    }
+  ]
+}

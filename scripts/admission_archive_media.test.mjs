@@ -51,3 +51,25 @@ test("Room VI ABORTED receipt binds 48 source frames and failure evidence", asyn
   ]);
   assert.deepEqual(receipt.evidence_mapping.evidence_refs, ["event:admission.aborted", "field:reason"]);
 });
+
+test("Room VI registers the committed lineage cue without inventing an AI hero film", async () => {
+  const runtime = await json("web/public/media/runtime-manifest.json");
+  const cue = runtime.assets.find((asset) => asset.cue_id === "root-joins");
+  assert.ok(cue, "root-joins runtime media must be registered");
+  assert.equal(cue.event_type, "lineage.edge_created");
+  assert.equal(cue.hero_film, undefined);
+  assert.equal(cue.reduced_stills.length, 3);
+  assert.equal(new Set([cue.poster, ...cue.reduced_stills]).size, 4);
+});
+
+test("Room VI lineage receipt binds 60 source frames and exact ancestry evidence", async () => {
+  const receipt = await json("media-production/receipts/root-joins.json");
+  assert.equal(receipt.capture.method, "authored_cut_paper");
+  assert.equal(receipt.source_frames.length, 60);
+  assert.deepEqual(receipt.exports.map((asset) => asset.kind), [
+    "motion", "poster", "reduced_still", "reduced_still", "reduced_still",
+  ]);
+  assert.deepEqual(receipt.evidence_mapping.evidence_refs, [
+    "event:lineage.edge_created", "field:parent_ids", "field:child_id",
+  ]);
+});

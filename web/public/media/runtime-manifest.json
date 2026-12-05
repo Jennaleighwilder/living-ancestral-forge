@@ -157,6 +157,29 @@
         "media/admission-aborted-page-evidence-v1/still-end.webp"
       ],
       "proof_layers": []
+    },
+    {
+      "cue_id": "root-joins",
+      "event_type": "lineage.edge_created",
+      "accessible_event_text": "After the receipt commits a GOLD outcome, the threadkeeper grows two recorded parent branches into exactly one recorded child and settles the database-accepted lineage root.",
+      "loading": "lazy",
+      "variants": [
+        {
+          "path": "media/root-joins-evidence-v1/atlas.webp",
+          "codec": "webp-atlas",
+          "columns": 6,
+          "rows": 10,
+          "frame_width": 774,
+          "frame_height": 516
+        }
+      ],
+      "poster": "media/root-joins-evidence-v1/poster.webp",
+      "reduced_stills": [
+        "media/root-joins-evidence-v1/still-beginning.webp",
+        "media/root-joins-evidence-v1/still-receipt-committed.webp",
+        "media/root-joins-evidence-v1/still-end.webp"
+      ],
+      "proof_layers": []
     }
   ]
 }
