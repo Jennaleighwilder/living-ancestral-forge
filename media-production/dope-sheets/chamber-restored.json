@@ -1,0 +1,484 @@
+{
+  "schema": "living_ancestral_forge_dope_sheet/v1",
+  "production_status": "ACCEPTED",
+  "contract_id": "rollback-restores-chamber",
+  "cue_id": "chamber-restored",
+  "event_type": "rollback.restored",
+  "actor": "custodian-beetles",
+  "frame_count": 60,
+  "fps": 12,
+  "capture": {
+    "method": "authored_cut_paper",
+    "camera": "locked copy stand body 01",
+    "exposure": "manual fixed exposure",
+    "lighting": "registered neutral restoration light"
+  },
+  "safe_cuts": [
+    {
+      "cut_id": "beginning",
+      "frame": 0,
+      "state_id": "ROOM_DISPLACED"
+    },
+    {
+      "cut_id": "restoration-locked",
+      "frame": 35,
+      "state_id": "RESTORATION_LOCKED"
+    },
+    {
+      "cut_id": "end",
+      "frame": 59,
+      "state_id": "ROOM_RESTORED"
+    }
+  ],
+  "source_frame_directory": "media/stop-motion/production/chamber-restored/frames",
+  "references": [
+    {
+      "reference_id": "cabinet-paper-palette",
+      "role": "previsual-palette",
+      "path": "web/public/media/cabinet-wakes/still-end.webp",
+      "sha256": "d741a64044875865ac5829e50e188b76d6b569dd84738c913d113207195dce8c",
+      "status": "PREVISUAL_ONLY",
+      "note": "Room I's terminal still registers the paper, wood, amber, and black-glass palette only; all Room V production pixels are independently authored."
+    }
+  ],
+  "identity_checklist": [
+    "four dark-glass custodian beetles remain countable during forward reassembly",
+    "six displaced fragments occupy six fixed home registrations by the restoration lock",
+    "before and after hash plates illuminate identically without inventing a digest",
+    "candidate terminal result remains sealed and visible throughout rollback restoration",
+    "no time reversal, evaluation erasure, generated pixels, or interpolated production frames"
+  ],
+  "evidence_mapping": {
+    "evidence_view": "rollback-proof",
+    "evidence_refs": [
+      "event:rollback.restored",
+      "field:before_sha256",
+      "field:after_sha256"
+    ]
+  },
+  "frame_actions": [
+    {
+      "frame": 0,
+      "event_phase": "beginning",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 0 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal.",
+      "safe_cut_id": "beginning"
+    },
+    {
+      "frame": 1,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 0 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 2,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 0 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 3,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 0 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 4,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 0 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 5,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 0 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 6,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 1 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 7,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 1 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 8,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 1 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 9,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 1 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 10,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 1 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 11,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 2 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 12,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 2 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 13,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 2 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 14,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 2 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 15,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 2 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 16,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 3 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 17,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 3 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 18,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 3 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 19,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 3 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 20,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 3 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 21,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 4 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 22,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 4 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 23,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 4 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 24,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 4 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 25,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 4 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 26,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 5 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 27,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 5 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 28,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 5 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 29,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 5 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 30,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 5 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 31,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 6 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 32,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 6 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 33,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 6 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 34,
+      "event_phase": "transition",
+      "state_id": "ROOM_DISPLACED",
+      "pose": "custodians return fragments; 6 of 6 registered home",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 35,
+      "event_phase": "irreversible",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 1; equality light 0",
+      "action": "Lock the assembled room without altering or erasing the candidate's terminal result.",
+      "safe_cut_id": "restoration-locked"
+    },
+    {
+      "frame": 36,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 2; equality light 1",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 37,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 2; equality light 1",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 38,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 2; equality light 1",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 39,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 2; equality light 1",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 40,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 3; equality light 2",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 41,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 3; equality light 2",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 42,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 3; equality light 2",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 43,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 3; equality light 2",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 44,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 4; equality light 3",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 45,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 4; equality light 3",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 46,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 4; equality light 3",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 47,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 4; equality light 3",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 48,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 5; equality light 4",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 49,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 5; equality light 4",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 50,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 5; equality light 4",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 51,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 5; equality light 4",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 52,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 5; equality light 5",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 53,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 5; equality light 5",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 54,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 5; equality light 5",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 55,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 5; equality light 5",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 56,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 5; equality light 5",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 57,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 5; equality light 5",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 58,
+      "event_phase": "transition",
+      "state_id": "RESTORATION_LOCKED",
+      "pose": "room assembled; seal stage 5; equality light 5",
+      "action": "Replace only the declared fragment, beetle, seal, hash-light, or dust layer; never interpolate or depict time reversal."
+    },
+    {
+      "frame": 59,
+      "event_phase": "end",
+      "state_id": "ROOM_RESTORED",
+      "pose": "restored room settled; equality close admitted",
+      "action": "Resolve the restored endpoint only after the event-bound before and after hashes match.",
+      "safe_cut_id": "end"
+    }
+  ]
+}
