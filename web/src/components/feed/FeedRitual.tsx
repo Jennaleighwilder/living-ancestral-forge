@@ -41,13 +41,13 @@ export function FeedRitual({
   return (
     <section className="feed-cabinet" aria-labelledby="feed-title">
       <div>
-        <p className="eyebrow">BOUNDED VISITOR EXPERIMENT</p>
-        <h2 id="feed-title">Feed the room</h2>
-        <p>Choose a seed and the ranking lens. The Forge still runs all three matched controls.</p>
+        <p className="eyebrow">THE OUTER KEY</p>
+        <h2 id="feed-title">Wind the cabinet</h2>
+        <p>Place a seed in the first room. The inner mechanism still runs all three matched controls.</p>
       </div>
       <form aria-label="Feed the room" onSubmit={(event) => void submit(event)}>
         <label>
-          <span>Seed</span>
+          <span>Seed key</span>
           <input
             name="seed"
             inputMode="numeric"
@@ -57,7 +57,7 @@ export function FeedRitual({
           />
         </label>
         <label>
-          <span>Ranking strategy</span>
+          <span>Ranking lens</span>
           <select
             name="narrative_focus"
             value={strategy}
@@ -70,14 +70,17 @@ export function FeedRitual({
           </select>
         </label>
         <label>
-          <span>Environment preset</span>
+          <span>World</span>
           <select name="environment" defaultValue="two-threshold" disabled={disabled || submitting}>
             <option value="two-threshold">Two-threshold state retention · V1</option>
           </select>
         </label>
-        <button type="submit" disabled={disabled || submitting}>Feed the room</button>
+        <button type="submit" aria-label="Feed the room" disabled={disabled || submitting}>Turn the seed key</button>
       </form>
-      <p className="feed-limit">No executable code · hidden fixtures immutable · visitor results isolated for 24 hours</p>
+      <details className="feed-limit">
+        <summary>What the outer key permits</summary>
+        <p>No executable code · hidden fixtures immutable · visitor results isolated for 24 hours</p>
+      </details>
       {error ? (
         <div className="feed-error" role="alert">
           <strong>{externalError ? "Visitor feed declined" : "Invalid feed"}</strong>

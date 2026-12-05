@@ -3,9 +3,15 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { FINAL_PROOFS, initialMediaCueRegistry } from "../../lib/media/cue-registry";
 import type { FinalProofSelection } from "../../lib/media/playback-machine";
+import { pythonProducedEvents } from "../../lib/schemas/fixtures";
+import type { DomainEventV1 } from "../../lib/schemas/forge";
 import { UnlockTransition } from "./UnlockTransition";
 
-const EVENT_ID = `sha256:${"a".repeat(64)}`;
+function eventOfType(eventType: string): DomainEventV1 {
+  const event = pythonProducedEvents.find((candidate) => candidate.event_type === eventType);
+  if (!event) throw new TypeError(`fixture does not contain ${eventType}`);
+  return event as unknown as DomainEventV1;
+}
 
 afterEach(() => {
   cleanup();
@@ -43,9 +49,8 @@ describe("finale visual proof gate", () => {
       render(
         <UnlockTransition
           runId="run-fixture"
-          eventId={EVENT_ID}
-          eventType={cue.event_type}
-          childId={null}
+          shell={7}
+          event={eventOfType(cue.event_type)}
           cue={cue}
           finalProofs={{ ...all, [missing]: false }}
           onDismiss={() => undefined}
@@ -106,9 +111,8 @@ describe("Room I hero film", () => {
     render(
       <UnlockTransition
         runId="run-room-one"
-        eventId={EVENT_ID}
-        eventType={cue.event_type}
-        childId={null}
+        shell={1}
+        event={eventOfType(cue.event_type)}
         cue={cue}
         onDismiss={() => undefined}
       />,
@@ -127,9 +131,8 @@ describe("Room I hero film", () => {
     render(
       <UnlockTransition
         runId="run-room-one-fallback"
-        eventId={EVENT_ID}
-        eventType={cue.event_type}
-        childId={null}
+        shell={1}
+        event={eventOfType(cue.event_type)}
         cue={cue}
         onDismiss={() => undefined}
       />,
@@ -137,5 +140,53 @@ describe("Room I hero film", () => {
 
     fireEvent.error(await screen.findByLabelText("Room I AI-assisted hero film"));
     expect(await screen.findByRole("figure", { name: "Authored frame atlas cabinet-wakes" })).toBeInTheDocument();
+  });
+
+  it("keeps only the sensory lane withheld until the exact Mirror answer is bound", async () => {
+    const cue = initialMediaCueRegistry.byCueId["cabinet-wakes"];
+    const event = eventOfType(cue.event_type);
+    const fetchMedia = vi.fn().mockResolvedValue({ ok: true, json: async () => roomOneManifest() });
+    vi.stubGlobal("fetch", fetchMedia);
+    const answer = "The tool became significant when it returned evidence I could inspect instead of asking me to trust its confidence.";
+    const { rerender } = render(
+      <UnlockTransition
+        runId="run-room-one-mirror"
+        shell={1}
+        event={event}
+        cue={cue}
+        mirrorConsent
+        onMirrorAuthorize={() => undefined}
+        onMirrorAnswer={() => undefined}
+        onDismiss={() => undefined}
+      />,
+    );
+
+    expect(screen.getByText(/What made this person significant/)).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("sensory projection is withheld");
+    expect(screen.queryByLabelText("Room I AI-assisted hero film")).not.toBeInTheDocument();
+    expect(fetchMedia).not.toHaveBeenCalled();
+
+    rerender(
+      <UnlockTransition
+        runId="run-room-one-mirror"
+        shell={1}
+        event={event}
+        cue={cue}
+        mirrorConsent
+        mirrorAnswer={{
+          room: 1,
+          questionId: "initial_activation",
+          questionText: "recorded exact question",
+          answerText: answer,
+          eventId: event.event_id,
+        }}
+        onMirrorAuthorize={() => undefined}
+        onMirrorAnswer={() => undefined}
+        onDismiss={() => undefined}
+      />,
+    );
+
+    expect(await screen.findByLabelText("Room I AI-assisted hero film")).toBeInTheDocument();
+    expect(screen.getByText(answer)).toBeInTheDocument();
   });
 });

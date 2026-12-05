@@ -16,6 +16,7 @@ export function WorldStage({ world, selectedCreatureId = null, onSelectCreature 
   ];
   return (
     <section className="living-world-stage" aria-label="Verified living world" data-cabinet={world.cabinet}>
+      <div className="world-canopy" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
       <header>
         <p className="eyebrow">VERIFIED EVENT WORLD</p>
         <h2>{world.cabinet === "ASLEEP" ? "The cabinet sleeps" : world.cabinet === "SEALED" ? "The cabinet holds a sealed run" : "The cabinet is awake"}</h2>
@@ -31,16 +32,19 @@ export function WorldStage({ world, selectedCreatureId = null, onSelectCreature 
           />
         ))}
       </div>
-      <div className="semantic-actor-grid">
-        <CustodianBeetles beetles={world.beetles} />
-        <ScribeMoth moth={world.scribeMoth} />
-        <HiddenGateWarden keys={world.warden.keys} />
-        <Threadkeeper connections={world.threadkeeper.connections} inheritedFamilies={world.threadkeeper.inheritedFamilies} />
-      </div>
-      <footer>
-        <span>{world.eventCount} verified events projected</span>
-        <code>{world.replayChecksum ?? "replay checksum pending"}</code>
-      </footer>
+      <details className="creature-workings">
+        <summary>Open the creatures’ working ledger</summary>
+        <div className="semantic-actor-grid">
+          <CustodianBeetles beetles={world.beetles} />
+          <ScribeMoth moth={world.scribeMoth} />
+          <HiddenGateWarden keys={world.warden.keys} />
+          <Threadkeeper connections={world.threadkeeper.connections} inheritedFamilies={world.threadkeeper.inheritedFamilies} />
+        </div>
+        <footer>
+          <span>{world.eventCount} verified events projected</span>
+          <code>{world.replayChecksum ?? "replay checksum pending"}</code>
+        </footer>
+      </details>
     </section>
   );
 }

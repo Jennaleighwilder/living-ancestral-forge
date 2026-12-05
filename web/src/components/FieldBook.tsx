@@ -6,6 +6,8 @@ import type { MediaBus } from "../lib/audio/media-bus";
 import type { CounterfactualLauncher, EvidenceCorpus } from "../lib/evidence/types";
 import { FINAL_PROOFS, terminalCueEventForShell } from "../lib/media/cue-registry";
 import type { FinalProofSelection } from "../lib/media/playback-machine";
+import type { MirrorSessionAnswer, MirrorSessionAnswers } from "../lib/mirror/session";
+import type { DomainEventV1 } from "../lib/schemas/forge";
 import {
   changeTab,
   resolveRequestedSelection,
@@ -18,6 +20,7 @@ import { ExperimentsProjection } from "./experiments/ExperimentsProjection";
 import { FieldBookTabs } from "./navigation/FieldBookTabs";
 import { RoomProjection } from "./room/RoomProjection";
 import { UnlockTransition } from "./room/UnlockTransition";
+import type { RoomNumber } from "./room/room-contracts";
 import { AccessibleEvent } from "./shared/AccessibleEvent";
 import { ErrorBoundary } from "./shared/ErrorBoundary";
 import { SpecimenProjection } from "./specimen/SpecimenProjection";
@@ -30,13 +33,15 @@ function projection(input: {
   onStateChange: (state: VerifiedRunState) => void;
   onCounterfactual?: CounterfactualLauncher;
   onOpenShell: (shell: number) => void;
+  roomControls?: ReactNode;
 }): ReactNode {
-  const { tab, state, evidence, onStateChange, onCounterfactual, onOpenShell } = input;
+  const { tab, state, evidence, onStateChange, onCounterfactual, onOpenShell, roomControls } = input;
   const onNavigate = (next: FieldBookTab) => onStateChange(changeTab(state, next));
   if (tab === "Room") {
     return (
       <RoomProjection
         state={state}
+        controls={roomControls}
         onInspectShell={onOpenShell}
         onInspectEvent={(eventId, creatureId) => {
           const selected = resolveRequestedSelection(state, { eventId, creatureId });
@@ -68,6 +73,12 @@ export function FieldBook({
   onCounterfactual,
   rejectedRaw,
   mediaBus,
+  mirrorConsent = false,
+  mirrorAnswers = {},
+  onMirrorAuthorize,
+  onMirrorAnswer,
+  onRoomOpened,
+  roomControls,
 }: Readonly<{
   state: VerifiedRunState;
   evidence: EvidenceCorpus;
@@ -75,8 +86,16 @@ export function FieldBook({
   onCounterfactual?: CounterfactualLauncher;
   rejectedRaw?: unknown;
   mediaBus?: MediaBus;
+  mirrorConsent?: boolean;
+  mirrorAnswers?: MirrorSessionAnswers;
+  onMirrorAuthorize?: () => void;
+  onMirrorAnswer?: (answer: MirrorSessionAnswer) => void;
+  onRoomOpened?: (event: DomainEventV1, presentationTime: number) => void;
+  roomControls?: ReactNode;
 }>) {
-  const [unlock, setUnlock] = useState<NonNullable<ReturnType<typeof terminalCueEventForShell>> | null>(null);
+  const [unlock, setUnlock] = useState<(NonNullable<ReturnType<typeof terminalCueEventForShell>> & {
+    readonly shell: RoomNumber;
+  }) | null>(null);
   const selectedEvent = selectSelectedEvent(state);
   const presentation = selectPresentationState(state);
   const tab = state.selection.tab;
@@ -90,7 +109,8 @@ export function FieldBook({
       eventId: event?.event_id ?? null,
       creatureId: childId,
     });
-    if (terminal) setUnlock(terminal);
+    if (terminal) setUnlock({ ...terminal, shell: shell as RoomNumber });
+    if (event) onRoomOpened?.(event, event.seq);
     onStateChange(changeTab(selected, "Experiments"));
   };
   const sourceClosed = Object.keys(evidence.sourceFiles).length > 0;
@@ -137,21 +157,22 @@ export function FieldBook({
         className="field-panel"
       >
         <ErrorBoundary key={`${tab}-${selectedEvent?.event_id ?? "empty"}`} rawEvidence={selectedEvent}>
-          {projection({ tab, state, evidence, onStateChange, onCounterfactual, onOpenShell: openShell })}
+          {projection({ tab, state, evidence, onStateChange, onCounterfactual, onOpenShell: openShell, roomControls })}
         </ErrorBoundary>
       </section>
       {unlock ? (
         <UnlockTransition
           key={`${unlock.event.event_id}:${unlock.cue?.cue_id ?? "no-cue"}`}
           runId={state.runId}
-          eventId={unlock.event.event_id}
-          eventType={unlock.event.event_type}
-          childId={typeof (unlock.event.payload as Record<string, unknown>).child_id === "string"
-            ? String((unlock.event.payload as Record<string, unknown>).child_id)
-            : null}
+          shell={unlock.shell}
+          event={unlock.event}
           cue={unlock.cue}
           finalProofs={finalProofs}
           mediaBus={mediaBus}
+          mirrorConsent={mirrorConsent}
+          mirrorAnswer={mirrorAnswers[unlock.shell]}
+          onMirrorAuthorize={onMirrorAuthorize}
+          onMirrorAnswer={onMirrorAnswer}
           onDismiss={() => setUnlock(null)}
         />
       ) : null}

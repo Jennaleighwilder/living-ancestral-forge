@@ -21,10 +21,16 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     const origin = forgeEngineOrigin();
-    return origin ? [{
-      source: "/api/forge_runtime",
-      destination: `${origin}/api/forge_runtime`,
-    }] : [];
+    return origin ? [
+      {
+        source: "/api/forge_runtime",
+        destination: `${origin}/api/forge_runtime`,
+      },
+      {
+        source: "/api/mirror_runtime",
+        destination: `${origin}/api/mirror_runtime`,
+      },
+    ] : [];
   },
 };
 

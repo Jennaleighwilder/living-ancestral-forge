@@ -66,6 +66,9 @@ describe("five-tab field book", () => {
 
   it("renders seven distinct proof verbs from verified shell obligations", () => {
     render(<ControlledBook initial={sealed} />);
+    const cabinet = screen.getByRole("region", { name: "Nested music-box treehouse cabinet" });
+    expect(cabinet).toHaveAttribute("data-verified-roots");
+    expect(within(cabinet).getByRole("img", { name: /verified lineage roots under the cabinet/ })).toBeVisible();
     const shells = screen.getAllByRole("article", { name: /proof shell/i });
     expect(shells).toHaveLength(7);
     expect(shells.map((shell) => shell.getAttribute("data-research-verb"))).toEqual([
@@ -76,6 +79,15 @@ describe("five-tab field book", () => {
       "restore",
       "admit",
       "transfer",
+    ]);
+    expect(shells.map((shell) => shell.getAttribute("data-mechanism"))).toEqual([
+      "seed-latch",
+      "twin-sorter",
+      "threshold-corridor",
+      "spent-key",
+      "restore-balance",
+      "lineage-press",
+      "gift-forge",
     ]);
     expect(shells.every((shell) => within(shell).getByText("OPEN", { exact: true }))).toBe(true);
   });
@@ -88,6 +100,54 @@ describe("five-tab field book", () => {
     fireEvent.click(screen.getByRole("tab", { name: "Evidence" }));
     fireEvent.click(screen.getByRole("tab", { name: "Experiments" }));
     expect(screen.getByRole("region", { name: "Public Corridor research bench" })).toBeVisible();
+  });
+
+  it("hands the exact verified Room I event to the presentation bus when Commission opens", () => {
+    const onRoomOpened = vi.fn();
+    render(
+      <FieldBook
+        state={sealed}
+        evidence={referenceEvidence}
+        onStateChange={() => undefined}
+        onRoomOpened={onRoomOpened}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Open Commission bench" }));
+
+    const roomOneEvent = pythonProducedEvents.find((event) => event.event_type === "run.opened");
+    expect(roomOneEvent).toBeDefined();
+    expect(onRoomOpened).toHaveBeenCalledWith(roomOneEvent, roomOneEvent!.seq);
+  });
+
+  it("binds the exact Room I Mirror answer to the same verified event without changing the Forge state", () => {
+    const onMirrorAnswer = vi.fn();
+    const onStateChange = vi.fn();
+    render(
+      <FieldBook
+        state={sealed}
+        evidence={referenceEvidence}
+        onStateChange={onStateChange}
+        mirrorConsent
+        mirrorAnswers={{}}
+        onMirrorAuthorize={() => undefined}
+        onMirrorAnswer={onMirrorAnswer}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Open Commission bench" }));
+    const verbatim = "The tool became significant when it returned evidence I could inspect instead of asking me to trust its confidence.";
+    fireEvent.change(screen.getByLabelText("Room I Mirror answer"), { target: { value: verbatim } });
+    fireEvent.click(screen.getByRole("button", { name: "Bind this answer to Room I" }));
+
+    const roomOneEvent = pythonProducedEvents.find((event) => event.event_type === "run.opened");
+    expect(onMirrorAnswer).toHaveBeenCalledWith(expect.objectContaining({
+      room: 1,
+      questionId: "initial_activation",
+      answerText: verbatim,
+      eventId: roomOneEvent?.event_id,
+    }));
+    expect(onStateChange).toHaveBeenCalledTimes(1);
   });
 
   it("preserves the selected verified event when tabs change", () => {

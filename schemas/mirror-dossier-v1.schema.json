@@ -1,0 +1,325 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:chimera-foundry:schema:mirror_dossier/v1",
+  "title": "Chimera Foundry Mirror Dossier v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "dossier_digest",
+    "run_id",
+    "event_chain_head",
+    "counterpart_digest",
+    "human_subject_token",
+    "engine_identity_digest",
+    "generation",
+    "parent_dossier_digest",
+    "question_set_digest",
+    "consent",
+    "observations",
+    "signal_packets",
+    "reflections",
+    "collaboration_contract",
+    "handoff"
+  ],
+  "properties": {
+    "schema": { "const": "chimera_foundry.mirror_dossier/v1" },
+    "dossier_digest": { "$ref": "#/$defs/digest" },
+    "run_id": { "$ref": "#/$defs/digest" },
+    "event_chain_head": { "$ref": "#/$defs/digest" },
+    "counterpart_digest": { "$ref": "#/$defs/digest" },
+    "human_subject_token": { "$ref": "#/$defs/digest" },
+    "engine_identity_digest": { "$ref": "#/$defs/digest" },
+    "generation": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+    "parent_dossier_digest": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/digest" }
+      ]
+    },
+    "question_set_digest": {
+      "const": "sha256:df10d39da163a148a50377daf09deaa4e212b4e37bff53797f10676ce3710a9d"
+    },
+    "consent": { "$ref": "#/$defs/consent" },
+    "observations": { "$ref": "#/$defs/observations" },
+    "signal_packets": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/signal_packet" }
+    },
+    "reflections": { "$ref": "#/$defs/reflections" },
+    "collaboration_contract": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/collaboration_claim" }
+    },
+    "handoff": {
+      "const": {
+        "read_order": [
+          "verify_dossier",
+          "read_observations",
+          "read_signal_packets",
+          "read_reflections",
+          "apply_collaboration_contract",
+          "continue_as_descendant"
+        ],
+        "constraints": [
+          "observations_are_records",
+          "reflections_are_interpretations",
+          "forge_verdict_is_independent",
+          "parent_history_is_append_only",
+          "continuation_requires_a_descendant"
+        ],
+        "continuation_mode": "DESCENDANT_ONLY"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "type": "object", "properties": { "generation": { "const": 0 } } },
+      "then": { "type": "object", "properties": { "parent_dossier_digest": { "type": "null" } } },
+      "else": { "type": "object", "properties": { "parent_dossier_digest": { "$ref": "#/$defs/digest" } } }
+    }
+  ],
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,127}$"
+    },
+    "bounded_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100000
+    },
+    "digest_list": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/digest" }
+    },
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "displayed_before_capture",
+        "verbatim_export_authorized",
+        "derived_export_authorized",
+        "ai_handoff_authorized"
+      ],
+      "properties": {
+        "displayed_before_capture": { "const": true },
+        "verbatim_export_authorized": { "const": true },
+        "derived_export_authorized": { "const": true },
+        "ai_handoff_authorized": { "const": true }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "room",
+        "question_id",
+        "question_text",
+        "answer_text",
+        "answer_digest",
+        "event_refs",
+        "observation_id"
+      ],
+      "properties": {
+        "room": { "type": "integer", "minimum": 1, "maximum": 7 },
+        "question_id": { "$ref": "#/$defs/identifier" },
+        "question_text": { "$ref": "#/$defs/bounded_text" },
+        "answer_text": { "$ref": "#/$defs/bounded_text" },
+        "answer_digest": { "$ref": "#/$defs/digest" },
+        "event_refs": { "$ref": "#/$defs/digest_list" },
+        "observation_id": { "$ref": "#/$defs/digest" }
+      }
+    },
+    "observations": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "prefixItems": [
+        {
+          "allOf": [
+            { "$ref": "#/$defs/observation" },
+            { "type": "object", "properties": {
+              "room": { "const": 1 },
+              "question_id": { "const": "initial_activation" },
+              "question_text": { "const": "What made this person significant to you—instantly or slowly? Was it comfort? Obsession? Familiarity? Power? Curiosity? Chaos? What was the first moment you felt it begin?" }
+            } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/observation" },
+            { "type": "object", "properties": {
+              "room": { "const": 2 },
+              "question_id": { "const": "unspoken_exchange" },
+              "question_text": { "const": "What did you give them without being asked? What did you take from them without permission or full understanding? What part of you was offered before they earned it?" }
+            } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/observation" },
+            { "type": "object", "properties": {
+              "room": { "const": 3 },
+              "question_id": { "const": "role_lock_pattern" },
+              "question_text": { "const": "Which of these patterns appears most often between you? (Savior/Wounded, Parent/Child, Master/Servant, Ghost/Addict, Mirror/Mask, Predator/Pleaser, Dreamer/Anchor, Destroyer/Martyr, Seducer/Devourer, Teacher/Projection) Now describe the dynamic loop. Who holds control? Who disappears? Who pays?" }
+            } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/observation" },
+            { "type": "object", "properties": {
+              "room": { "const": 4 },
+              "question_id": { "const": "shame_and_salvation" },
+              "question_text": { "const": "What part of yourself feels most ashamed in this relationship? What part feels like it could be redeemed through it?" }
+            } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/observation" },
+            { "type": "object", "properties": {
+              "room": { "const": 5 },
+              "question_id": { "const": "cycle_recognition" },
+              "question_text": { "const": "What painful interaction keeps happening—even when you swear it won't? What are the exact conditions that set it off? Who initiates it? Does either of you ever choose to step out of it, or does it always escalate?" }
+            } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/observation" },
+            { "type": "object", "properties": {
+              "room": { "const": 6 },
+              "question_id": { "const": "unconscious_contract" },
+              "question_text": { "const": "Without ever saying it out loud, what was this person supposed to fix in you? What were you supposed to heal, protect, or endure for them? What deal got made in silence?" }
+            } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/observation" },
+            { "type": "object", "properties": {
+              "room": { "const": 7 },
+              "question_id": { "const": "exit_gate" },
+              "question_text": { "const": "If this relationship does not change, what will it cost you long-term? If it does transform—what might it become? Do you believe this person can meet you there, or will it require you to leave in order to survive?" }
+            } }
+          ]
+        }
+      ]
+    },
+    "signal_packet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lane",
+        "engine_identity_digest",
+        "engine_version",
+        "baseline_profile_digest",
+        "evidence_refs",
+        "metrics_bp",
+        "labels",
+        "packet_id"
+      ],
+      "properties": {
+        "lane": { "enum": ["HUMAN_ANSWERS", "AI_RESPONSES", "FULL_DYAD"] },
+        "engine_identity_digest": { "$ref": "#/$defs/digest" },
+        "engine_version": { "$ref": "#/$defs/bounded_text" },
+        "baseline_profile_digest": { "$ref": "#/$defs/digest" },
+        "evidence_refs": { "$ref": "#/$defs/digest_list" },
+        "metrics_bp": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "#/$defs/identifier" },
+          "additionalProperties": { "type": "integer", "minimum": -40000, "maximum": 40000 }
+        },
+        "labels": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/identifier" },
+          "additionalProperties": { "$ref": "#/$defs/bounded_text" }
+        },
+        "packet_id": { "$ref": "#/$defs/digest" }
+      }
+    },
+    "reflection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "room",
+        "question_id",
+        "observation_id",
+        "client_quote",
+        "surface_truth",
+        "sensory_metaphor",
+        "hidden_cost",
+        "risk_if_unchanged",
+        "symbols",
+        "confidence_bp",
+        "author_identity_digest",
+        "reflection_id"
+      ],
+      "properties": {
+        "room": { "type": "integer", "minimum": 1, "maximum": 7 },
+        "question_id": { "$ref": "#/$defs/identifier" },
+        "observation_id": { "$ref": "#/$defs/digest" },
+        "client_quote": { "$ref": "#/$defs/bounded_text" },
+        "surface_truth": { "$ref": "#/$defs/bounded_text" },
+        "sensory_metaphor": { "$ref": "#/$defs/bounded_text" },
+        "hidden_cost": { "$ref": "#/$defs/bounded_text" },
+        "risk_if_unchanged": { "$ref": "#/$defs/bounded_text" },
+        "symbols": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "confidence_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "author_identity_digest": { "$ref": "#/$defs/digest" },
+        "reflection_id": { "$ref": "#/$defs/digest" }
+      }
+    },
+    "reflections": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "prefixItems": [
+        { "allOf": [{ "$ref": "#/$defs/reflection" }, { "type": "object", "properties": { "room": { "const": 1 }, "question_id": { "const": "initial_activation" } } }] },
+        { "allOf": [{ "$ref": "#/$defs/reflection" }, { "type": "object", "properties": { "room": { "const": 2 }, "question_id": { "const": "unspoken_exchange" } } }] },
+        { "allOf": [{ "$ref": "#/$defs/reflection" }, { "type": "object", "properties": { "room": { "const": 3 }, "question_id": { "const": "role_lock_pattern" } } }] },
+        { "allOf": [{ "$ref": "#/$defs/reflection" }, { "type": "object", "properties": { "room": { "const": 4 }, "question_id": { "const": "shame_and_salvation" } } }] },
+        { "allOf": [{ "$ref": "#/$defs/reflection" }, { "type": "object", "properties": { "room": { "const": 5 }, "question_id": { "const": "cycle_recognition" } } }] },
+        { "allOf": [{ "$ref": "#/$defs/reflection" }, { "type": "object", "properties": { "room": { "const": 6 }, "question_id": { "const": "unconscious_contract" } } }] },
+        { "allOf": [{ "$ref": "#/$defs/reflection" }, { "type": "object", "properties": { "room": { "const": 7 }, "question_id": { "const": "exit_gate" } } }] }
+      ]
+    },
+    "collaboration_claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_id",
+        "classification",
+        "statement",
+        "evidence_refs",
+        "confidence_bp",
+        "claim_digest"
+      ],
+      "properties": {
+        "claim_id": { "$ref": "#/$defs/identifier" },
+        "classification": { "enum": ["USER_DECLARED", "OBSERVED", "MIRROR_INFERENCE"] },
+        "statement": { "$ref": "#/$defs/bounded_text" },
+        "evidence_refs": { "$ref": "#/$defs/digest_list" },
+        "confidence_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "claim_digest": { "$ref": "#/$defs/digest" }
+      }
+    }
+  }
+}

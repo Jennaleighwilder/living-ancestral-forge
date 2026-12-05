@@ -1,0 +1,128 @@
+"""Evidence-bound contracts for the Chimera Foundry control plane."""
+
+from .canonical import (
+    ContractCanonicalizationError,
+    canonical_json_bytes,
+    contract_digest,
+    strict_json_loads,
+)
+from .contract_signing import sign_contract, verify_contract_signature
+from .contract_types import (
+    AdapterManifestV1,
+    ClaimRecordV1,
+    ContractTypeError,
+    ExecutionEnvelopeV1,
+    ExecutionReceiptV1,
+    OrganManifestV1,
+    PermissionSetV1,
+    ResourceBudgetV1,
+    SignatureV1,
+)
+from .contract_validation import (
+    ArtifactClosureResult,
+    ContractAuthorityError,
+    validate_adapter_claim_scope,
+    validate_receipt_against_envelope,
+    verify_organ_artifact_closure,
+)
+from .fixture_pack import FixtureVerification, verify_fixture_pack
+from .gift_manifest import (
+    GiftDescriptorV1,
+    GiftFileV1,
+    GiftManifestError,
+    GiftManifestV1,
+    GiftVerification,
+    compile_gift,
+    verify_gift,
+)
+from .mirror_dossier import (
+    MIRROR_DYAD_ROOMS,
+    MIRROR_QUESTION_SET_DIGEST,
+    MirrorDossierError,
+    MirrorDossierVerification,
+    MirrorDyadRoom,
+    build_collaboration_claim,
+    build_mirror_dossier,
+    build_mirror_observation,
+    build_mirror_reflection,
+    build_mirror_signal_packet,
+    verify_mirror_dossier,
+)
+from .mirror_engine_adapter import (
+    MirrorEngineAdapter,
+    MirrorEngineError,
+    load_mirror_engine,
+    mirror_engine_source_digest,
+)
+
+from .native_build import (
+    NativeBuildError,
+    NativeBuildReceipt,
+    NativeBuildSpec,
+    VerificationResult,
+    build_native_organ,
+    verify_native_build,
+)
+from .governance_manifest import (
+    GovernanceHardeningManifest,
+    GovernanceManifestError,
+    assemble_governance_manifest,
+    verify_governance_manifest,
+)
+
+__all__ = [
+    "AdapterManifestV1",
+    "ArtifactClosureResult",
+    "ClaimRecordV1",
+    "ContractAuthorityError",
+    "ContractCanonicalizationError",
+    "ContractTypeError",
+    "ExecutionEnvelopeV1",
+    "ExecutionReceiptV1",
+    "FixtureVerification",
+    "GiftDescriptorV1",
+    "GiftFileV1",
+    "GiftManifestError",
+    "GiftManifestV1",
+    "GiftVerification",
+    "MIRROR_DYAD_ROOMS",
+    "MIRROR_QUESTION_SET_DIGEST",
+    "MirrorDossierError",
+    "MirrorDossierVerification",
+    "MirrorDyadRoom",
+    "MirrorEngineAdapter",
+    "MirrorEngineError",
+    "OrganManifestV1",
+    "PermissionSetV1",
+    "ResourceBudgetV1",
+    "SignatureV1",
+    "canonical_json_bytes",
+    "compile_gift",
+    "build_collaboration_claim",
+    "build_mirror_dossier",
+    "build_mirror_observation",
+    "build_mirror_reflection",
+    "build_mirror_signal_packet",
+    "contract_digest",
+    "sign_contract",
+    "strict_json_loads",
+    "validate_adapter_claim_scope",
+    "validate_receipt_against_envelope",
+    "verify_fixture_pack",
+    "verify_gift",
+    "verify_mirror_dossier",
+    "load_mirror_engine",
+    "mirror_engine_source_digest",
+    "verify_organ_artifact_closure",
+    "verify_contract_signature",
+    "NativeBuildError",
+    "NativeBuildReceipt",
+    "NativeBuildSpec",
+    "VerificationResult",
+    "build_native_organ",
+    "verify_native_build",
+    "GovernanceHardeningManifest",
+    "GovernanceManifestError",
+    "assemble_governance_manifest",
+    "verify_governance_manifest",
+]

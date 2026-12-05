@@ -1,0 +1,260 @@
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+from copy import deepcopy
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+from chimera_foundry.mirror_gift import (
+    PINNED_MIRROR_ENGINE_DIGEST,
+    compile_mirror_wren_gift,
+)
+from ancestral_forge.run_contracts import FeedRequestV1
+from ancestral_forge.web_runtime import build_web_run
+from chimera_foundry.gift_manifest import verify_gift
+from chimera_foundry.mirror_dossier import MIRROR_DYAD_ROOMS, verify_mirror_dossier
+
+
+def _digest(value: object) -> str:
+    raw = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+    return "sha256:" + hashlib.sha256(raw).hexdigest()
+
+
+def _terminal_event(events: list[dict], room: int) -> dict:
+    priorities = {
+        1: ("run.opened", "task.declared"),
+        2: ("children.ranked",),
+        3: ("public.case_failed", "public.case_passed"),
+        4: ("hidden.access_consumed",),
+        5: ("rollback.restored",),
+        6: ("lineage.edge_created", "admission.aborted", "admission.prepared"),
+        7: ("manifest.sealed",),
+    }
+    for event_type in priorities[room]:
+        for event in reversed(events):
+            if event["event_type"] == event_type:
+                return event
+    raise AssertionError(f"test fixture has no terminal event for room {room}")
+
+
+def _observations(run) -> list[dict[str, object]]:
+    return [
+        {
+            "room": room.room,
+            "questionId": room.key,
+            "questionText": room.question,
+            "answerText": (
+                f"Room {room.room} answer preserves the exact human observation, names the collaboration pattern, "
+                "and records the condition under which the exchange changed."
+            ),
+            "eventId": _terminal_event(run.response["events"], room.room)["event_id"],
+        }
+        for room in MIRROR_DYAD_ROOMS
+    ]
+
+
+def _reflection_batch(run, observations: list[dict[str, object]]) -> dict[str, object]:
+    author = _digest({
+        "schema": "chimera_foundry.mirror_reflection_author/v1",
+        "requestedModelId": "openai/gpt-5.4",
+        "protocol": "mirror_dyad_phase_two/v1",
+        "privacy": {"zeroDataRetention": True, "disallowPromptTraining": True},
+    })
+    unsigned = {
+        "schema": "chimera_foundry.mirror_reflection_batch/v1",
+        "runId": run.response["run_id"],
+        "eventChainHead": run.response["bundle"]["event_chain_head"],
+        "observationsDigest": _digest(observations),
+        "protocol": "mirror_dyad_phase_two/v1",
+        "authorIdentityDigest": author,
+        "model": {
+            "requestedModelId": "openai/gpt-5.4",
+            "responseModelId": "gpt-5.4-2026-03-05",
+            "responseId": "gateway-response-fixture",
+            "generatedAt": "2026-12-05T03:00:00.000Z",
+            "inputTokens": 3200,
+            "outputTokens": 2100,
+            "zeroDataRetentionRequired": True,
+            "promptTrainingDisallowed": True,
+        },
+        "reflections": [
+            {
+                "room": row["room"],
+                "openingQuote": f"Room {row['room']} answer",
+                "surfaceTruth": f"The answer explicitly names the collaboration pattern in Room {row['room']}.",
+                "sensoryMetaphor": "The exchange moves like a hinged door that can close without trapping either side.",
+                "hiddenCost": "When evidence arrives after interpretation, repair work replaces forward motion.",
+                "riskIfUnchanged": "The next collaboration may repeat the same rupture without the recorded repair condition.",
+                "symbols": ["mirror", "threshold"],
+                "confidenceBp": 7600,
+                "narrativeParagraphs": [
+                    [
+                        f"Room {row['room']} answer preserves the exact language.",
+                        "It names a visible pattern.",
+                        "The pattern remains an observation.",
+                        "It is not turned into a diagnosis.",
+                    ],
+                    [
+                        "A mirror holds the explicit statement.",
+                        "A threshold marks the choice point.",
+                        "The hidden cost remains an interpretation.",
+                        "The future risk remains conditional.",
+                    ],
+                ],
+            }
+            for row in observations
+        ],
+        "collaborationContract": [
+            {
+                "claimId": "receipts_before_interpretation",
+                "classification": "USER_DECLARED",
+                "statement": "Show the evidence receipt before offering an interpretation.",
+                "evidenceRooms": [1, 5],
+                "confidenceBp": 10000,
+            }
+        ],
+    }
+    return {**unsigned, "batchDigest": _digest(unsigned)}
+
+
+class MirrorGiftCompilerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.web_run = build_web_run(FeedRequestV1(34, "fixed"))
+        cls.observations = _observations(cls.web_run)
+        cls.batch = _reflection_batch(cls.web_run, cls.observations)
+
+    def test_compiles_the_real_model_read_and_sealed_run_into_one_verified_wren_gift(self) -> None:
+        artifact = compile_mirror_wren_gift(
+            run=self.web_run,
+            observations=self.observations,
+            reflection_batch=self.batch,
+            human_subject_token=_digest({"subject": "test-human"}),
+            consent={
+                "displayed_before_capture": True,
+                "verbatim_export_authorized": True,
+                "derived_export_authorized": True,
+                "ai_handoff_authorized": True,
+            },
+        )
+
+        self.assertTrue(artifact.filename.endswith(".wren-gift"))
+        self.assertEqual(artifact.archive_sha256, "sha256:" + hashlib.sha256(artifact.archive_bytes).hexdigest())
+        self.assertRegex(artifact.gift_root_digest, r"^sha256:[0-9a-f]{64}$")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with zipfile.ZipFile(io.BytesIO(artifact.archive_bytes)) as archive:
+                archive.extractall(root)
+            gift = verify_gift(root)
+            self.assertTrue(gift.verified, gift.errors)
+            self.assertEqual(gift.gift_root_digest, artifact.gift_root_digest)
+            dossier = json.loads((root / "mirror" / "dossier.json").read_text(encoding="utf-8"))
+            dossier_check = verify_mirror_dossier(dossier)
+            self.assertTrue(dossier_check.verified, dossier_check.errors)
+            self.assertEqual(dossier["run_id"], self.web_run.response["run_id"])
+            self.assertEqual(dossier["event_chain_head"], "sha256:" + self.web_run.response["bundle"]["event_chain_head"])
+            self.assertEqual(dossier["engine_identity_digest"], PINNED_MIRROR_ENGINE_DIGEST)
+            self.assertEqual(dossier["handoff"]["continuation_mode"], "DESCENDANT_ONLY")
+            self.assertEqual((root / "mirror" / "engine.py").read_bytes(), Path(
+                "src/chimera_foundry/vendor/mirror_protocol_features_20261204.py"
+            ).read_bytes())
+            self.assertEqual("sha256:" + hashlib.sha256((root / "forge" / "verified-bundle.zip").read_bytes()).hexdigest(),
+                             "sha256:" + self.web_run.archive_sha256)
+
+    def test_rejects_a_batch_whose_model_receipt_does_not_match_the_configured_author_identity(self) -> None:
+        batch = deepcopy(self.batch)
+        batch["model"]["requestedModelId"] = "other/model"
+        batch["batchDigest"] = _digest({key: value for key, value in batch.items() if key != "batchDigest"})
+
+        with self.assertRaisesRegex(ValueError, "author identity"):
+            compile_mirror_wren_gift(
+                run=self.web_run,
+                observations=self.observations,
+                reflection_batch=batch,
+                human_subject_token=_digest({"subject": "test-human"}),
+                consent={
+                    "displayed_before_capture": True,
+                    "verbatim_export_authorized": True,
+                    "derived_export_authorized": True,
+                    "ai_handoff_authorized": True,
+                },
+            )
+
+    def test_rejects_an_answer_bound_to_another_rooms_event(self) -> None:
+        observations = deepcopy(self.observations)
+        observations[0]["eventId"] = observations[1]["eventId"]
+
+        with self.assertRaisesRegex(ValueError, "room 1 answer is not bound"):
+            compile_mirror_wren_gift(
+                run=self.web_run,
+                observations=observations,
+                reflection_batch=self.batch,
+                human_subject_token=_digest({"subject": "test-human"}),
+                consent={
+                    "displayed_before_capture": True,
+                    "verbatim_export_authorized": True,
+                    "derived_export_authorized": True,
+                    "ai_handoff_authorized": True,
+                },
+            )
+
+    def test_rejects_reflection_content_changed_after_the_model_receipt(self) -> None:
+        batch = deepcopy(self.batch)
+        batch["reflections"][0]["surfaceTruth"] = "Rewritten after generation."
+
+        with self.assertRaisesRegex(ValueError, "batch digest"):
+            compile_mirror_wren_gift(
+                run=self.web_run,
+                observations=self.observations,
+                reflection_batch=batch,
+                human_subject_token=_digest({"subject": "test-human"}),
+                consent={
+                    "displayed_before_capture": True,
+                    "verbatim_export_authorized": True,
+                    "derived_export_authorized": True,
+                    "ai_handoff_authorized": True,
+                },
+            )
+
+    def test_refuses_portable_handoff_without_separate_ai_handoff_consent(self) -> None:
+        with self.assertRaisesRegex(ValueError, "explicit capture and handoff authorization"):
+            compile_mirror_wren_gift(
+                run=self.web_run,
+                observations=self.observations,
+                reflection_batch=self.batch,
+                human_subject_token=_digest({"subject": "test-human"}),
+                consent={
+                    "displayed_before_capture": True,
+                    "verbatim_export_authorized": True,
+                    "derived_export_authorized": True,
+                    "ai_handoff_authorized": False,
+                },
+            )
+
+    def test_archive_is_byte_deterministic_for_the_same_verified_inputs(self) -> None:
+        arguments = {
+            "run": self.web_run,
+            "observations": self.observations,
+            "reflection_batch": self.batch,
+            "human_subject_token": _digest({"subject": "test-human"}),
+            "consent": {
+                "displayed_before_capture": True,
+                "verbatim_export_authorized": True,
+                "derived_export_authorized": True,
+                "ai_handoff_authorized": True,
+            },
+        }
+
+        first = compile_mirror_wren_gift(**arguments)
+        second = compile_mirror_wren_gift(**arguments)
+
+        self.assertEqual(first.archive_bytes, second.archive_bytes)
+        self.assertEqual(first.gift_root_digest, second.gift_root_digest)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -7,6 +7,7 @@ import { AudioControls } from "../components/audio/AudioControls";
 import { FeedRitual } from "../components/feed/FeedRitual";
 import { RunStatus, type InstrumentMode } from "../components/feed/RunStatus";
 import { ResearchWalkthroughLink } from "../components/meeting/ResearchWalkthroughLink";
+import { MirrorGiftForge } from "../components/mirror/MirrorGiftForge";
 import { ReplayControls } from "../components/replay/ReplayControls";
 import { referenceEvidence } from "../lib/evidence/reference-evidence";
 import {
@@ -19,6 +20,11 @@ import {
 } from "../lib/audio/media-bus";
 import { roomMovementRegistry } from "../lib/audio/room-movement-registry";
 import { verifyEvidenceSeal } from "../lib/evidence/verify-seal";
+import {
+  bindMirrorSessionAnswer,
+  mirrorSessionComplete,
+  type MirrorSessionAnswers,
+} from "../lib/mirror/session";
 import type {
   CounterfactualRequest,
   EvidenceCorpus,
@@ -172,6 +178,8 @@ export default function ForgeInstrumentShell() {
   const [rejectedRaw, setRejectedRaw] = useState<unknown>(null);
   const [activeRequest, setActiveRequest] = useState<FeedRequestV1 | null>(null);
   const [downloadHref, setDownloadHref] = useState<string | null>(REFERENCE_DOWNLOAD);
+  const [mirrorConsent, setMirrorConsent] = useState(false);
+  const [mirrorAnswers, setMirrorAnswers] = useState<MirrorSessionAnswers>({});
   const [mediaBus, setMediaBus] = useState(() => createMediaBus({
     runId: REFERENCE_RUN_ID,
     worldChecksum: pythonProducedBundle.replay_checksum,
@@ -180,12 +188,18 @@ export default function ForgeInstrumentShell() {
   const generationRef = useRef(0);
   const sessionRef = useRef<string | null>(null);
 
+  const resetMirrorSession = () => {
+    setMirrorConsent(false);
+    setMirrorAnswers({});
+  };
+
   const showReferenceReplay = async (requested: UrlRequest | null = null) => {
     const generation = ++generationRef.current;
     setMode("REPLAY");
     setFeedError(null);
     setRejectedRaw(null);
     setActiveRequest(null);
+    resetMirrorSession();
     setDownloadHref(REFERENCE_DOWNLOAD);
     setEvidence(referenceEvidence);
     const verified = await buildReferenceState(requested);
@@ -283,6 +297,7 @@ export default function ForgeInstrumentShell() {
     setFeedError(null);
     setRejectedRaw(null);
     setActiveRequest(request);
+    resetMirrorSession();
     setDownloadHref(null);
     setMode("LIVE_COMPUTING");
     try {
@@ -316,6 +331,7 @@ export default function ForgeInstrumentShell() {
     setFeedError(null);
     setRejectedRaw(null);
     setActiveRequest(request);
+    resetMirrorSession();
     setDownloadHref(null);
     sessionRef.current ??= window.crypto.randomUUID();
     try {
@@ -373,6 +389,7 @@ export default function ForgeInstrumentShell() {
       setState(next);
       setMode("RESTORING");
       setEvidence(withheldEvidence(linked));
+      resetMirrorSession();
       void consumeRun(linked, generation, next);
     } else {
       void showReferenceReplay(requested);
@@ -433,25 +450,45 @@ export default function ForgeInstrumentShell() {
 
   return (
     <>
-      <div className="instrument-controls">
-        <FeedRitual
-          disabled={mode === "LIVE_COMPUTING"}
-          externalError={feedError}
-          onFeed={startFeed}
-          onUseReplay={() => void showReferenceReplay()}
-        />
-        <RunStatus mode={mode} state={state} />
-        <ReplayControls state={state} onStateChange={setState} />
-        <AudioControls
-          bus={mediaBus}
-          onMutedChange={(muted) => setMediaBus((current) => muteMediaBus(current, muted))}
-          onRequestAudio={() => setMediaBus((current) => allowAutoplay(current))}
-        />
-      </div>
       <FieldBook
         state={state}
         evidence={evidence}
         mediaBus={mediaBus}
+        mirrorConsent={mirrorConsent}
+        mirrorAnswers={mirrorAnswers}
+        onMirrorAuthorize={() => setMirrorConsent(true)}
+        onMirrorAnswer={(answer) => {
+          setMirrorAnswers((current) => bindMirrorSessionAnswer(current, answer));
+        }}
+        roomControls={(
+          <div className="instrument-controls">
+            <FeedRitual
+              disabled={mode === "LIVE_COMPUTING"}
+              externalError={feedError}
+              onFeed={startFeed}
+              onUseReplay={() => void showReferenceReplay()}
+            />
+            <RunStatus mode={mode} state={state} />
+            <ReplayControls state={state} onStateChange={setState} />
+            <AudioControls
+              bus={mediaBus}
+              onMutedChange={(muted) => setMediaBus((current) => muteMediaBus(current, muted))}
+              onRequestAudio={() => setMediaBus((current) => allowAutoplay(current))}
+            />
+          </div>
+        )}
+        onRoomOpened={(event, presentationTime) => {
+          const eventPayload = event.payload as Record<string, unknown>;
+          setMediaBus((current) => scheduleEventAccent(current, {
+            runId: state.runId,
+            eventId: event.event_id,
+            eventType: event.event_type,
+            childId: typeof eventPayload.child_id === "string" ? eventPayload.child_id : null,
+            evidenceRef: event.evidence_refs[0] ?? event.source_ref.path,
+            presentationTime,
+            payload: eventPayload,
+          }));
+        }}
         onStateChange={setState}
         onCounterfactual={launchCounterfactual}
         rejectedRaw={rejectedRaw}
@@ -466,10 +503,26 @@ export default function ForgeInstrumentShell() {
           && (mode === "REPLAY" || mode === "LIVE_PLAYBACK") ? (
         <div className="post-proof">
           <a className="bundle-download" href={downloadHref}>
-            Download verified bundle
+            Download verified Forge bundle
           </a>
           <ResearchWalkthroughLink state={state} evidence={evidence} />
+          <p className="mirror-handoff-progress" role="status">
+            Mirror handoff: {Object.keys(mirrorAnswers).length}/7 room observations bound. {mirrorSessionComplete(mirrorAnswers)
+              ? "Observation ledger complete; the portable dossier remains withheld until its reflections and separate handoff consent are sealed."
+              : "The portable dossier remains withheld until all seven rooms answer."}
+          </p>
         </div>
+      ) : null}
+      {state.lifecycle === "SEALED" && state.bundle && activeRequest
+        && mirrorConsent && mirrorSessionComplete(mirrorAnswers) ? (
+        <MirrorGiftForge
+          key={`${state.runId}:${state.bundle.event_chain_head}`}
+          runId={state.runId}
+          eventChainHead={state.bundle.event_chain_head}
+          request={activeRequest}
+          answers={mirrorAnswers}
+          captureAuthorized={mirrorConsent}
+        />
       ) : null}
     </>
   );
