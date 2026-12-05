@@ -1,0 +1,364 @@
+{
+  "schema": "living_ancestral_forge_asset_receipt/v1",
+  "contract_id": "inherited-memory-prior-visible",
+  "cue_map_version": 1,
+  "cue_id": "inherited-memory",
+  "event_type": "prior.verified_updated",
+  "actor": "threadkeeper",
+  "states": {
+    "beginning": "LINEAGE_ROOTED",
+    "irreversible": "PRIOR_INHERITED",
+    "end": "NURSERY_PRIOR_VISIBLE"
+  },
+  "frame_count": 48,
+  "fps": 12,
+  "safe_cuts": [
+    {
+      "cut_id": "beginning",
+      "frame": 0,
+      "state_id": "LINEAGE_ROOTED"
+    },
+    {
+      "cut_id": "prior-inherited",
+      "frame": 23,
+      "state_id": "PRIOR_INHERITED"
+    },
+    {
+      "cut_id": "end",
+      "frame": 47,
+      "state_id": "NURSERY_PRIOR_VISIBLE"
+    }
+  ],
+  "dope_sheet": {
+    "path": "dope-sheets/inherited-memory.json",
+    "sha256": "286b596cc54f7393d8533fdd1af88ec766b5a5d6b9b9b5c5a42a1ff92d67c803"
+  },
+  "capture": {
+    "method": "authored_cut_paper",
+    "camera": "locked copy stand body 01",
+    "exposure": "manual fixed exposure",
+    "lighting": "registered gold root backlight"
+  },
+  "source_frames": [
+    {
+      "frame": 0,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0000.png",
+      "sha256": "ec13383c98c9acfa4a8843161fc2529879fba4f5b6456a6d2b2f7f5c7d52ff6b"
+    },
+    {
+      "frame": 1,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0001.png",
+      "sha256": "ec13383c98c9acfa4a8843161fc2529879fba4f5b6456a6d2b2f7f5c7d52ff6b"
+    },
+    {
+      "frame": 2,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0002.png",
+      "sha256": "477f767b527e258a0a27ac17c21d8ce630d1ac0c987d7fd6fabb8782dea67461"
+    },
+    {
+      "frame": 3,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0003.png",
+      "sha256": "857d33b557f8eacc8cd6c70b388a09321097358d58f30c29d804ceecfbea979a"
+    },
+    {
+      "frame": 4,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0004.png",
+      "sha256": "10d6d8ec3704c9a69ec3c0eec4e0db64ddc1abc33653195041ce5d0b48467ab4"
+    },
+    {
+      "frame": 5,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0005.png",
+      "sha256": "8cfd6616a9b4603ad3f50374f82b73a2e3f6faff702d0f3bb1aba0bf050b053f"
+    },
+    {
+      "frame": 6,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0006.png",
+      "sha256": "3771bd7c82b9c2f47e98f17106c5172c33bf30776edc07693712e233ebfb185c"
+    },
+    {
+      "frame": 7,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0007.png",
+      "sha256": "9695ffe8c8277900b821ca0c71c0a58646a6645939a63734ac4c6e3b3ee3a34e"
+    },
+    {
+      "frame": 8,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0008.png",
+      "sha256": "948250e7aa04e8ea3699dc7772571210fbc847ec9ff6d747e6f0fe0cdb813f69"
+    },
+    {
+      "frame": 9,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0009.png",
+      "sha256": "54062f0cc458a3cc7cfafc25734df475adb47af1e4e37fecdae115b008f76073"
+    },
+    {
+      "frame": 10,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0010.png",
+      "sha256": "7e4b21d5c3709e774b4569638d140a024c2a4c4f6e52c88b37858dcffd9eed05"
+    },
+    {
+      "frame": 11,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0011.png",
+      "sha256": "c468e2468c8d3e49d9d79182df8369925d7c32f8191a626457eab72c3a2ce17a"
+    },
+    {
+      "frame": 12,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0012.png",
+      "sha256": "63c63272ebf6aa4124e139ef2aed5448903efe1c34a9c6ef9a128de500dad5b8"
+    },
+    {
+      "frame": 13,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0013.png",
+      "sha256": "d135ef3b15ea794a29ec16de43b738cf7021ac8831e85091f2fa0378cc985854"
+    },
+    {
+      "frame": 14,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0014.png",
+      "sha256": "0d66dca06f908cfefee5923f5903b57ab627a3bedb8f9c172fde3f8b0eecbfcf"
+    },
+    {
+      "frame": 15,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0015.png",
+      "sha256": "811798fb384e1f7d6e51e039f968bf14714107e6c813ef48d6b61e4ad3f059bf"
+    },
+    {
+      "frame": 16,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0016.png",
+      "sha256": "39950c45f574f4479134381252e62114c5c44ff19d8ccd663fc96082367969fe"
+    },
+    {
+      "frame": 17,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0017.png",
+      "sha256": "d051f4289ec36b5a0847e05903361c19c6ed35c95ca330466490ea181c20bad5"
+    },
+    {
+      "frame": 18,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0018.png",
+      "sha256": "5ac9773b652ef90d95ce6432699bd68b911c3f25c56e1999674af775e94f7c89"
+    },
+    {
+      "frame": 19,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0019.png",
+      "sha256": "69011123de4d648f788d4ecae874d18406ffce94024d8b1b6efa6900b8c7390f"
+    },
+    {
+      "frame": 20,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0020.png",
+      "sha256": "fdb83ab274a6bc098b4b52d19250a04edbcb20bfa89eb2ffa67a9387e8b1022e"
+    },
+    {
+      "frame": 21,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0021.png",
+      "sha256": "954369de7f0b974a0e42ce60ea55e0a52121ba5b4df3df449a6de34b199a31af"
+    },
+    {
+      "frame": 22,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0022.png",
+      "sha256": "9965b000c0ee01e0ed3572611dc94fc86c91bcf6ccdbfd4677b5769d35c4347f"
+    },
+    {
+      "frame": 23,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0023.png",
+      "sha256": "4bd6a1485a0c524645f595cefdc5ad4cda9d751e5476b4cc04169751dd6e30d9"
+    },
+    {
+      "frame": 24,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0024.png",
+      "sha256": "651044c9aed3230569f1b57d8ee06282ccb0fdee290f8fbd09e690e351754f3b"
+    },
+    {
+      "frame": 25,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0025.png",
+      "sha256": "14ea1068f847ea9534e1bdc3d4d4dc6c907f204cd72cee3b3d253a5341ac47fa"
+    },
+    {
+      "frame": 26,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0026.png",
+      "sha256": "8ecce424cc873a4a37e8f6a335a6271e007969024dcc6f0cc2e4a0e6ed747b98"
+    },
+    {
+      "frame": 27,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0027.png",
+      "sha256": "be3c5978277f837f7397c3f277fcf31cec5ce93b6b632fa52cf88558430d7ee1"
+    },
+    {
+      "frame": 28,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0028.png",
+      "sha256": "598fe4c658918ed16f6c1097fa35c8a6daffe718d5d6163e8d5a3c058dd85a56"
+    },
+    {
+      "frame": 29,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0029.png",
+      "sha256": "cbaf0d500ce89782f11cf6f01e1551873833806caccde76ba55768e05b16c6ec"
+    },
+    {
+      "frame": 30,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0030.png",
+      "sha256": "5c6c63c111862fbb0f1cf9d35f43fcd27c653933f54ab77015684d06da54ccc8"
+    },
+    {
+      "frame": 31,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0031.png",
+      "sha256": "d95a8d3891e4b36b650ef4db1670d94ed163190900e4e0c11d3fcfb1832f363e"
+    },
+    {
+      "frame": 32,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0032.png",
+      "sha256": "402a4b171ba115c7d0d9eade5774aeff8d19e2e35cbd71175dc8b002121e1acc"
+    },
+    {
+      "frame": 33,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0033.png",
+      "sha256": "112b0a24ee4a3e6f588f59cb72c3b14b5200d0bdd58f0efc6bb66493910ceb7b"
+    },
+    {
+      "frame": 34,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0034.png",
+      "sha256": "c3dbddae0cdc270787a3f0787f3555459802494fc790aaacabf9408393b6a372"
+    },
+    {
+      "frame": 35,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0035.png",
+      "sha256": "45f851329fb177e64c5492b2068966f274961ed9f7032029ce0093da03702f45"
+    },
+    {
+      "frame": 36,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0036.png",
+      "sha256": "8865b41fc75b34453fd7e954f81b3f54cad3105e5830a384944f173819c932c8"
+    },
+    {
+      "frame": 37,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0037.png",
+      "sha256": "07b29e3542696330f31958baaf67033172e52b4af4695c325d11b769e71fd6b3"
+    },
+    {
+      "frame": 38,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0038.png",
+      "sha256": "5901b48dd5aef7967e64e944fd44ea48a3188da73712175a2f498ba55c5ffc2e"
+    },
+    {
+      "frame": 39,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0039.png",
+      "sha256": "47447ed067e26ce8430813e7b30b1fb9bed3c07e68106e731b72c93d6f5859c0"
+    },
+    {
+      "frame": 40,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0040.png",
+      "sha256": "5f2ea7574029aa5c5a6cdc9aca1f15fdccb2501b2f670e3c573fa848c310a76e"
+    },
+    {
+      "frame": 41,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0041.png",
+      "sha256": "9290df4b3a7a82e063269b014dfeee43504badcdbe0e09e809eca0aa06a34b75"
+    },
+    {
+      "frame": 42,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0042.png",
+      "sha256": "010a59d020ef59c1ff01a9c8399daddfe75fa8c369d091fbfc9551b67cf723f1"
+    },
+    {
+      "frame": 43,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0043.png",
+      "sha256": "f49f137726e765b82d02d2dd79b38a36c4309bf793a01a52a8653a5dfb0efa8e"
+    },
+    {
+      "frame": 44,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0044.png",
+      "sha256": "2b05ceaa1d3ba3acbfaab402f155a6ab7c977a116cc20f80c39afde00c157aa8"
+    },
+    {
+      "frame": 45,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0045.png",
+      "sha256": "9f2f2570ecbbc19c5f4cbac85c4d9c9e5703fe88e8e03fab0cadf9890d1858b6"
+    },
+    {
+      "frame": 46,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0046.png",
+      "sha256": "4219ac78c165350279fd806d3fce51d2bb7e6cb7dfea50a87c234092c4ef285c"
+    },
+    {
+      "frame": 47,
+      "path": "media/stop-motion/production/inherited-memory/frames/frame-0047.png",
+      "sha256": "0f075242bde9e07b06bf48eb8c12cd64669dd4c531fb6175e7e9ff440d83b845"
+    }
+  ],
+  "exports": [
+    {
+      "kind": "motion",
+      "path": "media/inherited-memory-evidence-v1/atlas.webp",
+      "sha256": "d53864c726dcad2a45e7956d0fd365ea796a4ec0e5ec07955a1cf38d2e91ab15",
+      "width": 5196,
+      "height": 4616,
+      "byte_count": 979268,
+      "codec": "webp-atlas",
+      "represented_states": [
+        "LINEAGE_ROOTED",
+        "PRIOR_INHERITED",
+        "NURSERY_PRIOR_VISIBLE"
+      ]
+    },
+    {
+      "kind": "poster",
+      "path": "media/inherited-memory-evidence-v1/poster.webp",
+      "sha256": "d41ccb93c538c2eb469cd5da8dc278ffcd89c780a38139a74005f6f3b5420de7",
+      "width": 866,
+      "height": 577,
+      "byte_count": 20856,
+      "codec": "webp",
+      "represented_states": [
+        "LINEAGE_ROOTED"
+      ]
+    },
+    {
+      "kind": "reduced_still",
+      "path": "media/inherited-memory-evidence-v1/still-beginning.webp",
+      "sha256": "d41ccb93c538c2eb469cd5da8dc278ffcd89c780a38139a74005f6f3b5420de7",
+      "width": 866,
+      "height": 577,
+      "byte_count": 20856,
+      "codec": "webp",
+      "represented_states": [
+        "LINEAGE_ROOTED"
+      ]
+    },
+    {
+      "kind": "reduced_still",
+      "path": "media/inherited-memory-evidence-v1/still-prior-inherited.webp",
+      "sha256": "1c65c04ae08a59c816d22dec82d164a67aa5443b28ea2503f22c7c55078034ac",
+      "width": 866,
+      "height": 577,
+      "byte_count": 21562,
+      "codec": "webp",
+      "represented_states": [
+        "PRIOR_INHERITED"
+      ]
+    },
+    {
+      "kind": "reduced_still",
+      "path": "media/inherited-memory-evidence-v1/still-end.webp",
+      "sha256": "036724fa2439ebada5a218c8220a2c8c08b2fe475efca8e445622200d1e8633b",
+      "width": 866,
+      "height": 577,
+      "byte_count": 25606,
+      "codec": "webp",
+      "represented_states": [
+        "NURSERY_PRIOR_VISIBLE"
+      ]
+    }
+  ],
+  "licenses": [
+    {
+      "asset": "Room VI verified-prior nursery, rooted lineage, brass-spool threadkeeper, prior beads, doors, and five family markers",
+      "holder": "Wren Research project",
+      "terms": "original locally authored project asset; no external pixel sources"
+    }
+  ],
+  "evidence_mapping": {
+    "event_ids": [
+      "sha256:175ddae4b0b79bac306a757784e45727fa96569372138c3963165c79ca673196"
+    ],
+    "evidence_refs": [
+      "event:prior.verified_updated",
+      "field:priors"
+    ]
+  }
+}

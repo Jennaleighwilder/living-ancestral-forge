@@ -180,6 +180,29 @@
         "media/root-joins-evidence-v1/still-end.webp"
       ],
       "proof_layers": []
+    },
+    {
+      "cue_id": "inherited-memory",
+      "event_type": "prior.verified_updated",
+      "accessible_event_text": "The threadkeeper carries one verified family-prior bead from the existing lineage root, changes the recorded prior from one to two, and opens the nursery without assigning any new candidate status.",
+      "loading": "lazy",
+      "variants": [
+        {
+          "path": "media/inherited-memory-evidence-v1/atlas.webp",
+          "codec": "webp-atlas",
+          "columns": 6,
+          "rows": 8,
+          "frame_width": 866,
+          "frame_height": 577
+        }
+      ],
+      "poster": "media/inherited-memory-evidence-v1/poster.webp",
+      "reduced_stills": [
+        "media/inherited-memory-evidence-v1/still-beginning.webp",
+        "media/inherited-memory-evidence-v1/still-prior-inherited.webp",
+        "media/inherited-memory-evidence-v1/still-end.webp"
+      ],
+      "proof_layers": []
     }
   ]
 }

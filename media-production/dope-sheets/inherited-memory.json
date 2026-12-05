@@ -1,0 +1,400 @@
+{
+  "schema": "living_ancestral_forge_dope_sheet/v1",
+  "production_status": "ACCEPTED",
+  "contract_id": "inherited-memory-prior-visible",
+  "cue_id": "inherited-memory",
+  "event_type": "prior.verified_updated",
+  "actor": "threadkeeper",
+  "frame_count": 48,
+  "fps": 12,
+  "capture": {
+    "method": "authored_cut_paper",
+    "camera": "locked copy stand body 01",
+    "exposure": "manual fixed exposure",
+    "lighting": "registered gold root backlight"
+  },
+  "safe_cuts": [
+    {
+      "cut_id": "beginning",
+      "frame": 0,
+      "state_id": "LINEAGE_ROOTED"
+    },
+    {
+      "cut_id": "prior-inherited",
+      "frame": 23,
+      "state_id": "PRIOR_INHERITED"
+    },
+    {
+      "cut_id": "end",
+      "frame": 47,
+      "state_id": "NURSERY_PRIOR_VISIBLE"
+    }
+  ],
+  "source_frame_directory": "media/stop-motion/production/inherited-memory/frames",
+  "references": [
+    {
+      "reference_id": "verified-root-handoff",
+      "role": "previsual-palette",
+      "path": "web/public/media/root-joins-evidence-v1/still-end.webp",
+      "sha256": "51e83ee32746dea2f178c27a1e32aa567417f78ae74a6b89c7d8db23636e7612",
+      "status": "PREVISUAL_ONLY",
+      "note": "The sealed lineage terminal still registers only the existing-root starting state and palette; all inherited-memory production pixels are independently authored."
+    }
+  ],
+  "identity_checklist": [
+    "one existing verified two-parent lineage root remains connected",
+    "one three-eye brass-spool threadkeeper carries exactly one new prior bead",
+    "the event-bound family prior changes visibly from one to two at frame 23",
+    "the nursery opens only after PRIOR_INHERITED and ends with five transformed family markers",
+    "no new candidate is assigned GOLD, SCAR, or lineage status",
+    "locked canvas with original local SVG layers and no interpolated production frames"
+  ],
+  "evidence_mapping": {
+    "evidence_view": "prior-proof",
+    "evidence_refs": [
+      "event:prior.verified_updated",
+      "field:priors"
+    ]
+  },
+  "frame_actions": [
+    {
+      "frame": 0,
+      "event_phase": "beginning",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 0; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one.",
+      "safe_cut_id": "beginning"
+    },
+    {
+      "frame": 1,
+      "event_phase": "transition",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 0; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one."
+    },
+    {
+      "frame": 2,
+      "event_phase": "transition",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 1; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one."
+    },
+    {
+      "frame": 3,
+      "event_phase": "transition",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 2; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one."
+    },
+    {
+      "frame": 4,
+      "event_phase": "transition",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 3; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one."
+    },
+    {
+      "frame": 5,
+      "event_phase": "transition",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 0; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one."
+    },
+    {
+      "frame": 6,
+      "event_phase": "transition",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 1; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one."
+    },
+    {
+      "frame": 7,
+      "event_phase": "transition",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 2; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one."
+    },
+    {
+      "frame": 8,
+      "event_phase": "transition",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 3; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one."
+    },
+    {
+      "frame": 9,
+      "event_phase": "transition",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 0; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one."
+    },
+    {
+      "frame": 10,
+      "event_phase": "transition",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 1; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one."
+    },
+    {
+      "frame": 11,
+      "event_phase": "transition",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 2; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one."
+    },
+    {
+      "frame": 12,
+      "event_phase": "transition",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 3; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one."
+    },
+    {
+      "frame": 13,
+      "event_phase": "transition",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 0; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one."
+    },
+    {
+      "frame": 14,
+      "event_phase": "transition",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 1; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one."
+    },
+    {
+      "frame": 15,
+      "event_phase": "transition",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 2; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one."
+    },
+    {
+      "frame": 16,
+      "event_phase": "transition",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 3; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one."
+    },
+    {
+      "frame": 17,
+      "event_phase": "transition",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 0; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one."
+    },
+    {
+      "frame": 18,
+      "event_phase": "transition",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 1; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one."
+    },
+    {
+      "frame": 19,
+      "event_phase": "transition",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 2; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one."
+    },
+    {
+      "frame": 20,
+      "event_phase": "transition",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 3; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one."
+    },
+    {
+      "frame": 21,
+      "event_phase": "transition",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 0; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one."
+    },
+    {
+      "frame": 22,
+      "event_phase": "transition",
+      "state_id": "LINEAGE_ROOTED",
+      "pose": "threadkeeper pose 1; visible verified prior 1; nursery opening 0; five-note return stage 0",
+      "action": "Carry one verified-prior bead from the existing lineage root; keep the nursery prior at one."
+    },
+    {
+      "frame": 23,
+      "event_phase": "irreversible",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 2; visible verified prior 2; nursery opening 1; five-note return stage 1",
+      "action": "Deposit the second event-bound verified-prior bead; change the visible family prior from one to two.",
+      "safe_cut_id": "prior-inherited"
+    },
+    {
+      "frame": 24,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 3; visible verified prior 2; nursery opening 2; five-note return stage 1",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 25,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 0; visible verified prior 2; nursery opening 3; five-note return stage 1",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 26,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 1; visible verified prior 2; nursery opening 4; five-note return stage 1",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 27,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 2; visible verified prior 2; nursery opening 5; five-note return stage 1",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 28,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 3; visible verified prior 2; nursery opening 6; five-note return stage 1",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 29,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 0; visible verified prior 2; nursery opening 7; five-note return stage 2",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 30,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 1; visible verified prior 2; nursery opening 8; five-note return stage 2",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 31,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 2; visible verified prior 2; nursery opening 9; five-note return stage 2",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 32,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 3; visible verified prior 2; nursery opening 10; five-note return stage 2",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 33,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 0; visible verified prior 2; nursery opening 11; five-note return stage 2",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 34,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 1; visible verified prior 2; nursery opening 12; five-note return stage 3",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 35,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 2; visible verified prior 2; nursery opening 13; five-note return stage 3",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 36,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 3; visible verified prior 2; nursery opening 14; five-note return stage 3",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 37,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 0; visible verified prior 2; nursery opening 15; five-note return stage 3",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 38,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 1; visible verified prior 2; nursery opening 16; five-note return stage 3",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 39,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 2; visible verified prior 2; nursery opening 17; five-note return stage 4",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 40,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 3; visible verified prior 2; nursery opening 18; five-note return stage 4",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 41,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 0; visible verified prior 2; nursery opening 19; five-note return stage 4",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 42,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 1; visible verified prior 2; nursery opening 20; five-note return stage 4",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 43,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 2; visible verified prior 2; nursery opening 21; five-note return stage 4",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 44,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 3; visible verified prior 2; nursery opening 22; five-note return stage 5",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 45,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 0; visible verified prior 2; nursery opening 23; five-note return stage 5",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 46,
+      "event_phase": "transition",
+      "state_id": "PRIOR_INHERITED",
+      "pose": "threadkeeper pose 1; visible verified prior 2; nursery opening 24; five-note return stage 5",
+      "action": "Open the nursery in declared replacement increments without assigning GOLD or SCAR to any new candidate."
+    },
+    {
+      "frame": 47,
+      "event_phase": "end",
+      "state_id": "NURSERY_PRIOR_VISIBLE",
+      "pose": "threadkeeper pose 0; visible verified prior 2; nursery opening 24; five-note return stage 5",
+      "action": "Settle the open nursery with prior two visible and the transformed five-note family marker complete.",
+      "safe_cut_id": "end"
+    }
+  ]
+}

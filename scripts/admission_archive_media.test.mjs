@@ -73,3 +73,23 @@ test("Room VI lineage receipt binds 60 source frames and exact ancestry evidence
     "event:lineage.edge_created", "field:parent_ids", "field:child_id",
   ]);
 });
+
+test("Room VI registers inherited memory without inventing an AI hero film", async () => {
+  const runtime = await json("web/public/media/runtime-manifest.json");
+  const cue = runtime.assets.find((asset) => asset.cue_id === "inherited-memory");
+  assert.ok(cue, "inherited-memory runtime media must be registered");
+  assert.equal(cue.event_type, "prior.verified_updated");
+  assert.equal(cue.hero_film, undefined);
+  assert.equal(cue.reduced_stills.length, 3);
+  assert.equal(new Set([cue.poster, ...cue.reduced_stills]).size, 4);
+});
+
+test("Room VI inherited-memory receipt binds 48 frames to prior evidence", async () => {
+  const receipt = await json("media-production/receipts/inherited-memory.json");
+  assert.equal(receipt.capture.method, "authored_cut_paper");
+  assert.equal(receipt.source_frames.length, 48);
+  assert.deepEqual(receipt.exports.map((asset) => asset.kind), [
+    "motion", "poster", "reduced_still", "reduced_still", "reduced_still",
+  ]);
+  assert.deepEqual(receipt.evidence_mapping.evidence_refs, ["event:prior.verified_updated", "field:priors"]);
+});
