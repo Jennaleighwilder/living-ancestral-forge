@@ -65,6 +65,29 @@
         "media/twin-inspection-evidence-v1/still-end.webp"
       ],
       "proof_layers": []
+    },
+    {
+      "cue_id": "public-approach",
+      "event_type": "public.case_started",
+      "accessible_event_text": "The selected candidate crosses the public threshold and activates one visible case plate without revealing any result.",
+      "loading": "lazy",
+      "variants": [
+        {
+          "path": "media/public-approach-evidence-v1/atlas.webp",
+          "codec": "webp-atlas",
+          "columns": 6,
+          "rows": 8,
+          "frame_width": 866,
+          "frame_height": 577
+        }
+      ],
+      "poster": "media/public-approach-evidence-v1/poster.webp",
+      "reduced_stills": [
+        "media/public-approach-evidence-v1/still-beginning.webp",
+        "media/public-approach-evidence-v1/still-chamber-entered.webp",
+        "media/public-approach-evidence-v1/still-end.webp"
+      ],
+      "proof_layers": []
     }
   ]
 }

@@ -1,0 +1,26 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+
+const root = new URL("../", import.meta.url);
+const json = async (path) => JSON.parse(await readFile(new URL(path, root), "utf8"));
+
+test("Room III registers public approach without inventing an AI hero film", async () => {
+  const runtime = await json("web/public/media/runtime-manifest.json");
+  const cue = runtime.assets.find((asset) => asset.cue_id === "public-approach");
+  assert.ok(cue, "public-approach runtime media must be registered");
+  assert.equal(cue.event_type, "public.case_started");
+  assert.equal(cue.hero_film, undefined);
+  assert.equal(cue.reduced_stills.length, 3);
+  assert.equal(new Set([cue.poster, ...cue.reduced_stills]).size, 4);
+});
+
+test("Room III public approach receipt binds all source frames and runtime exports", async () => {
+  const receipt = await json("media-production/receipts/public-approach.json");
+  assert.equal(receipt.capture.method, "authored_cut_paper");
+  assert.equal(receipt.source_frames.length, 48);
+  assert.deepEqual(receipt.exports.map((asset) => asset.kind), [
+    "motion", "poster", "reduced_still", "reduced_still", "reduced_still",
+  ]);
+  assert.deepEqual(receipt.evidence_mapping.evidence_refs, ["event:public.case_started", "field:case_id"]);
+});

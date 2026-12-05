@@ -1,0 +1,399 @@
+{
+  "schema": "living_ancestral_forge_dope_sheet/v1",
+  "production_status": "ACCEPTED",
+  "contract_id": "public-approach-case-active",
+  "cue_id": "public-approach",
+  "event_type": "public.case_started",
+  "actor": "candidate",
+  "frame_count": 48,
+  "fps": 12,
+  "capture": {
+    "method": "authored_cut_paper",
+    "camera": "locked copy stand body 01",
+    "exposure": "manual fixed exposure",
+    "lighting": "registered chamber key"
+  },
+  "safe_cuts": [
+    {
+      "cut_id": "beginning",
+      "frame": 0,
+      "state_id": "RANKING_VISIBLE"
+    },
+    {
+      "cut_id": "chamber-entered",
+      "frame": 20,
+      "state_id": "PUBLIC_CHAMBER_ENTERED"
+    },
+    {
+      "cut_id": "end",
+      "frame": 47,
+      "state_id": "PUBLIC_CASE_ACTIVE"
+    }
+  ],
+  "source_frame_directory": "media/stop-motion/production/public-approach/frames",
+  "references": [
+    {
+      "reference_id": "room-02-ranked-procession-handoff",
+      "role": "previsual-identity",
+      "path": "web/public/media/twin-inspection-evidence-v1/still-end.webp",
+      "sha256": "c71cf1e7b4ff841b1afe7b5d8b1e422b2d3a744d90c7c46d46290690f6513fc6",
+      "status": "PREVISUAL_ONLY",
+      "note": "The exact Room II terminal still is used only to register visual handoff and candidate scale; Room III source pixels are independently authored."
+    }
+  ],
+  "identity_checklist": [
+    "one neutral three-eye candidate silhouette with one runtime-bound identity medallion",
+    "one fixed public corridor and one five-threshold floor ledger",
+    "one case plate that can become active without displaying an outcome",
+    "no pass, fail, GOLD, or SCAR mark before a corresponding evidence event",
+    "locked canvas, fixed corridor architecture, and no generated or interpolated production pixels"
+  ],
+  "evidence_mapping": {
+    "evidence_view": "public-case",
+    "evidence_refs": [
+      "event:public.case_started",
+      "field:case_id"
+    ]
+  },
+  "frame_actions": [
+    {
+      "frame": 0,
+      "event_phase": "beginning",
+      "state_id": "RANKING_VISIBLE",
+      "pose": "candidate approaches; door stage 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate.",
+      "safe_cut_id": "beginning"
+    },
+    {
+      "frame": 1,
+      "event_phase": "transition",
+      "state_id": "RANKING_VISIBLE",
+      "pose": "candidate approaches; door stage 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 2,
+      "event_phase": "transition",
+      "state_id": "RANKING_VISIBLE",
+      "pose": "candidate approaches; door stage 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 3,
+      "event_phase": "transition",
+      "state_id": "RANKING_VISIBLE",
+      "pose": "candidate approaches; door stage 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 4,
+      "event_phase": "transition",
+      "state_id": "RANKING_VISIBLE",
+      "pose": "candidate approaches; door stage 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 5,
+      "event_phase": "transition",
+      "state_id": "RANKING_VISIBLE",
+      "pose": "candidate approaches; door stage 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 6,
+      "event_phase": "transition",
+      "state_id": "RANKING_VISIBLE",
+      "pose": "candidate approaches; door stage 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 7,
+      "event_phase": "transition",
+      "state_id": "RANKING_VISIBLE",
+      "pose": "candidate approaches; door stage 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 8,
+      "event_phase": "transition",
+      "state_id": "RANKING_VISIBLE",
+      "pose": "candidate approaches; door stage 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 9,
+      "event_phase": "transition",
+      "state_id": "RANKING_VISIBLE",
+      "pose": "candidate approaches; door stage 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 10,
+      "event_phase": "transition",
+      "state_id": "RANKING_VISIBLE",
+      "pose": "candidate approaches; door stage 1",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 11,
+      "event_phase": "transition",
+      "state_id": "RANKING_VISIBLE",
+      "pose": "candidate approaches; door stage 1",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 12,
+      "event_phase": "transition",
+      "state_id": "RANKING_VISIBLE",
+      "pose": "candidate approaches; door stage 1",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 13,
+      "event_phase": "transition",
+      "state_id": "RANKING_VISIBLE",
+      "pose": "candidate approaches; door stage 2",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 14,
+      "event_phase": "transition",
+      "state_id": "RANKING_VISIBLE",
+      "pose": "candidate approaches; door stage 2",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 15,
+      "event_phase": "transition",
+      "state_id": "RANKING_VISIBLE",
+      "pose": "candidate approaches; door stage 2",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 16,
+      "event_phase": "transition",
+      "state_id": "RANKING_VISIBLE",
+      "pose": "candidate approaches; door stage 3",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 17,
+      "event_phase": "transition",
+      "state_id": "RANKING_VISIBLE",
+      "pose": "candidate approaches; door stage 3",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 18,
+      "event_phase": "transition",
+      "state_id": "RANKING_VISIBLE",
+      "pose": "candidate approaches; door stage 4",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 19,
+      "event_phase": "transition",
+      "state_id": "RANKING_VISIBLE",
+      "pose": "candidate approaches; door stage 4",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 20,
+      "event_phase": "irreversible",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 1; case light 0",
+      "action": "Lock the exact chamber-entry state without displaying any case result.",
+      "safe_cut_id": "chamber-entered"
+    },
+    {
+      "frame": 21,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 1; case light 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 22,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 1; case light 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 23,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 1; case light 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 24,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 2; case light 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 25,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 2; case light 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 26,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 2; case light 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 27,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 2; case light 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 28,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 3; case light 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 29,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 3; case light 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 30,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 3; case light 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 31,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 3; case light 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 32,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 4; case light 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 33,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 4; case light 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 34,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 4; case light 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 35,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 4; case light 0",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 36,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 5; case light 1",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 37,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 5; case light 1",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 38,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 5; case light 2",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 39,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 5; case light 2",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 40,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 5; case light 3",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 41,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 5; case light 3",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 42,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 5; case light 4",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 43,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 5; case light 4",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 44,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 5; case light 5",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 45,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 5; case light 5",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 46,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CHAMBER_ENTERED",
+      "pose": "candidate inside; threshold stage 5; case light 5",
+      "action": "Replace only the declared paper candidate, door, threshold, or light layer; never interpolate."
+    },
+    {
+      "frame": 47,
+      "event_phase": "end",
+      "state_id": "PUBLIC_CASE_ACTIVE",
+      "pose": "public case active; result withheld",
+      "action": "Activate the public case plate while withholding pass, fail, GOLD, and SCAR marks.",
+      "safe_cut_id": "end"
+    }
+  ]
+}
