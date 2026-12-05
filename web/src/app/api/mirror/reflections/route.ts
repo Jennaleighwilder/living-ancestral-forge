@@ -13,6 +13,26 @@ const MAX_REQUEST_BYTES = 800_000;
 
 type ReflectionGenerator = (request: MirrorReflectionRequest) => Promise<unknown>;
 
+function safeErrorReceipt(error: unknown) {
+  const receipt: Record<string, unknown> = {
+    event: "mirror_reflection_failed",
+    errorType: error instanceof Error ? error.name : typeof error,
+  };
+  if (!(error instanceof Error)) return receipt;
+  const gateway = error as Error & {
+    type?: unknown;
+    statusCode?: unknown;
+    generationId?: unknown;
+    isRetryable?: unknown;
+  };
+  if (typeof gateway.type === "string") receipt.gatewayType = gateway.type;
+  if (typeof gateway.statusCode === "number") receipt.statusCode = gateway.statusCode;
+  if (typeof gateway.generationId === "string") receipt.generationId = gateway.generationId;
+  if (typeof gateway.isRetryable === "boolean") receipt.isRetryable = gateway.isRetryable;
+  receipt.message = gateway.message.slice(0, 1_000);
+  return receipt;
+}
+
 export function createMirrorReflectionPost(generate: ReflectionGenerator = generateMirrorReflectionBatch) {
   return async function POST(request: Request): Promise<Response> {
     try {
@@ -34,10 +54,7 @@ export function createMirrorReflectionPost(generate: ReflectionGenerator = gener
       if (error instanceof SyntaxError || error instanceof ZodError) {
         return Response.json({ error: "Mirror reflection request does not match the seven-room contract" }, { status: 400 });
       }
-      console.error(JSON.stringify({
-        event: "mirror_reflection_failed",
-        errorType: error instanceof Error ? error.name : typeof error,
-      }));
+      console.error(JSON.stringify(safeErrorReceipt(error)));
       return Response.json(
         { error: "Mirror reflection engine did not produce a validated batch" },
         { status: 503, headers: { "cache-control": "no-store" } },

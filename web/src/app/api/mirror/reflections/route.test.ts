@@ -51,8 +51,15 @@ describe("Mirror reflection route", () => {
   });
 
   it("fails closed without exposing provider internals", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
     const post = createMirrorReflectionPost(async () => {
-      throw new Error("secret provider credential and raw response");
+      throw Object.assign(new Error("Provider upstream returned 403"), {
+        name: "GatewayInternalServerError",
+        type: "internal_server_error",
+        statusCode: 403,
+        generationId: "gen_test_123",
+        isRetryable: false,
+      });
     });
     const response = await post(new Request("http://local/api/mirror/reflections", {
       method: "POST",
@@ -62,5 +69,15 @@ describe("Mirror reflection route", () => {
 
     expect(response.status).toBe(503);
     expect(await response.json()).toEqual({ error: "Mirror reflection engine did not produce a validated batch" });
+    expect(log).toHaveBeenCalledWith(JSON.stringify({
+      event: "mirror_reflection_failed",
+      errorType: "GatewayInternalServerError",
+      gatewayType: "internal_server_error",
+      statusCode: 403,
+      generationId: "gen_test_123",
+      isRetryable: false,
+      message: "Provider upstream returned 403",
+    }));
+    log.mockRestore();
   });
 });
