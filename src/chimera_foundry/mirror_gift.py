@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Mapping, Sequence
 
 from ancestral_forge.web_runtime import WebRunResult
+from ancestral_forge.specimen import build_specimen
 
 from .canonical import canonical_json_bytes
 from .gift_manifest import GiftDescriptorV1, compile_gift, verify_gift
@@ -353,6 +354,8 @@ def compile_mirror_wren_gift(
         "readOrder": [
             "GIFT_MANIFEST.json",
             "mirror/handoff.json",
+            "forge/SPECIMEN_README.md",
+            "forge/specimen.zip",
             "mirror/dossier.json",
             "mirror/observations.json",
             "mirror/reflections.json",
@@ -362,8 +365,29 @@ def compile_mirror_wren_gift(
 
     with tempfile.TemporaryDirectory(prefix="mirror-wren-gift-") as directory:
         root = Path(directory)
+        with tempfile.TemporaryDirectory(dir=root, prefix=".specimen-build-") as specimen_directory:
+            specimen_stage = Path(specimen_directory)
+            source_archive = specimen_stage / "verified-bundle.zip"
+            source_archive.write_bytes(run.archive_bytes)
+            specimen = build_specimen(source_archive, specimen_stage / "extracted")
+        specimen_guide = f"""# Verify the Forge specimen before reading the Mirror dossier
+
+`forge/specimen.zip` contains the authoritative extracted per-run specimen for `{run_id}`.
+Its specimen root digest is `{specimen.specimen_root_digest}`.
+
+Extract it into an empty directory, enter that directory, and run:
+
+```sh
+python3 verifier/verify.py .
+python3 -m unittest discover -s tests -v
+```
+
+Stop if either command fails. Read `prompts/VERIFY_BEFORE_INTERPRETING.md` before interpretation and `prompts/COLD_AI_HANDOFF.md` before an AI-to-AI continuation. The prompt is an evaluation protocol; its presence is not a claim that the two-model launch gate has passed.
+""".encode("utf-8")
         files = {
             "forge/verified-bundle.zip": run.archive_bytes,
+            "forge/specimen.zip": specimen.archive_bytes,
+            "forge/SPECIMEN_README.md": specimen_guide,
             "mirror/dossier.json": canonical_json_bytes(dossier),
             "mirror/engine.py": PINNED_MIRROR_ENGINE_PATH.read_bytes(),
             "mirror/handoff.json": _json_bytes(handoff),
@@ -386,6 +410,8 @@ def compile_mirror_wren_gift(
             media_mode="NONE",
             roles={
                 "forge/verified-bundle.zip": "source-seal",
+                "forge/specimen.zip": "source-seal",
+                "forge/SPECIMEN_README.md": "human-guide",
                 "mirror/dossier.json": "mirror-dossier",
                 "mirror/engine.py": "operator",
                 "mirror/handoff.json": "ai-handoff",

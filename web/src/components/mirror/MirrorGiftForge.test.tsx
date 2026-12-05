@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { createHash } from "node:crypto";
 
 import { ROOMS } from "../room/room-contracts";
 import { MirrorGiftForge } from "./MirrorGiftForge";
@@ -60,18 +61,37 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe("Mirror gift forge", () => {
   it("shows the complete model read before a separate AI handoff approval creates the gift", async () => {
+    const fullGift = new Uint8Array([80, 75, 3, 4]);
+    const firstPart = fullGift.slice(0, 2);
+    const secondPart = fullGift.slice(2);
+    const sha256 = (bytes: Uint8Array) => `sha256:${createHash("sha256").update(bytes).digest("hex")}`;
+    const partResponse = (bytes: Uint8Array, index: number) => new Response(new Uint8Array(bytes).buffer, {
+      status: 200,
+      headers: {
+        "content-type": "application/vnd.wrentech.wren-gift-part",
+        "content-disposition": 'attachment; filename="mirror-test.wren-gift"',
+        "x-wren-gift-sha256": sha256(fullGift),
+        "x-wren-gift-root": `sha256:${"a".repeat(64)}`,
+        "x-mirror-dossier-sha256": `sha256:${"b".repeat(64)}`,
+        "x-wren-gift-part-index": String(index),
+        "x-wren-gift-part-count": "2",
+        "x-wren-gift-total-bytes": "4",
+        "x-wren-gift-part-sha256": sha256(bytes),
+      },
+    });
     const fetch = vi.fn()
       .mockResolvedValueOnce(Response.json(batch))
-      .mockResolvedValueOnce(new Response(new Uint8Array([80, 75, 3, 4]), {
-        status: 200,
-        headers: {
-          "content-type": "application/vnd.wrentech.wren-gift+zip",
-          "content-disposition": 'attachment; filename="mirror-test.wren-gift"',
-          "x-wren-gift-sha256": `sha256:${"f".repeat(64)}`,
-        },
-      }));
+      .mockResolvedValueOnce(partResponse(firstPart, 0))
+      .mockResolvedValueOnce(partResponse(secondPart, 1));
+    let assembledBlob: Blob | undefined;
     vi.stubGlobal("fetch", fetch);
-    vi.stubGlobal("URL", { createObjectURL: vi.fn(() => "blob:mirror-gift"), revokeObjectURL: vi.fn() });
+    vi.stubGlobal("URL", {
+      createObjectURL: vi.fn((blob: Blob) => {
+        assembledBlob = blob;
+        return "blob:mirror-gift";
+      }),
+      revokeObjectURL: vi.fn(),
+    });
     vi.stubGlobal("crypto", { randomUUID: () => "session-token", subtle: crypto.subtle });
 
     render(
@@ -102,7 +122,25 @@ describe("Mirror gift forge", () => {
     const download = await screen.findByRole("link", { name: "Download .wren-gift" });
     expect(download).toHaveAttribute("href", "blob:mirror-gift");
     expect(download).toHaveAttribute("download", "mirror-test.wren-gift");
-    await waitFor(() => expect(fetch).toHaveBeenNthCalledWith(2, "/api/mirror_runtime", expect.objectContaining({ method: "POST" })));
+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(3));
+    expect(fetch).toHaveBeenNthCalledWith(2, "/api/mirror_runtime", expect.objectContaining({
+      method: "POST",
+      headers: expect.objectContaining({ "x-wren-gift-part": "0" }),
+    }));
+    expect(fetch).toHaveBeenNthCalledWith(3, "/api/mirror_runtime", expect.objectContaining({
+      method: "POST",
+      headers: expect.objectContaining({ "x-wren-gift-part": "1" }),
+    }));
+    expect(fetch.mock.calls[2][1].body).toBe(fetch.mock.calls[1][1].body);
+    expect(assembledBlob).toBeDefined();
+    expect(assembledBlob?.type).toBe("application/vnd.wrentech.wren-gift+zip");
+    const assembledBytes = await new Promise<ArrayBuffer>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.addEventListener("load", () => resolve(reader.result as ArrayBuffer));
+      reader.addEventListener("error", () => reject(reader.error));
+      reader.readAsArrayBuffer(assembledBlob!);
+    });
+    expect(new Uint8Array(assembledBytes)).toEqual(fullGift);
     const giftBody = JSON.parse(fetch.mock.calls[1][1].body as string);
     expect(giftBody.reflection_batch).toEqual(batch);
     expect(giftBody.consent).toEqual({
@@ -111,5 +149,54 @@ describe("Mirror gift forge", () => {
       derived_export_authorized: true,
       ai_handoff_authorized: true,
     });
+  });
+
+  it("withholds the download when any numbered part fails its SHA-256 receipt", async () => {
+    const fullGift = new Uint8Array([80, 75, 3, 4]);
+    const sha256 = (bytes: Uint8Array) => `sha256:${createHash("sha256").update(bytes).digest("hex")}`;
+    const partResponse = (bytes: Uint8Array, index: number, partDigest = sha256(bytes)) => new Response(
+      new Uint8Array(bytes).buffer,
+      {
+        status: 200,
+        headers: {
+          "content-type": "application/vnd.wrentech.wren-gift-part",
+          "content-disposition": 'attachment; filename="mirror-test.wren-gift"',
+          "x-wren-gift-sha256": sha256(fullGift),
+          "x-wren-gift-root": `sha256:${"a".repeat(64)}`,
+          "x-mirror-dossier-sha256": `sha256:${"b".repeat(64)}`,
+          "x-wren-gift-part-index": String(index),
+          "x-wren-gift-part-count": "2",
+          "x-wren-gift-total-bytes": "4",
+          "x-wren-gift-part-sha256": partDigest,
+        },
+      },
+    );
+    const createObjectURL = vi.fn(() => "blob:must-not-exist");
+    vi.stubGlobal("fetch", vi.fn()
+      .mockResolvedValueOnce(Response.json(batch))
+      .mockResolvedValueOnce(partResponse(fullGift.slice(0, 2), 0))
+      .mockResolvedValueOnce(partResponse(new Uint8Array([9, 9]), 1, sha256(fullGift.slice(2)))));
+    vi.stubGlobal("URL", { createObjectURL, revokeObjectURL: vi.fn() });
+    vi.stubGlobal("crypto", { randomUUID: () => "session-token", subtle: crypto.subtle });
+
+    render(
+      <MirrorGiftForge
+        runId={runId}
+        eventChainHead={eventChainHead}
+        request={{ seed: 33, narrative_focus: "lineage" }}
+        answers={answers}
+        captureAuthorized
+      />,
+    );
+    fireEvent.click(screen.getByLabelText("Include my seven verbatim answers"));
+    fireEvent.click(screen.getByLabelText("Include the seven derived Mirror reflections"));
+    fireEvent.click(screen.getByRole("button", { name: "Generate seven Mirror reflections" }));
+    await screen.findByRole("heading", { name: "Seven-room Mirror read" });
+    fireEvent.click(screen.getByLabelText("Authorize this dossier for AI-to-AI handoff"));
+    fireEvent.click(screen.getByRole("button", { name: "Seal descendant-only .wren-gift" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("Mirror gift part 1 failed its SHA-256 receipt");
+    expect(screen.queryByRole("link", { name: "Download .wren-gift" })).not.toBeInTheDocument();
+    expect(createObjectURL).not.toHaveBeenCalled();
   });
 });

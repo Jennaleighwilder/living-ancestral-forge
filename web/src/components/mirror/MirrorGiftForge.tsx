@@ -24,6 +24,27 @@ interface MirrorReflectionBatchView {
   readonly [key: string]: unknown;
 }
 
+interface GiftAssemblyContract {
+  readonly filename: string;
+  readonly digest: string;
+  readonly root: string;
+  readonly dossierDigest: string;
+  readonly partCount: number;
+  readonly totalBytes: number;
+}
+
+interface VerifiedGiftPart {
+  readonly contract: GiftAssemblyContract;
+  readonly bytes: Uint8Array;
+}
+
+const GIFT_PART_TYPE = "application/vnd.wrentech.wren-gift-part";
+const GIFT_ARCHIVE_TYPE = "application/vnd.wrentech.wren-gift+zip";
+const SHA256_RECEIPT = /^sha256:[0-9a-f]{64}$/u;
+const MAX_GIFT_PART_BYTES = 4_000_000;
+const MAX_GIFT_PARTS = 32;
+const MAX_GIFT_BYTES = MAX_GIFT_PART_BYTES * MAX_GIFT_PARTS;
+
 function validatedBatch(value: unknown, runId: string, eventChainHead: string): MirrorReflectionBatchView {
   if (!value || typeof value !== "object") throw new TypeError("Mirror reflection response is not an object");
   const batch = value as Record<string, unknown>;
@@ -68,6 +89,99 @@ function attachmentFilename(response: Response): string {
   const match = /filename="([A-Za-z0-9._-]+\.wren-gift)"/u.exec(disposition);
   if (!match) throw new TypeError("Mirror gift response has no safe artifact filename");
   return match[1];
+}
+
+function requiredDigest(response: Response, name: string): string {
+  const value = response.headers.get(name) ?? "";
+  if (!SHA256_RECEIPT.test(value)) throw new TypeError(`Mirror gift response has no valid ${name} receipt`);
+  return value;
+}
+
+function requiredInteger(response: Response, name: string, minimum: number, maximum: number): number {
+  const value = response.headers.get(name) ?? "";
+  if (!/^(?:0|[1-9][0-9]*)$/u.test(value)) throw new TypeError(`Mirror gift response has no valid ${name}`);
+  const parsed = Number(value);
+  if (!Number.isSafeInteger(parsed) || parsed < minimum || parsed > maximum) {
+    throw new TypeError(`Mirror gift response has an out-of-range ${name}`);
+  }
+  return parsed;
+}
+
+function ownedArrayBuffer(bytes: Uint8Array): ArrayBuffer {
+  const buffer = new ArrayBuffer(bytes.byteLength);
+  new Uint8Array(buffer).set(bytes);
+  return buffer;
+}
+
+async function sha256Receipt(bytes: Uint8Array): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", ownedArrayBuffer(bytes));
+  return `sha256:${Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("")}`;
+}
+
+async function giftRequestError(response: Response): Promise<Error> {
+  try {
+    const body = await response.json() as { error?: string };
+    return new Error(body.error ?? `Mirror gift request failed with ${response.status}`);
+  } catch {
+    return new Error(`Mirror gift request failed with ${response.status}`);
+  }
+}
+
+async function verifiedGiftPart(
+  response: Response,
+  expectedIndex: number,
+  expectedContract?: GiftAssemblyContract,
+): Promise<VerifiedGiftPart> {
+  if (!response.ok) throw await giftRequestError(response);
+  if (response.headers.get("content-type")?.split(";", 1)[0] !== GIFT_PART_TYPE) {
+    throw new TypeError("Mirror gift response has the wrong artifact part type");
+  }
+
+  const index = requiredInteger(response, "x-wren-gift-part-index", 0, MAX_GIFT_PARTS - 1);
+  const partCount = requiredInteger(response, "x-wren-gift-part-count", 1, MAX_GIFT_PARTS);
+  const totalBytes = requiredInteger(response, "x-wren-gift-total-bytes", 1, MAX_GIFT_BYTES);
+  if (index !== expectedIndex || index >= partCount) throw new TypeError("Mirror gift response returned the wrong numbered part");
+
+  const contract: GiftAssemblyContract = {
+    filename: attachmentFilename(response),
+    digest: requiredDigest(response, "x-wren-gift-sha256"),
+    root: requiredDigest(response, "x-wren-gift-root"),
+    dossierDigest: requiredDigest(response, "x-mirror-dossier-sha256"),
+    partCount,
+    totalBytes,
+  };
+  if (expectedContract && (
+    contract.filename !== expectedContract.filename
+    || contract.digest !== expectedContract.digest
+    || contract.root !== expectedContract.root
+    || contract.dossierDigest !== expectedContract.dossierDigest
+    || contract.partCount !== expectedContract.partCount
+    || contract.totalBytes !== expectedContract.totalBytes
+  )) {
+    throw new TypeError("Mirror gift parts do not describe one identical sealed artifact");
+  }
+
+  const expectedPartDigest = requiredDigest(response, "x-wren-gift-part-sha256");
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  if (bytes.byteLength === 0 || bytes.byteLength > MAX_GIFT_PART_BYTES) {
+    throw new TypeError("Mirror gift response part has an invalid byte length");
+  }
+  if (await sha256Receipt(bytes) !== expectedPartDigest) {
+    throw new TypeError(`Mirror gift part ${index} failed its SHA-256 receipt`);
+  }
+  return { contract, bytes };
+}
+
+function joinGiftParts(parts: readonly Uint8Array[], totalBytes: number): Uint8Array {
+  const joined = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const part of parts) {
+    if (offset + part.byteLength > totalBytes) throw new TypeError("Mirror gift parts exceed the declared artifact length");
+    joined.set(part, offset);
+    offset += part.byteLength;
+  }
+  if (offset !== totalBytes) throw new TypeError("Mirror gift parts do not match the declared artifact length");
+  return joined;
 }
 
 export function MirrorGiftForge({
@@ -124,35 +238,45 @@ export function MirrorGiftForge({
     setStatus("SEALING");
     setError(null);
     try {
-      const response = await fetch("/api/mirror_runtime", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          seed: request.seed,
-          narrative_focus: request.narrative_focus,
-          run_id: runId,
-          observations,
-          reflection_batch: batch,
-          human_subject_token: await subjectToken(),
-          consent: {
-            displayed_before_capture: captureAuthorized,
-            verbatim_export_authorized: verbatimAuthorized,
-            derived_export_authorized: derivedAuthorized,
-            ai_handoff_authorized: handoffAuthorized,
-          },
-        }),
+      const body = JSON.stringify({
+        seed: request.seed,
+        narrative_focus: request.narrative_focus,
+        run_id: runId,
+        observations,
+        reflection_batch: batch,
+        human_subject_token: await subjectToken(),
+        consent: {
+          displayed_before_capture: captureAuthorized,
+          verbatim_export_authorized: verbatimAuthorized,
+          derived_export_authorized: derivedAuthorized,
+          ai_handoff_authorized: handoffAuthorized,
+        },
       });
-      if (!response.ok) {
-        const body = await response.json() as { error?: string };
-        throw new Error(body.error ?? `Mirror gift request failed with ${response.status}`);
+      const requestPart = (index: number) => fetch("/api/mirror_runtime", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-wren-gift-part": String(index),
+        },
+        body,
+      });
+
+      const first = await verifiedGiftPart(await requestPart(0), 0);
+      const parts: Uint8Array[] = [first.bytes];
+      for (let index = 1; index < first.contract.partCount; index += 1) {
+        const part = await verifiedGiftPart(await requestPart(index), index, first.contract);
+        parts.push(part.bytes);
       }
-      if (response.headers.get("content-type") !== "application/vnd.wrentech.wren-gift+zip") {
-        throw new TypeError("Mirror gift response has the wrong artifact type");
+      const giftBytes = joinGiftParts(parts, first.contract.totalBytes);
+      if (await sha256Receipt(giftBytes) !== first.contract.digest) {
+        throw new TypeError("Reassembled Mirror gift failed its final SHA-256 receipt");
       }
-      const digest = response.headers.get("x-wren-gift-sha256") ?? "";
-      if (!/^sha256:[0-9a-f]{64}$/u.test(digest)) throw new TypeError("Mirror gift response has no archive receipt");
-      const blob = await response.blob();
-      const next = { href: URL.createObjectURL(blob), filename: attachmentFilename(response), digest };
+      const blob = new Blob([ownedArrayBuffer(giftBytes)], { type: GIFT_ARCHIVE_TYPE });
+      const next = {
+        href: URL.createObjectURL(blob),
+        filename: first.contract.filename,
+        digest: first.contract.digest,
+      };
       setDownload((current) => {
         if (current) URL.revokeObjectURL(current.href);
         return next;

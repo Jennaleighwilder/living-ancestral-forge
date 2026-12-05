@@ -3,6 +3,9 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import os
+import subprocess
+import sys
 from copy import deepcopy
 import tempfile
 import unittest
@@ -164,8 +167,15 @@ class MirrorGiftCompilerTests(unittest.TestCase):
             self.assertEqual((root / "mirror" / "engine.py").read_bytes(), Path(
                 "src/chimera_foundry/vendor/mirror_protocol_features_20261204.py"
             ).read_bytes())
-            self.assertEqual("sha256:" + hashlib.sha256((root / "forge" / "verified-bundle.zip").read_bytes()).hexdigest(),
-                             "sha256:" + self.web_run.archive_sha256)
+            self.assertEqual((root / "forge" / "verified-bundle.zip").read_bytes(), self.web_run.archive_bytes)
+            self.assertEqual(
+                "sha256:" + hashlib.sha256((root / "forge" / "verified-bundle.zip").read_bytes()).hexdigest(),
+                "sha256:" + self.web_run.archive_sha256,
+            )
+            with zipfile.ZipFile(root / "forge" / "specimen.zip") as specimen:
+                sealed = json.loads(specimen.read("run-bundle.json"))
+            self.assertEqual(sealed["run_id"], self.web_run.response["run_id"])
+            self.assertEqual(sealed["event_chain_head"], self.web_run.response["bundle"]["event_chain_head"])
 
     def test_rejects_a_batch_whose_model_receipt_does_not_match_the_configured_author_identity(self) -> None:
         batch = deepcopy(self.batch)
@@ -283,6 +293,47 @@ class MirrorGiftCompilerTests(unittest.TestCase):
         self.assertEqual(first.archive_bytes, second.archive_bytes)
         self.assertEqual(first.gift_root_digest, second.gift_root_digest)
 
+    def test_gift_embeds_a_clean_room_specimen_the_receiving_ai_can_verify_offline(self) -> None:
+        artifact = compile_mirror_wren_gift(
+            run=self.web_run,
+            observations=self.observations,
+            reflection_batch=self.batch,
+            human_subject_token=_digest({"subject": "test-human"}),
+            consent={
+                "displayed_before_capture": True,
+                "verbatim_export_authorized": True,
+                "derived_export_authorized": True,
+                "ai_handoff_authorized": True,
+            },
+        )
+
+        with tempfile.TemporaryDirectory() as directory:
+            gift_root = Path(directory) / "gift"
+            specimen_root = Path(directory) / "cold-ai" / "specimen"
+            gift_root.mkdir()
+            specimen_root.mkdir(parents=True)
+            with zipfile.ZipFile(io.BytesIO(artifact.archive_bytes)) as archive:
+                archive.extractall(gift_root)
+            guide = (gift_root / "forge" / "SPECIMEN_README.md").read_text(encoding="utf-8")
+            self.assertIn("python3 verifier/verify.py .", guide)
+            with zipfile.ZipFile(gift_root / "forge" / "specimen.zip") as archive:
+                archive.extractall(specimen_root)
+            result = subprocess.run(
+                [sys.executable, "-I", str(specimen_root / "verifier" / "verify.py"), str(specimen_root)],
+                check=False,
+                capture_output=True,
+                text=True,
+                cwd=specimen_root.parent,
+                env={"PATH": os.environ.get("PATH", ""), "PYTHONNOUSERSITE": "1", "NO_PROXY": "*"},
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            verification = json.loads(result.stdout)
+            self.assertEqual(verification["status"], "VERIFIED")
+            handoff = json.loads((gift_root / "mirror" / "handoff.json").read_text(encoding="utf-8"))
+            self.assertLess(
+                handoff["readOrder"].index("forge/SPECIMEN_README.md"),
+                handoff["readOrder"].index("mirror/dossier.json"),
+            )
 
 if __name__ == "__main__":
     unittest.main()

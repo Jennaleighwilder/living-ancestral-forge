@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from http.server import BaseHTTPRequestHandler
@@ -15,6 +16,7 @@ from chimera_foundry.mirror_gift import MirrorGiftError, compile_mirror_wren_gif
 
 
 MAX_REQUEST_BYTES = 1_500_000
+MAX_RESPONSE_PART_BYTES = 4_000_000
 _FIELDS = {
     "seed",
     "narrative_focus",
@@ -66,6 +68,10 @@ class handler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         try:
+            raw_part = self.headers.get("x-wren-gift-part", "0")
+            if not raw_part.isascii() or not raw_part.isdecimal() or len(raw_part) > 6:
+                raise ValueError("Mirror gift part index must be a bounded nonnegative integer")
+            part_index = int(raw_part)
             value = self._body()
             request = FeedRequestV1(value["seed"], value["narrative_focus"])
             built = build_web_run(request)
@@ -79,14 +85,24 @@ class handler(BaseHTTPRequestHandler):
                 human_subject_token=value["human_subject_token"],
                 consent=value["consent"],
             )
+            part_count = max(1, (len(artifact.archive_bytes) + MAX_RESPONSE_PART_BYTES - 1) // MAX_RESPONSE_PART_BYTES)
+            if part_index >= part_count:
+                self._json(416, {"error": "Mirror gift part is outside the compiled artifact"})
+                return
+            start = part_index * MAX_RESPONSE_PART_BYTES
+            part = artifact.archive_bytes[start : start + MAX_RESPONSE_PART_BYTES]
             self._send(
                 200,
-                artifact.archive_bytes,
-                "application/vnd.wrentech.wren-gift+zip",
+                part,
+                "application/vnd.wrentech.wren-gift-part",
                 content_disposition=f'attachment; filename="{artifact.filename}"',
                 x_wren_gift_sha256=artifact.archive_sha256,
                 x_wren_gift_root=artifact.gift_root_digest,
                 x_mirror_dossier_sha256=artifact.dossier_digest,
+                x_wren_gift_part_index=str(part_index),
+                x_wren_gift_part_count=str(part_count),
+                x_wren_gift_total_bytes=str(len(artifact.archive_bytes)),
+                x_wren_gift_part_sha256="sha256:" + hashlib.sha256(part).hexdigest(),
             )
         except (json.JSONDecodeError, MirrorGiftError, TypeError, ValueError) as error:
             self._json(400, {"error": str(error)})

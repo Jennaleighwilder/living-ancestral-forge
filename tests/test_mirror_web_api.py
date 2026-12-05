@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import io
+import hashlib
 import json
 import threading
 import unittest
@@ -57,26 +58,71 @@ class MirrorWebApiTests(unittest.TestCase):
             },
         }
 
-    def test_post_recomputes_the_run_and_returns_the_real_wren_gift_archive(self) -> None:
-        request = urllib.request.Request(
-            self.origin + "/api/mirror_runtime",
-            data=json.dumps(self._body()).encode(),
-            headers={"content-type": "application/json"},
-            method="POST",
-        )
-        with urllib.request.urlopen(request, timeout=30) as response:
-            archive_bytes = response.read()
-            self.assertEqual(response.status, 200)
-            self.assertEqual(response.headers["content-type"], "application/vnd.wrentech.wren-gift+zip")
-            self.assertRegex(response.headers["x-wren-gift-sha256"], r"^sha256:[0-9a-f]{64}$")
-            self.assertRegex(response.headers["x-wren-gift-root"], r"^sha256:[0-9a-f]{64}$")
-            self.assertRegex(response.headers["x-mirror-dossier-sha256"], r"^sha256:[0-9a-f]{64}$")
-            self.assertIn(".wren-gift", response.headers["content-disposition"])
+    def test_post_recomputes_numbered_parts_and_reassembles_the_exact_wren_gift(self) -> None:
+        body = json.dumps(self._body()).encode()
+        parts: list[bytes] = []
+        gift_digest = gift_root = filename = None
+        part_count = None
+        total_bytes = None
+        index = 0
+        while part_count is None or index < part_count:
+            request = urllib.request.Request(
+                self.origin + "/api/mirror_runtime",
+                data=body,
+                headers={"content-type": "application/json", "x-wren-gift-part": str(index)},
+                method="POST",
+            )
+            with urllib.request.urlopen(request, timeout=60) as response:
+                chunk = response.read()
+                self.assertEqual(response.status, 200)
+                self.assertEqual(response.headers["content-type"], "application/vnd.wrentech.wren-gift-part")
+                self.assertLessEqual(len(chunk), 4_000_000)
+                self.assertEqual(response.headers["x-wren-gift-part-index"], str(index))
+                self.assertEqual(
+                    response.headers["x-wren-gift-part-sha256"],
+                    "sha256:" + hashlib.sha256(chunk).hexdigest(),
+                )
+                observed_count = int(response.headers["x-wren-gift-part-count"])
+                observed_total = int(response.headers["x-wren-gift-total-bytes"])
+                observed_digest = response.headers["x-wren-gift-sha256"]
+                observed_root = response.headers["x-wren-gift-root"]
+                observed_filename = response.headers["content-disposition"]
+                if part_count is None:
+                    part_count, total_bytes = observed_count, observed_total
+                    gift_digest, gift_root, filename = observed_digest, observed_root, observed_filename
+                self.assertEqual((observed_count, observed_total, observed_digest, observed_root, observed_filename),
+                                 (part_count, total_bytes, gift_digest, gift_root, filename))
+                parts.append(chunk)
+            index += 1
+
+        self.assertGreater(part_count, 1)
+        archive_bytes = b"".join(parts)
+        self.assertEqual(len(archive_bytes), total_bytes)
+        self.assertEqual(gift_digest, "sha256:" + hashlib.sha256(archive_bytes).hexdigest())
+        self.assertRegex(gift_root, r"^sha256:[0-9a-f]{64}$")
+        self.assertIn(".wren-gift", filename)
 
         with zipfile.ZipFile(io.BytesIO(archive_bytes)) as archive:
             self.assertIn("GIFT_MANIFEST.json", archive.namelist())
             self.assertIn("forge/verified-bundle.zip", archive.namelist())
+            self.assertEqual(archive.read("forge/verified-bundle.zip"), self.web_run.archive_bytes)
+            self.assertIn("forge/specimen.zip", archive.namelist())
             self.assertIn("mirror/dossier.json", archive.namelist())
+
+    def test_post_rejects_a_part_index_outside_the_compiled_gift(self) -> None:
+        request = urllib.request.Request(
+            self.origin + "/api/mirror_runtime",
+            data=json.dumps(self._body()).encode(),
+            headers={"content-type": "application/json", "x-wren-gift-part": "9999"},
+            method="POST",
+        )
+        with self.assertRaises(urllib.error.HTTPError) as caught:
+            urllib.request.urlopen(request, timeout=60)
+        try:
+            self.assertEqual(caught.exception.code, 416)
+            self.assertEqual(json.load(caught.exception), {"error": "Mirror gift part is outside the compiled artifact"})
+        finally:
+            caught.exception.close()
 
     def test_post_rejects_a_claimed_run_that_does_not_match_recomputation(self) -> None:
         body = self._body()
