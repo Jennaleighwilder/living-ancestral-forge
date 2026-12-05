@@ -1,0 +1,57 @@
+{
+  "schema": "living_ancestral_forge_audio_receipt/v1",
+  "movement_id": "twin-nursery-match",
+  "room_number": 2,
+  "title": "Before the Rhythm",
+  "approval": {
+    "status": "APPROVED_MASTER",
+    "basis": "User supplied this named Room II master, its separated stems, and its MIDI source for integration on 2026-12-05."
+  },
+  "authority": {
+    "presentation_only": true,
+    "evidence_authority": false,
+    "unlock_authority": false,
+    "allowed_events": ["parents.loaded", "child.bred", "children.ranked"]
+  },
+  "source_master": {
+    "filename": "Before the Rhythm.mp3",
+    "custody": "external user-supplied source; filename and digest retained",
+    "sha256": "502e31c3657f8692c9d1d1fa8610e6d2a433592bf198fdea90b4a0fad65242eb",
+    "byte_count": 7747181,
+    "duration_seconds": 240.23
+  },
+  "source_stems_archive": {
+    "filename": "stems (1).zip",
+    "custody": "external user-supplied source; filename and digest retained",
+    "sha256": "875b4ca7580b05f4a654ae7dbe8748e0b2694ff0e9cdf19a260e44a44316ccba",
+    "byte_count": 202338616,
+    "contained_wav_stems": 9,
+    "note": "The 193 MB source archive remains in user custody; its nine browser derivatives are sealed below."
+  },
+  "source_midi_archive": {
+    "filename": "Before the Rhythm.zip",
+    "custody_path": "media-production/audio/source/twin-nursery-match/before-the-rhythm-midi.zip",
+    "sha256": "dd6093a075075c3d2da718cc03aad7987dc9f24107486e5483a7fc64c23e3ed2",
+    "byte_count": 17783,
+    "contained_midi_files": 12
+  },
+  "transformation": {
+    "master": "The supplied MP3 audio stream was copied without re-encoding; cover art and container metadata were removed.",
+    "stems": "Nine 44.1 kHz stereo WAV stems were encoded independently as 128 kbps AAC/M4A browser derivatives.",
+    "event_accent": "A 1.5-second fade-shaped excerpt from the lead stem beginning at 0.26 seconds was rendered as candidate-emergence."
+  },
+  "runtime_assets": [
+    { "asset_id": "before-the-rhythm-master", "kind": "master", "path": "web/public/media/audio/room-02/before-the-rhythm-master.mp3", "sha256": "f2dd744befbc95fec86d3de93b634ac7886dc43de1d2a81f46a2f69f990e8e22", "byte_count": 7689656, "duration_seconds": 240.23 },
+    { "asset_id": "room-two-backing-vocal", "kind": "stem", "path": "web/public/media/audio/room-02/backing_vocal.m4a", "sha256": "fdb61cf59430e36ed967d0ad9b86ef445155077310fdee6d80d6b6d186e1e17a", "byte_count": 3910746, "duration_seconds": 240.23 },
+    { "asset_id": "room-two-bass", "kind": "stem", "path": "web/public/media/audio/room-02/bass.m4a", "sha256": "281efa7fd5e5aa26df50c43b0843df530806bc1c884c5e688f74efec4e25570e", "byte_count": 3921397, "duration_seconds": 240.23 },
+    { "asset_id": "room-two-drums", "kind": "stem", "path": "web/public/media/audio/room-02/drums.m4a", "sha256": "3a28bc8e7764ed4ef4608904dcb69511a74d2e2868c80ce54154ee7bc95f2fa2", "byte_count": 3952491, "duration_seconds": 240.23 },
+    { "asset_id": "room-two-guitar", "kind": "stem", "path": "web/public/media/audio/room-02/guitar.m4a", "sha256": "52a23a97bf5679257306b6e314b3f1716685f8d06d5c577854cb0fb192c13ae6", "byte_count": 3899002, "duration_seconds": 240.23 },
+    { "asset_id": "room-two-lead", "kind": "stem", "path": "web/public/media/audio/room-02/lead.m4a", "sha256": "d54e65be9613f210a5761de96b119642993dc24e82cf6c2d02b1cd90a43dda0a", "byte_count": 3932089, "duration_seconds": 240.23 },
+    { "asset_id": "room-two-other", "kind": "stem", "path": "web/public/media/audio/room-02/other.m4a", "sha256": "4e410848b5453318aa1fb48cd24456f497a7f852726e3b27e448ddd748f172d0", "byte_count": 3896036, "duration_seconds": 240.23 },
+    { "asset_id": "room-two-strings", "kind": "stem", "path": "web/public/media/audio/room-02/strings.m4a", "sha256": "90631db500a9ff70de901592da1eb66fa79ac2b7cff40692672187081b7bea87", "byte_count": 3896913, "duration_seconds": 240.23 },
+    { "asset_id": "room-two-synth", "kind": "stem", "path": "web/public/media/audio/room-02/synth.m4a", "sha256": "be9bac7d1c5b53b5f1b7cf483929f4eee76ff061c69d9879b80bcdfde44d93bc", "byte_count": 3897075, "duration_seconds": 240.23 },
+    { "asset_id": "room-two-vocal", "kind": "stem", "path": "web/public/media/audio/room-02/vocal.m4a", "sha256": "35a070b8e043b168fff0b07a08ea568c5ab88c7234527f3c1358b24ffa599f27", "byte_count": 3927913, "duration_seconds": 240.23 },
+    { "asset_id": "candidate-emergence", "kind": "one_shot", "path": "web/public/media/audio/room-02/candidate-emergence.m4a", "sha256": "ceb8c693946c9d076253023119980528fe0fb2ce8526cc625b469aaf63fc73a2", "byte_count": 25593, "duration_seconds": 1.5 }
+  ],
+  "rights_note": "The project records user-supplied custody and approval, but does not independently assert the external generation service's license terms."
+}

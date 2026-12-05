@@ -1,0 +1,62 @@
+{
+  "schema": "living_ancestral_forge_audio_receipt/v1",
+  "movement_id": "commission-declare",
+  "room_number": 1,
+  "title": "Hold the Light",
+  "approval": {
+    "status": "APPROVED_MASTER",
+    "basis": "The latest source supplied with the final Room I lyric revision, Room One (2).mp3, is selected for integration on 2026-12-05. Earlier submitted versions remain distinguished below rather than overwritten."
+  },
+  "authority": {
+    "presentation_only": true,
+    "evidence_authority": false,
+    "unlock_authority": false,
+    "allowed_events": ["run.opened", "task.declared"]
+  },
+  "selected_source_master": {
+    "filename": "Room One (2).mp3",
+    "custody": "external user-supplied source; filename and digest retained",
+    "sha256": "efe72d8cc8a4b169db29afe21edd55e0255036862492b0be7efa4ecb5578b46c",
+    "byte_count": 7025235,
+    "duration_seconds": 217.71
+  },
+  "alternate_source_masters": [
+    { "filename": "Room One.mp3", "custody": "external user-supplied source; filename and digest retained", "sha256": "9d3ca4488a777e5f68d2f1b030eb14c951de376dd5a74f58d36b543f6312e537", "byte_count": 7811458 },
+    { "filename": "Room One (1).mp3", "custody": "external user-supplied source; filename and digest retained", "sha256": "4c3172ea508c64db8e86fe7351ca61892b517b85a2b6beed5d825414029c8346", "byte_count": 6929210 }
+  ],
+  "source_stems_archive": {
+    "filename": "stems.zip",
+    "custody": "external user-supplied source; filename and digest retained",
+    "sha256": "048373cd5f1475299c4e99b3eef4705917ce3369492ebebfeb4a91135cbbd1fc",
+    "byte_count": 196657288,
+    "contained_wav_stems": 10,
+    "note": "The source WAV archive remains in user custody; all ten browser derivatives are sealed below."
+  },
+  "source_midi_archive": {
+    "filename": "Room One (1).zip",
+    "custody_path": "media-production/audio/source/commission-declare/room-one-midi.zip",
+    "sha256": "39f3ada64949be87b8c43560960e8b01a057da5c4e0b9791ac9533a4e557f37f",
+    "byte_count": 18690,
+    "contained_midi_files": 13
+  },
+  "transformation": {
+    "master": "The selected MP3 audio stream was copied without re-encoding; cover art and container metadata were removed.",
+    "stems": "Ten 44.1 kHz stereo WAV stems were encoded independently as 128 kbps AAC/M4A browser derivatives.",
+    "event_accent": "A 1.5-second fade-shaped excerpt from the piano stem beginning at 10.30 seconds was rendered as cabinet-wake-click."
+  },
+  "runtime_assets": [
+    { "asset_id": "hold-the-light-master", "kind": "master", "path": "web/public/media/audio/room-01/hold-the-light-master.mp3", "sha256": "f07c6abf5862b6fa81626d26880790dc53bf41b7577b5dece7df5840c0b49a6a", "byte_count": 6969094, "duration_seconds": 217.71 },
+    { "asset_id": "room-one-backing-vocal", "kind": "stem", "path": "web/public/media/audio/room-01/backing_vocal.m4a", "sha256": "90b95a330577ad2e8334c38eff2df34b1961d0893cf4efd3ca0d8bdd1effc223", "byte_count": 3549692, "duration_seconds": 217.71 },
+    { "asset_id": "room-one-bass", "kind": "stem", "path": "web/public/media/audio/room-01/bass.m4a", "sha256": "493fb16f4ac76b045b4264f07e1bcd6fb37d64fab3ba1a9be33b00faff5224b2", "byte_count": 3550226, "duration_seconds": 217.71 },
+    { "asset_id": "room-one-drums", "kind": "stem", "path": "web/public/media/audio/room-01/drums.m4a", "sha256": "4752665c30fad316fed667e9ff75ffd5928db928426e9fe40337182b20a78c45", "byte_count": 3569492, "duration_seconds": 217.71 },
+    { "asset_id": "room-one-guitar", "kind": "stem", "path": "web/public/media/audio/room-01/guitar.m4a", "sha256": "a2407bb4ec6d4f02114d2929817eab6be7452668412a177d6d1825839f184f4a", "byte_count": 3549942, "duration_seconds": 217.71 },
+    { "asset_id": "room-one-lead", "kind": "stem", "path": "web/public/media/audio/room-01/lead.m4a", "sha256": "ebf97c05d8c1ae926b75b7e5eb8adbb6f6e1e5d2d536b8836799dd3b520ee75f", "byte_count": 3559782, "duration_seconds": 217.71 },
+    { "asset_id": "room-one-other", "kind": "stem", "path": "web/public/media/audio/room-01/other.m4a", "sha256": "2d585b1cb196d5ff7441283c31b34eb924750723bdd9437570590e261bd67bd3", "byte_count": 3532765, "duration_seconds": 217.71 },
+    { "asset_id": "room-one-piano", "kind": "stem", "path": "web/public/media/audio/room-01/piano.m4a", "sha256": "9e9031969847575560b7b867e8c8524e0eb6bbeb126e15add319fb9b2ab63ebf", "byte_count": 3532679, "duration_seconds": 217.71 },
+    { "asset_id": "room-one-strings", "kind": "stem", "path": "web/public/media/audio/room-01/strings.m4a", "sha256": "cd07312d50fa89c70e4022a377dcfd2dcb3ae846b0730a88362256ca418f3821", "byte_count": 3535549, "duration_seconds": 217.71 },
+    { "asset_id": "room-one-synth", "kind": "stem", "path": "web/public/media/audio/room-01/synth.m4a", "sha256": "d9f4157bb3d1600221b58e02d7d790a10093f8f05f7fa025855030d65253760e", "byte_count": 3533022, "duration_seconds": 217.71 },
+    { "asset_id": "room-one-vocal", "kind": "stem", "path": "web/public/media/audio/room-01/vocal.m4a", "sha256": "f801cfa082fd98511c2e71a752f18ae2d9f216acb898699259e5476336090ef7", "byte_count": 3559983, "duration_seconds": 217.71 },
+    { "asset_id": "cabinet-wake-click", "kind": "one_shot", "path": "web/public/media/audio/room-01/cabinet-wake-click.m4a", "sha256": "78dd7ba7d5244427811b30585d134dda94b4955fd5cee11f4ae77dd518304d40", "byte_count": 22776, "duration_seconds": 1.5 }
+  ],
+  "rights_note": "The project records user-supplied custody and approval, but does not independently assert the external generation service's license terms."
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "living_ancestral_forge_presentation_film_receipt/v1",
+  "cue_id": "twin-inspection",
+  "event_type": "children.ranked",
+  "presentation_only": true,
+  "evidence_authority": false,
+  "generation_method": "user_supplied_grok_image_to_video",
+  "source_plate": {
+    "path": "media/stop-motion/preproduction/review/room-02/twin-inspection-source-frame.webp",
+    "sha256": "83d253cddf5ab41ceb6d5a59382c2d01afb0ba1826b92445a5b30c0e41ef5ace",
+    "provider": "recovered from accepted user-supplied Grok film because the original still was not supplied as a separate file",
+    "width": 1152,
+    "height": 648
+  },
+  "raw_outputs": [
+    {
+      "path": "media/stop-motion/preproduction/grok/room-02-twin-inspection-accepted-v1.mp4",
+      "sha256": "04e2942d9cf33f1c623f8905188ac3172dba7ed663c6e84604e1665789800544",
+      "provider": "Grok",
+      "accepted": true,
+      "review": "Accepted user-supplied six-second Room II film: fixed camera, five individually marked candidate cards, mirrored inspector gesture, brief silver and copper threads, reordered cards, and a final settled frame. This review does not grant it evidence authority."
+    }
+  ],
+  "review_contact_sheet": {
+    "path": "media/stop-motion/preproduction/review/room-02/twin-inspection-contact-sheet-v1.png",
+    "sha256": "1cccfabe298aef6a013f985a4bfb9b7246321ae310ff67332923ff6acd1f82fa"
+  },
+  "export": {
+    "path": "web/public/media/twin-inspection/hero-twin-inspection-v1.mp4",
+    "sha256": "b8e8f111a03844462a065c4f172917aa8ffaa360a305ac11b9669707edb65167",
+    "codec": "h264",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "duration_seconds": 6.041667,
+    "byte_count": 1850622,
+    "audio_streams": 0
+  },
+  "poster": {
+    "path": "web/public/media/twin-inspection/hero-twin-inspection-poster-v1.webp",
+    "sha256": "b83971d2117f7d1992fd365b298d85b408150d39ffbebff74d3ded091547eb52",
+    "codec": "webp",
+    "width": 1152,
+    "height": 648,
+    "byte_count": 91358
+  },
+  "identity_lock": {
+    "candidate_cards": 5,
+    "control_inspectors": 2,
+    "camera": "locked",
+    "ranking_claim_authority": "none"
+  },
+  "reviewed_keyframes_seconds": [
+    0.1,
+    2,
+    4,
+    5.9
+  ],
+  "fallback": {
+    "kind": "receipted_authored_cut_paper_atlas",
+    "path": "web/public/media/twin-inspection/atlas.webp",
+    "reason": "The deterministic locally authored atlas remains the evidence-safe motion path and reduced-motion fallback."
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "schema": "living_ancestral_forge_authored_source_frames/v1",
+  "cue_id": "cabinet-wakes",
+  "production_method": "authored_cut_paper",
+  "authorship": "original SVG paper layers and 48 explicit replacement-pose rows rendered locally",
+  "external_pixel_sources": [],
+  "automated_interpolation": false,
+  "dimensions": {
+    "width": 1152,
+    "height": 768
+  },
+  "frame_count": 48,
+  "fps": 12,
+  "renderer": {
+    "path": "scripts/build_cabinet_cut_paper_frames.mjs",
+    "sha256": "738c7602c7da24c7c9809aaf955339f984939a96dec972cefbb10c4e0876322f"
+  },
+  "dope_sheet": {
+    "path": "media-production/dope-sheets/cabinet-wakes.json",
+    "sha256": "5f097831010e961fb21824197d33c134f172d1dab12174306c5a38525a968fc2"
+  },
+  "contact_sheet": {
+    "path": "media/stop-motion/production/cabinet-wakes/contact-sheet.png",
+    "sha256": "f40b0e732e956fe10de97d079b427ceb98680fe92bc4ee0e29c61bad3af8656b"
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0000.png",
+      "sha256": "4cec918bc398ae4196bc3ff489c6b048fb188182de529da495a7c5503c51232d",
+      "byte_count": 928934
+    },
+    {
+      "frame": 1,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0001.png",
+      "sha256": "4cec918bc398ae4196bc3ff489c6b048fb188182de529da495a7c5503c51232d",
+      "byte_count": 928934
+    },
+    {
+      "frame": 2,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0002.png",
+      "sha256": "4cec918bc398ae4196bc3ff489c6b048fb188182de529da495a7c5503c51232d",
+      "byte_count": 928934
+    },
+    {
+      "frame": 3,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0003.png",
+      "sha256": "4cec918bc398ae4196bc3ff489c6b048fb188182de529da495a7c5503c51232d",
+      "byte_count": 928934
+    },
+    {
+      "frame": 4,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0004.png",
+      "sha256": "4cec918bc398ae4196bc3ff489c6b048fb188182de529da495a7c5503c51232d",
+      "byte_count": 928934
+    },
+    {
+      "frame": 5,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0005.png",
+      "sha256": "4cec918bc398ae4196bc3ff489c6b048fb188182de529da495a7c5503c51232d",
+      "byte_count": 928934
+    },
+    {
+      "frame": 6,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0006.png",
+      "sha256": "4cec918bc398ae4196bc3ff489c6b048fb188182de529da495a7c5503c51232d",
+      "byte_count": 928934
+    },
+    {
+      "frame": 7,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0007.png",
+      "sha256": "4cec918bc398ae4196bc3ff489c6b048fb188182de529da495a7c5503c51232d",
+      "byte_count": 928934
+    },
+    {
+      "frame": 8,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0008.png",
+      "sha256": "4cec918bc398ae4196bc3ff489c6b048fb188182de529da495a7c5503c51232d",
+      "byte_count": 928934
+    },
+    {
+      "frame": 9,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0009.png",
+      "sha256": "152d4fee68ed00bda8fc35e287eb054c821dd7ff0ff16da5d8ffc9e3fb55e355",
+      "byte_count": 929023
+    },
+    {
+      "frame": 10,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0010.png",
+      "sha256": "152d4fee68ed00bda8fc35e287eb054c821dd7ff0ff16da5d8ffc9e3fb55e355",
+      "byte_count": 929023
+    },
+    {
+      "frame": 11,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0011.png",
+      "sha256": "152d4fee68ed00bda8fc35e287eb054c821dd7ff0ff16da5d8ffc9e3fb55e355",
+      "byte_count": 929023
+    },
+    {
+      "frame": 12,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0012.png",
+      "sha256": "152d4fee68ed00bda8fc35e287eb054c821dd7ff0ff16da5d8ffc9e3fb55e355",
+      "byte_count": 929023
+    },
+    {
+      "frame": 13,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0013.png",
+      "sha256": "152d4fee68ed00bda8fc35e287eb054c821dd7ff0ff16da5d8ffc9e3fb55e355",
+      "byte_count": 929023
+    },
+    {
+      "frame": 14,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0014.png",
+      "sha256": "ebf29e850572bbcc70fc99de0b933b83c655adf345cee7775004e4f9da6035ea",
+      "byte_count": 929082
+    },
+    {
+      "frame": 15,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0015.png",
+      "sha256": "a9bbc08ed0a4868eaef2f9d8143862f33221c4c7fb6468734cc229ecdca8713b",
+      "byte_count": 929008
+    },
+    {
+      "frame": 16,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0016.png",
+      "sha256": "a9bbc08ed0a4868eaef2f9d8143862f33221c4c7fb6468734cc229ecdca8713b",
+      "byte_count": 929008
+    },
+    {
+      "frame": 17,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0017.png",
+      "sha256": "a9bbc08ed0a4868eaef2f9d8143862f33221c4c7fb6468734cc229ecdca8713b",
+      "byte_count": 929008
+    },
+    {
+      "frame": 18,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0018.png",
+      "sha256": "a9bbc08ed0a4868eaef2f9d8143862f33221c4c7fb6468734cc229ecdca8713b",
+      "byte_count": 929008
+    },
+    {
+      "frame": 19,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0019.png",
+      "sha256": "a9bbc08ed0a4868eaef2f9d8143862f33221c4c7fb6468734cc229ecdca8713b",
+      "byte_count": 929008
+    },
+    {
+      "frame": 20,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0020.png",
+      "sha256": "a9bbc08ed0a4868eaef2f9d8143862f33221c4c7fb6468734cc229ecdca8713b",
+      "byte_count": 929008
+    },
+    {
+      "frame": 21,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0021.png",
+      "sha256": "a9bbc08ed0a4868eaef2f9d8143862f33221c4c7fb6468734cc229ecdca8713b",
+      "byte_count": 929008
+    },
+    {
+      "frame": 22,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0022.png",
+      "sha256": "a9bbc08ed0a4868eaef2f9d8143862f33221c4c7fb6468734cc229ecdca8713b",
+      "byte_count": 929008
+    },
+    {
+      "frame": 23,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0023.png",
+      "sha256": "a9bbc08ed0a4868eaef2f9d8143862f33221c4c7fb6468734cc229ecdca8713b",
+      "byte_count": 929008
+    },
+    {
+      "frame": 24,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0024.png",
+      "sha256": "2fdb5107884975aa138d3e712cfc757ec641a2406e96bcb486fb376cb471475d",
+      "byte_count": 929792
+    },
+    {
+      "frame": 25,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0025.png",
+      "sha256": "2bbd49799e83d01e64a4d6ad6e3f205a710f528d4e7bfdea2a0acd08a8adee8e",
+      "byte_count": 931031
+    },
+    {
+      "frame": 26,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0026.png",
+      "sha256": "c095e4d531824e49e9a6abf079a782603d7d9635862b492839311b2ba6fd9e62",
+      "byte_count": 933142
+    },
+    {
+      "frame": 27,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0027.png",
+      "sha256": "4c201508154cc51c8e8d5b03ce6dd7bc9a16f27daa6d6706b53132ba92a8f5e6",
+      "byte_count": 935008
+    },
+    {
+      "frame": 28,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0028.png",
+      "sha256": "68b16c3f17503116c031ab0f37a93fd535f78ce4e4f9570c42ddff2ac09126b1",
+      "byte_count": 934959
+    },
+    {
+      "frame": 29,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0029.png",
+      "sha256": "637e554ef58683970335c6a10a61cd6ada62ce8176b86e7629b723cb56b5be4b",
+      "byte_count": 933917
+    },
+    {
+      "frame": 30,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0030.png",
+      "sha256": "8718b3d7e0b1ba623b0fce667377d33474fa6395d18059b68e42440b67bcc1cf",
+      "byte_count": 875587
+    },
+    {
+      "frame": 31,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0031.png",
+      "sha256": "5d6dbaa90c81954dba7225a239c5d3bb285723a58d71d5cd6d4563554550bea6",
+      "byte_count": 819081
+    },
+    {
+      "frame": 32,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0032.png",
+      "sha256": "c27b2edd41f2dd9ae3324c0fbafac8bcfaedcd7e421ae3efbf708364e19933b6",
+      "byte_count": 880911
+    },
+    {
+      "frame": 33,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0033.png",
+      "sha256": "53714dae167529490525e0bf711b863242c618547abc640a0d5f8997b240edd2",
+      "byte_count": 872555
+    },
+    {
+      "frame": 34,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0034.png",
+      "sha256": "decf49a09c9e445bfeea4289df8325a8bd2928a6969b80404b24b1520135dbb5",
+      "byte_count": 814741
+    },
+    {
+      "frame": 35,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0035.png",
+      "sha256": "bd1332124ed53c5d748a68dd28df62b03d3a8ef495e957f43a5d6da7033d1294",
+      "byte_count": 805208
+    },
+    {
+      "frame": 36,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0036.png",
+      "sha256": "1a86a2d20f4f99f05123c1bf3c6981ce8ff0fc82179306cda0ca817e96b3e79a",
+      "byte_count": 725523
+    },
+    {
+      "frame": 37,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0037.png",
+      "sha256": "9749504718151882f4de4e6b5f6b5546bf7b3cc9519b38040595e60f3316ad0d",
+      "byte_count": 721753
+    },
+    {
+      "frame": 38,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0038.png",
+      "sha256": "9df8fe7f3f38e0891ca9642c1f3ac66950460fe22a0efd9345ff60e99deef102",
+      "byte_count": 820422
+    },
+    {
+      "frame": 39,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0039.png",
+      "sha256": "4ffddaf771ed038ae4c098822d37f1d81b165fda1402fa1ed7167e0d8a8b844e",
+      "byte_count": 834440
+    },
+    {
+      "frame": 40,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0040.png",
+      "sha256": "a32c1e495427620ad3ebc0d70f63442dcc167e2bb1a8d1831b6f23a401ea8c65",
+      "byte_count": 834903
+    },
+    {
+      "frame": 41,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0041.png",
+      "sha256": "c5659199e65c92e4d11285f20f6a24c84c581857df6b2397172c60b898ddb0b0",
+      "byte_count": 835134
+    },
+    {
+      "frame": 42,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0042.png",
+      "sha256": "4602eda33db32cf1a72d528981182515c4f860a831ddc154d362823b52a00286",
+      "byte_count": 835567
+    },
+    {
+      "frame": 43,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0043.png",
+      "sha256": "25b3cb4e57b53f1b7ef119da6d2b86ff55a8bb301b355217ef412a4f9a14330f",
+      "byte_count": 835453
+    },
+    {
+      "frame": 44,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0044.png",
+      "sha256": "58084cfa3f684b6f89657097deedcdb9daba3236cf846960ad743a64877e8f49",
+      "byte_count": 809297
+    },
+    {
+      "frame": 45,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0045.png",
+      "sha256": "58084cfa3f684b6f89657097deedcdb9daba3236cf846960ad743a64877e8f49",
+      "byte_count": 809297
+    },
+    {
+      "frame": 46,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0046.png",
+      "sha256": "58084cfa3f684b6f89657097deedcdb9daba3236cf846960ad743a64877e8f49",
+      "byte_count": 809297
+    },
+    {
+      "frame": 47,
+      "path": "media/stop-motion/production/cabinet-wakes/frames/frame-0047.png",
+      "sha256": "58084cfa3f684b6f89657097deedcdb9daba3236cf846960ad743a64877e8f49",
+      "byte_count": 809297
+    }
+  ]
+}

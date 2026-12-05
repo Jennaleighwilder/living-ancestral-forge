@@ -1,0 +1,399 @@
+{
+  "schema": "living_ancestral_forge_dope_sheet/v1",
+  "production_status": "ACCEPTED",
+  "contract_id": "twin-inspection-ranking-visible",
+  "cue_id": "twin-inspection",
+  "event_type": "children.ranked",
+  "actor": "control-twins",
+  "frame_count": 48,
+  "fps": 12,
+  "capture": {
+    "method": "authored_cut_paper",
+    "camera": "locked copy stand body 01",
+    "exposure": "manual fixed exposure",
+    "lighting": "registered diffuse top light"
+  },
+  "safe_cuts": [
+    {
+      "cut_id": "beginning",
+      "frame": 0,
+      "state_id": "NURSERY_ACTIVE"
+    },
+    {
+      "cut_id": "twins-matched",
+      "frame": 24,
+      "state_id": "TWINS_MATCHED"
+    },
+    {
+      "cut_id": "end",
+      "frame": 47,
+      "state_id": "RANKING_VISIBLE"
+    }
+  ],
+  "source_frame_directory": "media/stop-motion/production/twin-inspection/frames",
+  "references": [
+    {
+      "reference_id": "room-02-supplied-film-first-frame",
+      "role": "previsual-identity",
+      "path": "media/stop-motion/preproduction/review/room-02/twin-inspection-source-frame.webp",
+      "sha256": "83d253cddf5ab41ceb6d5a59382c2d01afb0ba1826b92445a5b30c0e41ef5ace",
+      "status": "PREVISUAL_ONLY",
+      "note": "First frame recovered from the user-supplied Grok film for palette and staging reference only; it is never an evidence source frame."
+    }
+  ],
+  "identity_checklist": [
+    "two original bone-paper control inspectors in mirrored poses",
+    "exactly five candidate cards with stable birch, copper, moth, root, and wren marks",
+    "one stable source ledger and one recorded procession",
+    "silver and copper ancestry threads never replace candidate identity",
+    "locked canvas, fixed nursery architecture, and no generated or interpolated production pixels"
+  ],
+  "evidence_mapping": {
+    "evidence_view": "candidate-ledger",
+    "evidence_refs": [
+      "event:children.ranked",
+      "field:rank"
+    ]
+  },
+  "frame_actions": [
+    {
+      "frame": 0,
+      "event_phase": "beginning",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "five stable candidate cards; inspectors at rest",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate.",
+      "safe_cut_id": "beginning"
+    },
+    {
+      "frame": 1,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "five stable candidate cards; inspectors at rest",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 2,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "five stable candidate cards; inspectors at rest",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 3,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "five stable candidate cards; inspectors at rest",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 4,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "five stable candidate cards; inspectors at rest",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 5,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "five stable candidate cards; inspectors at rest",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 6,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "five stable candidate cards; inspectors at rest",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 7,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "five stable candidate cards; inspectors at rest",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 8,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "mirrored inspector gesture stage 1",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 9,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "mirrored inspector gesture stage 1",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 10,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "mirrored inspector gesture stage 2",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 11,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "mirrored inspector gesture stage 2",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 12,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "mirrored inspector gesture stage 3",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 13,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "mirrored inspector gesture stage 3",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 14,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "mirrored inspector gesture stage 4",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 15,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "mirrored inspector gesture stage 4",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 16,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "silver and copper ancestry threads stage 1",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 17,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "silver and copper ancestry threads stage 1",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 18,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "silver and copper ancestry threads stage 2",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 19,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "silver and copper ancestry threads stage 2",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 20,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "silver and copper ancestry threads stage 3",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 21,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "silver and copper ancestry threads stage 3",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 22,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "silver and copper ancestry threads stage 4",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 23,
+      "event_phase": "transition",
+      "state_id": "NURSERY_ACTIVE",
+      "pose": "silver and copper ancestry threads stage 4",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 24,
+      "event_phase": "irreversible",
+      "state_id": "TWINS_MATCHED",
+      "pose": "silver and copper ancestry threads stage 5",
+      "action": "Lock the matched-control state after all five source identities and their threads are simultaneously visible.",
+      "safe_cut_id": "twins-matched"
+    },
+    {
+      "frame": 25,
+      "event_phase": "transition",
+      "state_id": "TWINS_MATCHED",
+      "pose": "candidate cards in matched procession birch-copper-moth-root-wren",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 26,
+      "event_phase": "transition",
+      "state_id": "TWINS_MATCHED",
+      "pose": "candidate cards in matched procession birch-moth-copper-wren-root",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 27,
+      "event_phase": "transition",
+      "state_id": "TWINS_MATCHED",
+      "pose": "candidate cards in matched procession birch-moth-copper-wren-root",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 28,
+      "event_phase": "transition",
+      "state_id": "TWINS_MATCHED",
+      "pose": "candidate cards in matched procession birch-moth-copper-wren-root",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 29,
+      "event_phase": "transition",
+      "state_id": "TWINS_MATCHED",
+      "pose": "candidate cards in matched procession birch-moth-copper-wren-root",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 30,
+      "event_phase": "transition",
+      "state_id": "TWINS_MATCHED",
+      "pose": "candidate cards in matched procession moth-birch-copper-wren-root",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 31,
+      "event_phase": "transition",
+      "state_id": "TWINS_MATCHED",
+      "pose": "candidate cards in matched procession moth-birch-copper-wren-root",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 32,
+      "event_phase": "transition",
+      "state_id": "TWINS_MATCHED",
+      "pose": "candidate cards in matched procession moth-birch-copper-wren-root",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 33,
+      "event_phase": "transition",
+      "state_id": "TWINS_MATCHED",
+      "pose": "candidate cards in matched procession moth-birch-copper-wren-root",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 34,
+      "event_phase": "transition",
+      "state_id": "TWINS_MATCHED",
+      "pose": "candidate cards in matched procession moth-birch-copper-wren-root",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 35,
+      "event_phase": "transition",
+      "state_id": "TWINS_MATCHED",
+      "pose": "candidate cards in matched procession moth-birch-copper-wren-root",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 36,
+      "event_phase": "transition",
+      "state_id": "TWINS_MATCHED",
+      "pose": "candidate cards in matched procession moth-birch-wren-copper-root",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 37,
+      "event_phase": "transition",
+      "state_id": "TWINS_MATCHED",
+      "pose": "candidate cards in matched procession moth-birch-wren-copper-root",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 38,
+      "event_phase": "transition",
+      "state_id": "TWINS_MATCHED",
+      "pose": "candidate cards in matched procession moth-birch-wren-copper-root",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 39,
+      "event_phase": "transition",
+      "state_id": "TWINS_MATCHED",
+      "pose": "candidate cards in matched procession moth-birch-wren-copper-root",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 40,
+      "event_phase": "transition",
+      "state_id": "TWINS_MATCHED",
+      "pose": "candidate cards in matched procession moth-birch-wren-copper-root",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 41,
+      "event_phase": "transition",
+      "state_id": "TWINS_MATCHED",
+      "pose": "candidate cards in matched procession moth-birch-wren-copper-root",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 42,
+      "event_phase": "transition",
+      "state_id": "TWINS_MATCHED",
+      "pose": "candidate cards in matched procession moth-birch-wren-copper-root",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 43,
+      "event_phase": "transition",
+      "state_id": "TWINS_MATCHED",
+      "pose": "candidate cards in matched procession moth-birch-wren-copper-root",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 44,
+      "event_phase": "transition",
+      "state_id": "TWINS_MATCHED",
+      "pose": "candidate cards in matched procession moth-birch-wren-copper-root",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 45,
+      "event_phase": "transition",
+      "state_id": "TWINS_MATCHED",
+      "pose": "candidate cards in matched procession moth-birch-wren-copper-root",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 46,
+      "event_phase": "transition",
+      "state_id": "TWINS_MATCHED",
+      "pose": "candidate cards in matched procession moth-birch-wren-copper-root",
+      "action": "Replace only the declared paper pose, thread, light, or card-order layer; never interpolate."
+    },
+    {
+      "frame": 47,
+      "event_phase": "end",
+      "state_id": "RANKING_VISIBLE",
+      "pose": "ranked procession sealed with five stable identities",
+      "action": "Reveal only the recorded procession order; retain every candidate mark and both matched inspectors.",
+      "safe_cut_id": "end"
+    }
+  ]
+}

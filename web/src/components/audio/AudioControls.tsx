@@ -62,10 +62,10 @@ export function AudioControls({ bus, onMutedChange, onRequestAudio }: Readonly<{
           ? "Score muted; evidence and room state are unchanged."
           : bus.autoplay === "DENIED"
             ? "Autoplay denied; use the audio button if wanted."
-            : source
-              ? "Authored room master enabled."
-              : accentSource
-                ? "Authored event accent enabled."
+            : accentSource
+              ? "Authored event accent enabled over the room master."
+              : source
+                ? "Authored room master enabled."
               : "Audio permission enabled; an approved room master is not installed."}
       </p>
       {source && bus.movement ? (

@@ -1,0 +1,316 @@
+{
+  "schema": "living_ancestral_forge_authored_source_frames/v1",
+  "cue_id": "twin-inspection",
+  "production_method": "authored_cut_paper",
+  "authorship": "original SVG paper layers and 48 explicit replacement-pose rows rendered locally",
+  "external_pixel_sources": [],
+  "automated_interpolation": false,
+  "dimensions": {
+    "width": 1152,
+    "height": 768
+  },
+  "frame_count": 48,
+  "fps": 12,
+  "renderer": {
+    "path": "scripts/build_twin_inspection_cut_paper_frames.mjs",
+    "sha256": "2a038272f86f737d7e5cf9ca6449b045e1048b4c719d099782c1d3f5addba964"
+  },
+  "dope_sheet": {
+    "path": "media-production/dope-sheets/twin-inspection.json",
+    "sha256": "e1493908631196c23a8a75960500bd2a199a62afae40c7ee635936eace556d46"
+  },
+  "contact_sheet": {
+    "path": "media/stop-motion/production/twin-inspection/contact-sheet.png",
+    "sha256": "77e797fb82022c1498105baa2ac908dd3f3420b985971782a4342673f0954a1b"
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0000.png",
+      "sha256": "95a78c0d3d48d4a186e59c134b13da196fd50438986f15afdf5cd85e60d8b644",
+      "byte_count": 674864
+    },
+    {
+      "frame": 1,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0001.png",
+      "sha256": "95a78c0d3d48d4a186e59c134b13da196fd50438986f15afdf5cd85e60d8b644",
+      "byte_count": 674864
+    },
+    {
+      "frame": 2,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0002.png",
+      "sha256": "95a78c0d3d48d4a186e59c134b13da196fd50438986f15afdf5cd85e60d8b644",
+      "byte_count": 674864
+    },
+    {
+      "frame": 3,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0003.png",
+      "sha256": "95a78c0d3d48d4a186e59c134b13da196fd50438986f15afdf5cd85e60d8b644",
+      "byte_count": 674864
+    },
+    {
+      "frame": 4,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0004.png",
+      "sha256": "95a78c0d3d48d4a186e59c134b13da196fd50438986f15afdf5cd85e60d8b644",
+      "byte_count": 674864
+    },
+    {
+      "frame": 5,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0005.png",
+      "sha256": "95a78c0d3d48d4a186e59c134b13da196fd50438986f15afdf5cd85e60d8b644",
+      "byte_count": 674864
+    },
+    {
+      "frame": 6,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0006.png",
+      "sha256": "4668a38f0054f314713d65a631e56103d077b7fc72aba545f21a255279657a00",
+      "byte_count": 676305
+    },
+    {
+      "frame": 7,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0007.png",
+      "sha256": "4668a38f0054f314713d65a631e56103d077b7fc72aba545f21a255279657a00",
+      "byte_count": 676305
+    },
+    {
+      "frame": 8,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0008.png",
+      "sha256": "0c19b0ac87bd11b856c8dbf50e16e6663e412e5c7ba8bfef1df993bc61fbfff8",
+      "byte_count": 677125
+    },
+    {
+      "frame": 9,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0009.png",
+      "sha256": "0c19b0ac87bd11b856c8dbf50e16e6663e412e5c7ba8bfef1df993bc61fbfff8",
+      "byte_count": 677125
+    },
+    {
+      "frame": 10,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0010.png",
+      "sha256": "b9a44c126ae9bdbb4f5a9d413995c8ade1835db8ed4de0ebfc895c6e23614066",
+      "byte_count": 677693
+    },
+    {
+      "frame": 11,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0011.png",
+      "sha256": "b9a44c126ae9bdbb4f5a9d413995c8ade1835db8ed4de0ebfc895c6e23614066",
+      "byte_count": 677693
+    },
+    {
+      "frame": 12,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0012.png",
+      "sha256": "5c89a064ec29020fb1a282c711da04f228e7867a31c81c93847dde86ec169246",
+      "byte_count": 676746
+    },
+    {
+      "frame": 13,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0013.png",
+      "sha256": "5c89a064ec29020fb1a282c711da04f228e7867a31c81c93847dde86ec169246",
+      "byte_count": 676746
+    },
+    {
+      "frame": 14,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0014.png",
+      "sha256": "e1b49b925a12c7c27c454b0dd089dd7a63a661199ff3285ec60ce67c2b7e6a23",
+      "byte_count": 675278
+    },
+    {
+      "frame": 15,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0015.png",
+      "sha256": "e1b49b925a12c7c27c454b0dd089dd7a63a661199ff3285ec60ce67c2b7e6a23",
+      "byte_count": 675278
+    },
+    {
+      "frame": 16,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0016.png",
+      "sha256": "308623fcb620af4c77a6482cdcaa839fd4611fd072a7c44dbe9ef3c2f6903f1f",
+      "byte_count": 678213
+    },
+    {
+      "frame": 17,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0017.png",
+      "sha256": "308623fcb620af4c77a6482cdcaa839fd4611fd072a7c44dbe9ef3c2f6903f1f",
+      "byte_count": 678213
+    },
+    {
+      "frame": 18,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0018.png",
+      "sha256": "73f5cab76075fb2b026dde59dd0cda12644e0012c441c8a1cf311559cbeddec3",
+      "byte_count": 679871
+    },
+    {
+      "frame": 19,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0019.png",
+      "sha256": "73f5cab76075fb2b026dde59dd0cda12644e0012c441c8a1cf311559cbeddec3",
+      "byte_count": 679871
+    },
+    {
+      "frame": 20,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0020.png",
+      "sha256": "508738fdde2256a19d1a14cb23d109756633f220dc28b38125058caa058283cc",
+      "byte_count": 682115
+    },
+    {
+      "frame": 21,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0021.png",
+      "sha256": "508738fdde2256a19d1a14cb23d109756633f220dc28b38125058caa058283cc",
+      "byte_count": 682115
+    },
+    {
+      "frame": 22,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0022.png",
+      "sha256": "3efb60f61a7633540adfd7b2d6f0d6293579f6961beaa0a94c68b0565a37910a",
+      "byte_count": 683931
+    },
+    {
+      "frame": 23,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0023.png",
+      "sha256": "3efb60f61a7633540adfd7b2d6f0d6293579f6961beaa0a94c68b0565a37910a",
+      "byte_count": 683931
+    },
+    {
+      "frame": 24,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0024.png",
+      "sha256": "d079cb3f3a4715b85d387a674ea57e60f7c67ee8c85cdcdd6556ed7f2941d4f6",
+      "byte_count": 688093
+    },
+    {
+      "frame": 25,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0025.png",
+      "sha256": "d079cb3f3a4715b85d387a674ea57e60f7c67ee8c85cdcdd6556ed7f2941d4f6",
+      "byte_count": 688093
+    },
+    {
+      "frame": 26,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0026.png",
+      "sha256": "7d407e6e3730bc638c37059fcdc976588fba3d537a2ab0b7754bd8f122d40396",
+      "byte_count": 688033
+    },
+    {
+      "frame": 27,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0027.png",
+      "sha256": "7d407e6e3730bc638c37059fcdc976588fba3d537a2ab0b7754bd8f122d40396",
+      "byte_count": 688033
+    },
+    {
+      "frame": 28,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0028.png",
+      "sha256": "2b0479315dd44a92b5af3181b5890ea126e0af2096250685f379f69941d09256",
+      "byte_count": 689519
+    },
+    {
+      "frame": 29,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0029.png",
+      "sha256": "2b0479315dd44a92b5af3181b5890ea126e0af2096250685f379f69941d09256",
+      "byte_count": 689519
+    },
+    {
+      "frame": 30,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0030.png",
+      "sha256": "414de4dec442b207f330aa43d2c6ed3d3ceeb8249fcd1f2f070c33ce0afa64cb",
+      "byte_count": 689439
+    },
+    {
+      "frame": 31,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0031.png",
+      "sha256": "414de4dec442b207f330aa43d2c6ed3d3ceeb8249fcd1f2f070c33ce0afa64cb",
+      "byte_count": 689439
+    },
+    {
+      "frame": 32,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0032.png",
+      "sha256": "61ba3104590f086ad312dda9daa4e69a69120691f16fc9bfb450c4dbfcd897a3",
+      "byte_count": 690572
+    },
+    {
+      "frame": 33,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0033.png",
+      "sha256": "61ba3104590f086ad312dda9daa4e69a69120691f16fc9bfb450c4dbfcd897a3",
+      "byte_count": 690572
+    },
+    {
+      "frame": 34,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0034.png",
+      "sha256": "61ba3104590f086ad312dda9daa4e69a69120691f16fc9bfb450c4dbfcd897a3",
+      "byte_count": 690572
+    },
+    {
+      "frame": 35,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0035.png",
+      "sha256": "61ba3104590f086ad312dda9daa4e69a69120691f16fc9bfb450c4dbfcd897a3",
+      "byte_count": 690572
+    },
+    {
+      "frame": 36,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0036.png",
+      "sha256": "efef14c56aafe5ff803c63716da6423108782e1ba3f1d9a70cafec1b273c379e",
+      "byte_count": 690073
+    },
+    {
+      "frame": 37,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0037.png",
+      "sha256": "efef14c56aafe5ff803c63716da6423108782e1ba3f1d9a70cafec1b273c379e",
+      "byte_count": 690073
+    },
+    {
+      "frame": 38,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0038.png",
+      "sha256": "efef14c56aafe5ff803c63716da6423108782e1ba3f1d9a70cafec1b273c379e",
+      "byte_count": 690073
+    },
+    {
+      "frame": 39,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0039.png",
+      "sha256": "efef14c56aafe5ff803c63716da6423108782e1ba3f1d9a70cafec1b273c379e",
+      "byte_count": 690073
+    },
+    {
+      "frame": 40,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0040.png",
+      "sha256": "c4493c2bb209448cc00d509932b67d812554d60371c15617181f499abee14c9b",
+      "byte_count": 689526
+    },
+    {
+      "frame": 41,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0041.png",
+      "sha256": "c4493c2bb209448cc00d509932b67d812554d60371c15617181f499abee14c9b",
+      "byte_count": 689526
+    },
+    {
+      "frame": 42,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0042.png",
+      "sha256": "c4493c2bb209448cc00d509932b67d812554d60371c15617181f499abee14c9b",
+      "byte_count": 689526
+    },
+    {
+      "frame": 43,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0043.png",
+      "sha256": "c4493c2bb209448cc00d509932b67d812554d60371c15617181f499abee14c9b",
+      "byte_count": 689526
+    },
+    {
+      "frame": 44,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0044.png",
+      "sha256": "c4493c2bb209448cc00d509932b67d812554d60371c15617181f499abee14c9b",
+      "byte_count": 689526
+    },
+    {
+      "frame": 45,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0045.png",
+      "sha256": "c4493c2bb209448cc00d509932b67d812554d60371c15617181f499abee14c9b",
+      "byte_count": 689526
+    },
+    {
+      "frame": 46,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0046.png",
+      "sha256": "c4493c2bb209448cc00d509932b67d812554d60371c15617181f499abee14c9b",
+      "byte_count": 689526
+    },
+    {
+      "frame": 47,
+      "path": "media/stop-motion/production/twin-inspection/frames/frame-0047.png",
+      "sha256": "76b59e604d5488205be23dfca466f077b9a8feecb0a58ca90359ccbecae14d4e",
+      "byte_count": 690993
+    }
+  ]
+}

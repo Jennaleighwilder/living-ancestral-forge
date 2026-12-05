@@ -34,6 +34,37 @@
         "media/cabinet-wakes/still-end.webp"
       ],
       "proof_layers": []
+    },
+    {
+      "cue_id": "twin-inspection",
+      "event_type": "children.ranked",
+      "accessible_event_text": "The matched inspectors preserve five candidate identities while the recorded procession order changes and settles.",
+      "loading": "lazy",
+      "variants": [
+        {
+          "path": "media/twin-inspection-evidence-v1/atlas.webp",
+          "codec": "webp-atlas",
+          "columns": 6,
+          "rows": 8,
+          "frame_width": 866,
+          "frame_height": 577
+        }
+      ],
+      "hero_film": {
+        "path": "media/twin-inspection/hero-twin-inspection-v1.mp4",
+        "codec": "h264",
+        "poster": "media/twin-inspection/hero-twin-inspection-poster-v1.webp",
+        "receipt": "media-production/presentation-receipts/twin-inspection-hero-film-v1.json",
+        "presentation_only": true,
+        "evidence_authority": false
+      },
+      "poster": "media/twin-inspection-evidence-v1/poster.webp",
+      "reduced_stills": [
+        "media/twin-inspection-evidence-v1/still-beginning.webp",
+        "media/twin-inspection-evidence-v1/still-twins-matched.webp",
+        "media/twin-inspection-evidence-v1/still-end.webp"
+      ],
+      "proof_layers": []
     }
   ]
 }

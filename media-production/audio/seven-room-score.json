@@ -17,13 +17,44 @@
       "exit_condition": "task.declared freezes the problem family, candidate budget, public case-set commitment, and stop rule.",
       "muted_fallback": "State the seed, request digest, declared task, limits, and stop rule in text.",
       "evidence_refs": ["event:run.opened", "event:task.declared", "view:task-limits"],
-      "asset_status": "TIMING_ONLY",
-      "timing_watermark": "TEMPORARY TIMING GUIDE — NOT A LAUNCH MASTER",
-      "stems": ["felt-piano-seed", "relay-pulse", "sleeping-room-breath"],
+      "asset_status": "APPROVED_MASTER",
+      "timing_watermark": "ROOM I USER-SUPPLIED MASTER — HASH-BOUND 2026-12-05",
+      "stems": [
+        "room-one-backing-vocal",
+        "room-one-bass",
+        "room-one-drums",
+        "room-one-guitar",
+        "room-one-lead",
+        "room-one-other",
+        "room-one-piano",
+        "room-one-strings",
+        "room-one-synth",
+        "room-one-vocal"
+      ],
       "one_shots": ["cabinet-wake-click"],
       "accent_routes": [
         { "event_type": "run.opened", "asset_id": "cabinet-wake-click", "asset_kind": "one_shot" },
-        { "event_type": "task.declared", "asset_id": "relay-pulse", "asset_kind": "stem" }
+        { "event_type": "task.declared", "asset_id": "room-one-drums", "asset_kind": "stem" }
+      ],
+      "master_asset": {
+        "asset_id": "hold-the-light-master",
+        "path": "web/public/media/audio/room-01/hold-the-light-master.mp3",
+        "sha256": "f07c6abf5862b6fa81626d26880790dc53bf41b7577b5dece7df5840c0b49a6a"
+      },
+      "stem_assets": [
+        { "asset_id": "room-one-backing-vocal", "path": "web/public/media/audio/room-01/backing_vocal.m4a", "sha256": "90b95a330577ad2e8334c38eff2df34b1961d0893cf4efd3ca0d8bdd1effc223" },
+        { "asset_id": "room-one-bass", "path": "web/public/media/audio/room-01/bass.m4a", "sha256": "493fb16f4ac76b045b4264f07e1bcd6fb37d64fab3ba1a9be33b00faff5224b2" },
+        { "asset_id": "room-one-drums", "path": "web/public/media/audio/room-01/drums.m4a", "sha256": "4752665c30fad316fed667e9ff75ffd5928db928426e9fe40337182b20a78c45" },
+        { "asset_id": "room-one-guitar", "path": "web/public/media/audio/room-01/guitar.m4a", "sha256": "a2407bb4ec6d4f02114d2929817eab6be7452668412a177d6d1825839f184f4a" },
+        { "asset_id": "room-one-lead", "path": "web/public/media/audio/room-01/lead.m4a", "sha256": "ebf97c05d8c1ae926b75b7e5eb8adbb6f6e1e5d2d536b8836799dd3b520ee75f" },
+        { "asset_id": "room-one-other", "path": "web/public/media/audio/room-01/other.m4a", "sha256": "2d585b1cb196d5ff7441283c31b34eb924750723bdd9437570590e261bd67bd3" },
+        { "asset_id": "room-one-piano", "path": "web/public/media/audio/room-01/piano.m4a", "sha256": "9e9031969847575560b7b867e8c8524e0eb6bbeb126e15add319fb9b2ab63ebf" },
+        { "asset_id": "room-one-strings", "path": "web/public/media/audio/room-01/strings.m4a", "sha256": "cd07312d50fa89c70e4022a377dcfd2dcb3ae846b0730a88362256ca418f3821" },
+        { "asset_id": "room-one-synth", "path": "web/public/media/audio/room-01/synth.m4a", "sha256": "d9f4157bb3d1600221b58e02d7d790a10093f8f05f7fa025855030d65253760e" },
+        { "asset_id": "room-one-vocal", "path": "web/public/media/audio/room-01/vocal.m4a", "sha256": "f801cfa082fd98511c2e71a752f18ae2d9f216acb898699259e5476336090ef7" }
+      ],
+      "one_shot_assets": [
+        { "asset_id": "cabinet-wake-click", "path": "web/public/media/audio/room-01/cabinet-wake-click.m4a", "sha256": "78dd7ba7d5244427811b30585d134dda94b4955fd5cee11f4ae77dd518304d40" }
       ],
       "song_brief": {
         "research_action": "Declare one bounded experiment: name the seed, freeze the request digest, case-set commitment, candidate budget, and stop rule before anything is allowed to breed.",
@@ -50,13 +81,42 @@
       "exit_condition": "All candidates have immutable child, source, lineage, family, and ranking records.",
       "muted_fallback": "List parents, candidates, mutation families, and verified procession order.",
       "evidence_refs": ["event:parents.loaded", "event:child.bred", "event:children.ranked"],
-      "asset_status": "TIMING_ONLY",
-      "timing_watermark": "TEMPORARY TIMING GUIDE — NOT A LAUNCH MASTER",
-      "stems": ["mirrored-celesta", "paired-bowed-glass", "five-note-child"],
+      "asset_status": "APPROVED_MASTER",
+      "timing_watermark": "ROOM II USER-SUPPLIED MASTER — HASH-BOUND 2026-12-05",
+      "stems": [
+        "room-two-backing-vocal",
+        "room-two-bass",
+        "room-two-drums",
+        "room-two-guitar",
+        "room-two-lead",
+        "room-two-other",
+        "room-two-strings",
+        "room-two-synth",
+        "room-two-vocal"
+      ],
       "one_shots": ["candidate-emergence"],
       "accent_routes": [
         { "event_type": "child.bred", "asset_id": "candidate-emergence", "asset_kind": "one_shot" },
-        { "event_type": "children.ranked", "asset_id": "mirrored-celesta", "asset_kind": "stem" }
+        { "event_type": "children.ranked", "asset_id": "room-two-lead", "asset_kind": "stem" }
+      ],
+      "master_asset": {
+        "asset_id": "before-the-rhythm-master",
+        "path": "web/public/media/audio/room-02/before-the-rhythm-master.mp3",
+        "sha256": "f2dd744befbc95fec86d3de93b634ac7886dc43de1d2a81f46a2f69f990e8e22"
+      },
+      "stem_assets": [
+        { "asset_id": "room-two-backing-vocal", "path": "web/public/media/audio/room-02/backing_vocal.m4a", "sha256": "fdb61cf59430e36ed967d0ad9b86ef445155077310fdee6d80d6b6d186e1e17a" },
+        { "asset_id": "room-two-bass", "path": "web/public/media/audio/room-02/bass.m4a", "sha256": "281efa7fd5e5aa26df50c43b0843df530806bc1c884c5e688f74efec4e25570e" },
+        { "asset_id": "room-two-drums", "path": "web/public/media/audio/room-02/drums.m4a", "sha256": "3a28bc8e7764ed4ef4608904dcb69511a74d2e2868c80ce54154ee7bc95f2fa2" },
+        { "asset_id": "room-two-guitar", "path": "web/public/media/audio/room-02/guitar.m4a", "sha256": "52a23a97bf5679257306b6e314b3f1716685f8d06d5c577854cb0fb192c13ae6" },
+        { "asset_id": "room-two-lead", "path": "web/public/media/audio/room-02/lead.m4a", "sha256": "d54e65be9613f210a5761de96b119642993dc24e82cf6c2d02b1cd90a43dda0a" },
+        { "asset_id": "room-two-other", "path": "web/public/media/audio/room-02/other.m4a", "sha256": "4e410848b5453318aa1fb48cd24456f497a7f852726e3b27e448ddd748f172d0" },
+        { "asset_id": "room-two-strings", "path": "web/public/media/audio/room-02/strings.m4a", "sha256": "90631db500a9ff70de901592da1eb66fa79ac2b7cff40692672187081b7bea87" },
+        { "asset_id": "room-two-synth", "path": "web/public/media/audio/room-02/synth.m4a", "sha256": "be9bac7d1c5b53b5f1b7cf483929f4eee76ff061c69d9879b80bcdfde44d93bc" },
+        { "asset_id": "room-two-vocal", "path": "web/public/media/audio/room-02/vocal.m4a", "sha256": "35a070b8e043b168fff0b07a08ea568c5ab88c7234527f3c1358b24ffa599f27" }
+      ],
+      "one_shot_assets": [
+        { "asset_id": "candidate-emergence", "path": "web/public/media/audio/room-02/candidate-emergence.m4a", "sha256": "ceb8c693946c9d076253023119980528fe0fb2ce8526cc625b469aaf63fc73a2" }
       ],
       "song_brief": {
         "research_action": "Breed candidates from the same recorded parents, preserve each mutation-family signature, and let fixed, random, and lineage ranking change order without changing source material.",
