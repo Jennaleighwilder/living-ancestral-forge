@@ -335,8 +335,11 @@ if (process.argv.includes("--fixtures")) {
   launderedReference.references[0].status = "PRODUCTION_SOURCE";
   assertion(!validateDopeSheetShape(launderedReference), "laundered previsual reference was incorrectly accepted");
   const shiftedIrreversible = structuredClone(dopeSheets[0]);
-  shiftedIrreversible.frame_actions[23].event_phase = "transition";
-  shiftedIrreversible.frame_actions[24].event_phase = "irreversible";
+  const registeredIrreversible = shiftedIrreversible.frame_actions.find((action) => action.event_phase === "irreversible");
+  const replacementIrreversible = shiftedIrreversible.frame_actions.find((action) => action.event_phase === "transition");
+  assertion(registeredIrreversible && replacementIrreversible, "irreversible fixture requires both registered and transition frames");
+  registeredIrreversible.event_phase = "transition";
+  replacementIrreversible.event_phase = "irreversible";
   assertion(dopeSheetErrors(shiftedIrreversible).length > 0, "misbound irreversible phase was incorrectly accepted");
 
   console.log("media contracts valid; 7 invalid receipt fixtures, 3 invalid dope-sheet fixtures, and 1 pending artwork fixture rejected");

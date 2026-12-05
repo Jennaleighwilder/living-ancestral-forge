@@ -5,8 +5,12 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import sqlite3
 import sys
+import tempfile
+from dataclasses import asdict
 from pathlib import Path
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -159,6 +163,56 @@ def _event_float_paths(schema: dict) -> dict[str, list[str]]:
     return mapping
 
 
+def _python_aborted_event() -> dict[str, object]:
+    from ancestral_forge.events import HashChainEventRecorder, verify_event_chain
+    from ancestral_forge.instrumented import run_instrumented_experiment
+    from ancestral_forge.library import LearningLibrary
+    from ancestral_forge.run_contracts import FeedRequestV1
+
+    captured = []
+    initialize = LearningLibrary.__init__
+    emit = HashChainEventRecorder.emit
+
+    def failing_storage(library, path):
+        initialize(library, path)
+        library._connection.execute(
+            """CREATE TRIGGER inject_failure BEFORE INSERT ON outcomes
+            BEGIN SELECT RAISE(FAIL, 'storage failed'); END"""
+        )
+
+    def capture_event(recorder, event_type, *args):
+        event = emit(recorder, event_type, *args)
+        captured.append(event)
+        return event
+
+    with tempfile.TemporaryDirectory(prefix="forge-aborted-fixture-") as temporary:
+        root = Path(temporary)
+        with patch.object(LearningLibrary, "__init__", failing_storage), patch.object(
+            HashChainEventRecorder, "emit", capture_event
+        ):
+            try:
+                run_instrumented_experiment(
+                    root / "failed-run",
+                    FeedRequestV1(33, "lineage"),
+                    trace_enabled=False,
+                )
+            except sqlite3.IntegrityError as error:
+                if "storage failed" not in str(error):
+                    raise
+            else:
+                raise RuntimeError("fault-injected fixture run unexpectedly succeeded")
+        if list(root.iterdir()):
+            raise RuntimeError("fault-injected fixture run published failed workspace state")
+
+    if not captured or captured[-1].event_type.value != "admission.aborted":
+        raise RuntimeError("fault-injected fixture run did not emit admission.aborted")
+    if captured[-1].payload.get("error_code") != "IntegrityError":
+        raise RuntimeError("fault-injected fixture run did not preserve its storage error code")
+    if not verify_event_chain(captured):
+        raise RuntimeError("fault-injected fixture event chain is invalid")
+    return asdict(captured[-1])
+
+
 def _python_fixture() -> dict[str, object]:
     sys.path.insert(0, str(ROOT / "src"))
     from ancestral_forge.run_contracts import FeedRequestV1
@@ -184,6 +238,7 @@ def _python_fixture() -> dict[str, object]:
             "trace_batch": corpus["traceBatch"],
         },
         "evidence_envelope": envelope,
+        "aborted_event": _python_aborted_event(),
         "archive_bytes": built.archive_bytes,
     }
 
@@ -278,6 +333,7 @@ def _fixture_source(fixture: dict[str, object]) -> str:
     return """// Generated from a sealed seed-33 Phase A run. Do not edit by hand.\n""" + "\n\n".join((
         f"export const pythonProducedEvents = {_pretty(events)} as const;",
         "export const pythonProducedDomainEvent = pythonProducedEvents[0];",
+        f"export const pythonProducedAbortedEvent = {_pretty(fixture['aborted_event'])} as const;",
         f"export const pythonProducedBundle = {_pretty(fixture['bundle'])} as const;",
         f"export const pythonProducedCueMap = {_pretty(fixture['cue_map'])} as const;",
         f"export const pythonProducedReplayState = {_pretty(fixture['replay'])} as const;",

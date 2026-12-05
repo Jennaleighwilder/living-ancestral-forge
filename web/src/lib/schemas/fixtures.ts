@@ -3679,6 +3679,35 @@ export const pythonProducedEvents = [
 
 export const pythonProducedDomainEvent = pythonProducedEvents[0];
 
+export const pythonProducedAbortedEvent = {
+  "caused_by": "sha256:67c9903d42e9a3d33c31d980bd78d896c0020f1520ec8d8d6c464adb43d74b12",
+  "event_hash": "7aa754cc52f9fec75a27af9cb9d1294a32a2011ef731fbe3489a50fc85e0cbc5",
+  "event_id": "sha256:958f7425c0b0949c0ea1f6175191a9db9ae2917f761433ffd90eb4bbfa643934",
+  "event_type": "admission.aborted",
+  "evidence_refs": [
+    "attempt:ebc5712e8b58d159cd3d4e514f4a7406c9aa4f1500010cbaaa7b004f48cd0ba2",
+    "trial:cdfc8e3113cf45d70d62df3153b8bc4afe55a5929f0dc4cd0bd0b63cbf05f616",
+    "receipt:d33ee092cb875854c736740e075a9626f736084d32ce1d00ef645383e6449196"
+  ],
+  "payload": {
+    "aborted_receipt_hash": "d33ee092cb875854c736740e075a9626f736084d32ce1d00ef645383e6449196",
+    "child_id": "child-5955ba5dc273f490",
+    "error_code": "IntegrityError",
+    "prepared_receipt_hash": "3f827e3f4be336db953c89fee71804b3220e5d12ba763901868b8446195fe17f",
+    "trial_id": "ebc5712e8b58d159cd3d4e514f4a7406c9aa4f1500010cbaaa7b004f48cd0ba2"
+  },
+  "prev_hash": "171cedb0a0ea07d36f36f75f25f03b0a7352e5eb4d547cfdbd5926b7ff90a7f6",
+  "run_id": "sha256:ba0dfd076143924d78b0058b5bda263dae31ad2009bee8942992727499d580c3",
+  "schema": "ancestral_program_forge_event/v1",
+  "seq": 26,
+  "source_ref": {
+    "end_line": 263,
+    "file_sha256": "0a3929a073462ba53f8badac2e317db53d1ee92e2a6e345a586348183c48b7f7",
+    "path": "src/ancestral_forge/trial.py",
+    "start_line": 101
+  }
+} as const;
+
 export const pythonProducedBundle = {
   "canonical_payload_sha256": "ab6c6d6d2e7e4a8fee7583b98bdbcc3d51834bd474db99cb8bb3ff3a180d913b",
   "event_chain_head": "59cf17a781c06aa851f4a3ca9fccb0b219bb364fb5cb2efd1b06273b1c6aee2d",

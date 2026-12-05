@@ -1,0 +1,399 @@
+{
+  "schema": "living_ancestral_forge_dope_sheet/v1",
+  "production_status": "ACCEPTED",
+  "contract_id": "admission-aborted-page-blackened",
+  "cue_id": "admission-aborted-page",
+  "event_type": "admission.aborted",
+  "actor": "scribe-moth",
+  "frame_count": 48,
+  "fps": 12,
+  "capture": {
+    "method": "authored_cut_paper",
+    "camera": "locked copy stand body 01",
+    "exposure": "manual fixed exposure",
+    "lighting": "registered paper lantern practical"
+  },
+  "safe_cuts": [
+    {
+      "cut_id": "beginning",
+      "frame": 0,
+      "state_id": "PAGE_UNSEALED"
+    },
+    {
+      "cut_id": "page-blackened",
+      "frame": 24,
+      "state_id": "PAGE_BLACKENED"
+    },
+    {
+      "cut_id": "end",
+      "frame": 47,
+      "state_id": "ADMISSION_ABORTED"
+    }
+  ],
+  "source_frame_directory": "media/stop-motion/production/admission-aborted-page/frames",
+  "references": [
+    {
+      "reference_id": "prepared-page-handoff",
+      "role": "previsual-identity",
+      "path": "web/public/media/scribe-arrives-evidence-v1/still-end.webp",
+      "sha256": "b65453c7b402f6f6b3ca04b81bda14de7b820add8f166e57ae3ef7cc01be244a",
+      "status": "PREVISUAL_ONLY",
+      "note": "The PREPARED endpoint registers the page, desk, and scribe identity only; ABORTED production pixels are independently authored."
+    }
+  ],
+  "identity_checklist": [
+    "the same one-page silhouette begins visibly unsealed",
+    "one three-eye scribe moth recoils while the failure record remains",
+    "blackening and the red cut are persistent after the irreversible frame",
+    "no commit seal, GOLD status, lineage edge, ancestry mark, or erased failure",
+    "locked canvas with original local SVG layers and no interpolated production frames"
+  ],
+  "evidence_mapping": {
+    "evidence_view": "admission-receipt",
+    "evidence_refs": [
+      "event:admission.aborted",
+      "field:reason"
+    ]
+  },
+  "frame_actions": [
+    {
+      "frame": 0,
+      "event_phase": "beginning",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 0",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal.",
+      "safe_cut_id": "beginning"
+    },
+    {
+      "frame": 1,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 0",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 2,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 0",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 3,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 0",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 4,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 1",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 5,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 1",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 6,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 1",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 7,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 1",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 8,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 2",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 9,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 2",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 10,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 2",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 11,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 2",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 12,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 3",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 13,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 3",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 14,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 3",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 15,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 3",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 16,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 4",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 17,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 4",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 18,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 4",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 19,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 4",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 20,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 4",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 21,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 4",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 22,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 4",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 23,
+      "event_phase": "transition",
+      "state_id": "PAGE_UNSEALED",
+      "pose": "unsealed page darkens; stage 4",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 24,
+      "event_phase": "irreversible",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 2",
+      "action": "Lock the blackened page as the irreversible visible record of the aborted storage event.",
+      "safe_cut_id": "page-blackened"
+    },
+    {
+      "frame": 25,
+      "event_phase": "transition",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 2",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 26,
+      "event_phase": "transition",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 2",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 27,
+      "event_phase": "transition",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 2",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 28,
+      "event_phase": "transition",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 3",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 29,
+      "event_phase": "transition",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 3",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 30,
+      "event_phase": "transition",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 3",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 31,
+      "event_phase": "transition",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 3",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 32,
+      "event_phase": "transition",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 4",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 33,
+      "event_phase": "transition",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 4",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 34,
+      "event_phase": "transition",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 4",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 35,
+      "event_phase": "transition",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 4",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 36,
+      "event_phase": "transition",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 5",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 37,
+      "event_phase": "transition",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 5",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 38,
+      "event_phase": "transition",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 5",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 39,
+      "event_phase": "transition",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 5",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 40,
+      "event_phase": "transition",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 5",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 41,
+      "event_phase": "transition",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 5",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 42,
+      "event_phase": "transition",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 5",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 43,
+      "event_phase": "transition",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 5",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 44,
+      "event_phase": "transition",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 5",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 45,
+      "event_phase": "transition",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 5",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 46,
+      "event_phase": "transition",
+      "state_id": "PAGE_BLACKENED",
+      "pose": "blackened page moves to aborted ledge; tear stage 5",
+      "action": "Replace only the declared page, tear, moth, or lantern layer; never interpolate and never add a commit seal."
+    },
+    {
+      "frame": 47,
+      "event_phase": "end",
+      "state_id": "ADMISSION_ABORTED",
+      "pose": "blackened page moves to aborted ledge; tear stage 5",
+      "action": "Settle the aborted page without erasing failure or claiming commit, GOLD, or lineage.",
+      "safe_cut_id": "end"
+    }
+  ]
+}

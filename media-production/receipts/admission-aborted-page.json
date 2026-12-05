@@ -1,0 +1,364 @@
+{
+  "schema": "living_ancestral_forge_asset_receipt/v1",
+  "contract_id": "admission-aborted-page-blackened",
+  "cue_map_version": 1,
+  "cue_id": "admission-aborted-page",
+  "event_type": "admission.aborted",
+  "actor": "scribe-moth",
+  "states": {
+    "beginning": "PAGE_UNSEALED",
+    "irreversible": "PAGE_BLACKENED",
+    "end": "ADMISSION_ABORTED"
+  },
+  "frame_count": 48,
+  "fps": 12,
+  "safe_cuts": [
+    {
+      "cut_id": "beginning",
+      "frame": 0,
+      "state_id": "PAGE_UNSEALED"
+    },
+    {
+      "cut_id": "page-blackened",
+      "frame": 24,
+      "state_id": "PAGE_BLACKENED"
+    },
+    {
+      "cut_id": "end",
+      "frame": 47,
+      "state_id": "ADMISSION_ABORTED"
+    }
+  ],
+  "dope_sheet": {
+    "path": "dope-sheets/admission-aborted.json",
+    "sha256": "a8419b7dc7369e1397b636e7154969b7b25185457cd8a69b8852483887f0e7f4"
+  },
+  "capture": {
+    "method": "authored_cut_paper",
+    "camera": "locked copy stand body 01",
+    "exposure": "manual fixed exposure",
+    "lighting": "registered paper lantern practical"
+  },
+  "source_frames": [
+    {
+      "frame": 0,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0000.png",
+      "sha256": "9040d99b4c95014ee2ded0dea994195551e9c8d5c2ac5da2b0f731b3a1b7c1be"
+    },
+    {
+      "frame": 1,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0001.png",
+      "sha256": "44858895f217a47907c33014c9157fc48d0d8ff70a0c8f50a17fb7caa86c67e8"
+    },
+    {
+      "frame": 2,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0002.png",
+      "sha256": "2fb6a515e19e1329db684899ae92820d1d2696e9a14ba82404c877c9a4b4bdfa"
+    },
+    {
+      "frame": 3,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0003.png",
+      "sha256": "eb56950ce2735d3a705514901555fd5a9611cc91330a2e417d1542c914a18864"
+    },
+    {
+      "frame": 4,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0004.png",
+      "sha256": "ce3a73defb5a903f1f11975b75ea0499e733e04b93e022b91dea686377be2182"
+    },
+    {
+      "frame": 5,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0005.png",
+      "sha256": "ef9f3b33ef752a9b114a3543102120108831b67e2ce467da63891c9b5b8d6a28"
+    },
+    {
+      "frame": 6,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0006.png",
+      "sha256": "4e7c8dcc8bfc16055d6acd25f3f02d5f140732616c3e99e39f56e1c3d7b2552a"
+    },
+    {
+      "frame": 7,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0007.png",
+      "sha256": "4ace7d10fb249b670141efb62e1d5a71a53d7015463d1aa81a22b52c82b15d84"
+    },
+    {
+      "frame": 8,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0008.png",
+      "sha256": "32fe56abac4523491c94f64a414a794d6eaf8a796b478380b59c8bd77ec1d09f"
+    },
+    {
+      "frame": 9,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0009.png",
+      "sha256": "c2f785dfeb6f882ed5a051c4e6d7136bbc6b8ab4fab47834afdfbe18628fc5f2"
+    },
+    {
+      "frame": 10,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0010.png",
+      "sha256": "108a90c37aeb08a8729c8454524f37135e508f63149f5d08e13c4c9e494ecf27"
+    },
+    {
+      "frame": 11,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0011.png",
+      "sha256": "2775f51d2dce9faf4aebfff7e0db93022f8ce1c1f86b37dffdca7151f984d072"
+    },
+    {
+      "frame": 12,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0012.png",
+      "sha256": "247ebe4e5f446c7765ac90296ea68e1ca6f4ec49d49ace62ad4280c2813332a3"
+    },
+    {
+      "frame": 13,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0013.png",
+      "sha256": "c3dd48e1b61b59eec088a4546d166d78f46b433a11a1072d3f4c3bb59189d8c4"
+    },
+    {
+      "frame": 14,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0014.png",
+      "sha256": "04c3707216c7cc8888f0e18072ff5355504c6b289edca109191f0d87ac18e066"
+    },
+    {
+      "frame": 15,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0015.png",
+      "sha256": "b2f167ac78dde6b306bebab6ca769b755cea2a808e17bebadbeaa0155945687f"
+    },
+    {
+      "frame": 16,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0016.png",
+      "sha256": "3d35001a8f178e68910359e6e162af832ac323d5fb25551cd17dbd48b3e677c7"
+    },
+    {
+      "frame": 17,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0017.png",
+      "sha256": "746d73dbe5b87a9862a5f1ac653eda8c0786b3ac8723f0414981eec9221a67d0"
+    },
+    {
+      "frame": 18,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0018.png",
+      "sha256": "66149a082aca8c20537d3a3d7dd5d17fbbd6fd8f8b83bb9aee393b3efa9ed437"
+    },
+    {
+      "frame": 19,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0019.png",
+      "sha256": "c5ecef7ad2d67a9c721cf03cfa7f2ba2d7dea61bcdbbf8f8de5c858e03f02c7a"
+    },
+    {
+      "frame": 20,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0020.png",
+      "sha256": "ec393d92dfb3183c42b698c14a8a2a4d2ff0db0804da15b58c5bf26e167b38c2"
+    },
+    {
+      "frame": 21,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0021.png",
+      "sha256": "68104f0f4bea4ba57ef6ab173c47b51149e657860b17e9212bf3354fdaec76a3"
+    },
+    {
+      "frame": 22,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0022.png",
+      "sha256": "6fec2d36046f18384d1613b8109996ba68ecdbf3ed8bbd049f2b6a8a65d51eee"
+    },
+    {
+      "frame": 23,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0023.png",
+      "sha256": "dce5d456fa2df659e5d11e2f9372ed49421b512cce2b1c01711043793056f548"
+    },
+    {
+      "frame": 24,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0024.png",
+      "sha256": "adb1608f3b6e1079db4e0a9d76b452957db02e3695698a1c3cc879ada1b018f7"
+    },
+    {
+      "frame": 25,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0025.png",
+      "sha256": "d9c94b1027e59fc1e6f417fa488b4d3a8329c815abfe5ab4a5e47218924af98c"
+    },
+    {
+      "frame": 26,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0026.png",
+      "sha256": "8f98b06b50a6b7c06d08467277f428493b9f0d73ab257f1018ee8b52e143fa13"
+    },
+    {
+      "frame": 27,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0027.png",
+      "sha256": "d7ca80358d3cafe1fff4bb62ae833cda03297c06de38e35475a681751d195613"
+    },
+    {
+      "frame": 28,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0028.png",
+      "sha256": "94501234186a6c2183b72c355f16c5894076531cb4c28104a55ee0a9fbc7c444"
+    },
+    {
+      "frame": 29,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0029.png",
+      "sha256": "57f9dc1199548b1a760f07adb5b25e8f8a54a4c7da2e569580c668c03af7d4df"
+    },
+    {
+      "frame": 30,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0030.png",
+      "sha256": "69ee1a970356e9121ee8812132ee10651937501a1556f392ffc91acff3803fa5"
+    },
+    {
+      "frame": 31,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0031.png",
+      "sha256": "6b639e976c1fb07cc17514baf00360f2968c0d5393761296dff0e963adfdddd5"
+    },
+    {
+      "frame": 32,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0032.png",
+      "sha256": "9327db771d3b9a17213fe533025689c480529b9a495c795178bdd6a2f2f775fc"
+    },
+    {
+      "frame": 33,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0033.png",
+      "sha256": "259c3ac58f3ce0deb0863985624d001bca109cae435cdee80ed330e990bb70bc"
+    },
+    {
+      "frame": 34,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0034.png",
+      "sha256": "d170bdcfc7d620925b653174bbfa2887657181ad95dc1a71a43d856ccf2df497"
+    },
+    {
+      "frame": 35,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0035.png",
+      "sha256": "3eb1f397cfc03cc5d89bf7c9f407feaf19735495959deef87a0d6e3f2ab96dc4"
+    },
+    {
+      "frame": 36,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0036.png",
+      "sha256": "2ee75e2f127b3696af0a6103f3f2574e25239143fd959dc4059ac14d828387b1"
+    },
+    {
+      "frame": 37,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0037.png",
+      "sha256": "333ca7aeda8fb46faeda5bf1303b969e587f99810c7c7c3d2cc2786b4c55bf39"
+    },
+    {
+      "frame": 38,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0038.png",
+      "sha256": "d74ea8dffa9b91cf7422ac1904124ced699035363199c0694f4b6c6ad896e629"
+    },
+    {
+      "frame": 39,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0039.png",
+      "sha256": "e9dda60416ff7e24b608d398bdc774f5b63b642bc0bed4ecbb81a424a91f26d2"
+    },
+    {
+      "frame": 40,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0040.png",
+      "sha256": "17a726ef7b948d4e1eb55f63c2efc10de51aabc98e38fd5d45e8e8dc7fc64c37"
+    },
+    {
+      "frame": 41,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0041.png",
+      "sha256": "ae3ff53f7c6dcf839e94da21fd156d17378fa0b451be0e979778133ea16ba274"
+    },
+    {
+      "frame": 42,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0042.png",
+      "sha256": "238b751bee4cfaad819251baaf3b7691002ec0afd0b5dcf0cd040bdbd0f30969"
+    },
+    {
+      "frame": 43,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0043.png",
+      "sha256": "3d1af0c974755670625ee9290d4d2c4bd6e39b10e63ed14c3d927d45563204a4"
+    },
+    {
+      "frame": 44,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0044.png",
+      "sha256": "45d46338939b69cd229751b7a4d25aa73b5d359c27fce0d59a25774e5add88ad"
+    },
+    {
+      "frame": 45,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0045.png",
+      "sha256": "588c8bf4c5ccbd94d25aa02df5f42af92d4fd8392cd4b5ad9e507d940e86d9e5"
+    },
+    {
+      "frame": 46,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0046.png",
+      "sha256": "42aff374111f69f7a19cab7dff30af350760fa75157a697b1576347472f32490"
+    },
+    {
+      "frame": 47,
+      "path": "media/stop-motion/production/admission-aborted-page/frames/frame-0047.png",
+      "sha256": "13040e74f8ef6bd4c73a8ce75cf78e2de86d6c6f3560cc1597058c9693f427af"
+    }
+  ],
+  "exports": [
+    {
+      "kind": "motion",
+      "path": "media/admission-aborted-page-evidence-v1/atlas.webp",
+      "sha256": "9fed3dfefa719888c5914025ddd6b904571b37fe78e5a67810497c1b6bcc61df",
+      "width": 5196,
+      "height": 4616,
+      "byte_count": 887436,
+      "codec": "webp-atlas",
+      "represented_states": [
+        "PAGE_UNSEALED",
+        "PAGE_BLACKENED",
+        "ADMISSION_ABORTED"
+      ]
+    },
+    {
+      "kind": "poster",
+      "path": "media/admission-aborted-page-evidence-v1/poster.webp",
+      "sha256": "1d80b5025e4cabc90fdb0079bd2bd68e0030127e3c35285bc0e735f8402178eb",
+      "width": 866,
+      "height": 577,
+      "byte_count": 20516,
+      "codec": "webp",
+      "represented_states": [
+        "PAGE_UNSEALED"
+      ]
+    },
+    {
+      "kind": "reduced_still",
+      "path": "media/admission-aborted-page-evidence-v1/still-beginning.webp",
+      "sha256": "1d80b5025e4cabc90fdb0079bd2bd68e0030127e3c35285bc0e735f8402178eb",
+      "width": 866,
+      "height": 577,
+      "byte_count": 20516,
+      "codec": "webp",
+      "represented_states": [
+        "PAGE_UNSEALED"
+      ]
+    },
+    {
+      "kind": "reduced_still",
+      "path": "media/admission-aborted-page-evidence-v1/still-page-blackened.webp",
+      "sha256": "c1e1e0fdcdb44b9713e8f84f74400967e6980cd206880d96f8b35886953f9e04",
+      "width": 866,
+      "height": 577,
+      "byte_count": 19264,
+      "codec": "webp",
+      "represented_states": [
+        "PAGE_BLACKENED"
+      ]
+    },
+    {
+      "kind": "reduced_still",
+      "path": "media/admission-aborted-page-evidence-v1/still-end.webp",
+      "sha256": "566a44c3a1884648cf7403f84c1d93d04fdeb87ee41e65551a59b2e295bd6cde",
+      "width": 866,
+      "height": 577,
+      "byte_count": 21798,
+      "codec": "webp",
+      "represented_states": [
+        "ADMISSION_ABORTED"
+      ]
+    }
+  ],
+  "licenses": [
+    {
+      "asset": "Room VI Admission Archive aborted page, scribe moth, drawers, desk, and extinguished lantern",
+      "holder": "Wren Research project",
+      "terms": "original locally authored project asset; no external pixel sources"
+    }
+  ],
+  "evidence_mapping": {
+    "event_ids": [
+      "sha256:958f7425c0b0949c0ea1f6175191a9db9ae2917f761433ffd90eb4bbfa643934"
+    ],
+    "evidence_refs": [
+      "event:admission.aborted",
+      "field:reason"
+    ]
+  }
+}

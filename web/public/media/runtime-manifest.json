@@ -134,6 +134,29 @@
         "media/scribe-arrives-evidence-v1/still-end.webp"
       ],
       "proof_layers": []
+    },
+    {
+      "cue_id": "admission-aborted-page",
+      "event_type": "admission.aborted",
+      "accessible_event_text": "The unsealed page blackens, keeps its red failure cut, and moves to the rejected ledge while the archive preserves the aborted admission without inventing commit, GOLD, or lineage.",
+      "loading": "lazy",
+      "variants": [
+        {
+          "path": "media/admission-aborted-page-evidence-v1/atlas.webp",
+          "codec": "webp-atlas",
+          "columns": 6,
+          "rows": 8,
+          "frame_width": 866,
+          "frame_height": 577
+        }
+      ],
+      "poster": "media/admission-aborted-page-evidence-v1/poster.webp",
+      "reduced_stills": [
+        "media/admission-aborted-page-evidence-v1/still-beginning.webp",
+        "media/admission-aborted-page-evidence-v1/still-page-blackened.webp",
+        "media/admission-aborted-page-evidence-v1/still-end.webp"
+      ],
+      "proof_layers": []
     }
   ]
 }
