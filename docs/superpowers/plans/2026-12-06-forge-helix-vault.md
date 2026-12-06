@@ -1,0 +1,177 @@
+# Forge Helix Vault Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Make every final `.wren-gift` and future Forge artifact a content-addressed, dual-custody object whose Neon identity strand, private Vercel Blob hot copy, independent S3-compatible cold copy, lineage, and recovery receipts must all agree before the artifact can be released or executed.
+
+**Architecture:** Neon is the append-only authority for identity, lineage, state, location receipts, and recovery history. Payload bytes are stored under one digest-derived immutable key in a private Vercel Blob store and an independently credentialed S3-compatible cold bucket. A fail-closed Helix coordinator hashes before side effects, resumes idempotently after partial writes, commits `MATERIALIZED_VERIFIED` only after both custodians return matching evidence, verifies bytes again on every read, and repairs a missing/corrupt hot copy from the verified cold copy without rewriting history. The existing Murder authority remains the room-transition authority; the final-gift route becomes the first production consumer of Helix custody.
+
+**Tech Stack:** TypeScript 5.9, Next.js 16 route handlers, Vitest, Zod, Neon Postgres, `@vercel/blob`, AWS SDK v3 S3 client, SHA-256, canonical JSON, Node streams/filesystem.
+
+**Spec:** `docs/architecture/living-ancestral-forge-complete-system-spec-v1.md` storage and uncoil sections.
+
+## Global Constraints
+
+- Work in an isolated managed Git worktree based on `feature/full-murder-kernel`; preserve the source checkout and all user changes.
+- Develop test-first. Each task starts with an observed failure for the requested behavior and ends with focused tests, typecheck, and the relevant regression gate.
+- Never accept a pathname, ETag, provider success status, database row, or local file alone as proof of artifact identity.
+- Derive the object key only from a validated lowercase SHA-256 digest: `helix/v1/sha256/<first-two>/<digest>`.
+- Do not overwrite or delete payloads as compensation. Cross-store failures create safe immutable orphans that an idempotent retry reconciles.
+- Keep private payloads private. Never serialize storage credentials, signed provider URLs, human subject data, or artifact bytes into receipts or logs.
+- A final gift is not downloadable, executable, or `MATERIALIZED_VERIFIED` until hot, cold, and authority receipts agree on digest and byte count.
+- `DEGRADED`, `QUARANTINED`, `REGISTERED`, `MATERIALIZING`, `REMOTE_ONLY`, and `RETIRED` are ineligible for execution.
+- The cold provider adapter remains S3-compatible and provider-neutral. Paid provisioning happens only after adapter/coordinator tests pass and the exact provider, price, and retention settings are visible.
+- Production runtime reads configuration lazily. Missing Neon, Blob, cold-S3, or custody-required configuration fails closed without breaking `next build`.
+- Preserve the existing Murder signing, CAS, 33-voice transcript, final compiler, `.wren-gift` bytes, and verified bundle semantics.
+
+## Review Focus
+
+- Conflicting bytes or metadata for the same digest.
+- Concurrent identical deposits and idempotent retries.
+- Hot success plus cold failure; both uploads plus authority commit failure.
+- Missing/corrupt hot copy recovered only from a verified cold copy.
+- Missing/corrupt cold copy quarantined instead of silently downgraded.
+- Oversize bodies, traversal-shaped identifiers, cross-run artifact reuse, and unbounded retry/cost amplification.
+- Local iCloud placeholders never qualifying as materialized evidence.
+- No public Blob URL, secret, or human evidence leaking through headers, logs, SQL receipts, or portable gifts.
+
+---
+
+### Task 1: Define the Helix identity and custody contracts
+
+**Files:**
+
+- Create: `web/src/server/helix/contracts.ts`
+- Create: `web/src/server/helix/canonical.ts`
+- Create: `web/src/server/helix/contracts.test.ts`
+
+- [x] Write failing tests for strict digest/role/MIME/run/generation schemas, the seven legal materialization states, canonical object keys, canonical rung digests, and rejection of unknown signed fields. RED: import resolution failed because the Helix contract modules did not exist.
+- [x] Define `HelixObjectIdentity`, `HelixLocationReceipt`, `HelixTransitionReceipt`, `HelixRecoveryReceipt`, `HelixDepositRequest`, `HelixDepositResult`, and typed error codes.
+- [x] Bind each canonical identity rung to digest, byte count, MIME, semantic role, run ID, generation, parent digest, prior chain head, hot/cold location evidence, state, and timestamp.
+- [x] Validate keys and headers without accepting slashes, mixed-case digests, negative sizes, unbounded metadata, or arbitrary provider fields.
+- [x] Run `npx vitest run src/server/helix/contracts.test.ts` from `web/` and record the exact result: 1 file, 8 tests passed. `npm run typecheck` also passed.
+
+### Task 2: Build the authority strand with append-only CAS transitions
+
+**Files:**
+
+- Create: `web/src/server/helix/identity-store.ts`
+- Create: `web/src/server/helix/memory-identity-store.ts`
+- Create: `web/src/server/helix/neon-identity-store.ts`
+- Create: `web/src/server/helix/identity-store.contract.test.ts`
+- Create: `web/src/server/helix/neon-identity-store.test.ts`
+
+- [ ] Write failing contract tests for idempotent registration, conflicting digest metadata, stale chain heads, illegal state transitions, append-only receipts, duplicate receipt IDs, and concurrent compare-and-swap.
+- [ ] Implement one identity-store interface and a deterministic in-memory implementation used as a real contract target, not as production substitution.
+- [ ] Create Neon tables for objects, semantic bindings, locations, transitions, and recoveries; reject UPDATE/DELETE of receipt/history tables with triggers.
+- [ ] Implement registration and transition SQL functions that row-lock the object, compare the expected chain head, validate the legal transition graph, and append the new receipt atomically.
+- [ ] Make schema migration idempotent and fail when production receives a non-durable authority.
+- [ ] Run the memory contract suite; run Neon integration tests only against an explicitly configured disposable database and record `SKIPPED` with the missing variable when unavailable.
+
+### Task 3: Implement immutable hot and cold payload adapters
+
+**Files:**
+
+- Create: `web/src/server/helix/object-store.ts`
+- Create: `web/src/server/helix/memory-object-store.ts`
+- Create: `web/src/server/helix/vercel-blob-store.ts`
+- Create: `web/src/server/helix/s3-cold-store.ts`
+- Create: `web/src/server/helix/object-store.contract.test.ts`
+- Create: `web/src/server/helix/vercel-blob-store.test.ts`
+- Create: `web/src/server/helix/s3-cold-store.test.ts`
+- Modify: `web/package.json`
+- Modify: `web/package-lock.json`
+
+- [ ] Write failing adapter-contract tests for create-once, same-bytes idempotency, conflicting existing object, private read, missing object, metadata/size mismatch, and bounded streaming.
+- [ ] Add pinned compatible versions of `@vercel/blob` and `@aws-sdk/client-s3` through npm so the lockfile is authoritative.
+- [ ] Implement Vercel Blob writes with `access: "private"`, no random suffix, no overwrite, and digest-derived pathname; verify the returned pathname and a private read before emitting location evidence.
+- [ ] Implement S3-compatible writes with `IfNoneMatch: "*"`, base64 `ChecksumSHA256`, digest/byte-count metadata, and server-side encryption configuration; verify via `HeadObject` and a bounded read.
+- [ ] Treat a provider precondition conflict as idempotent only after a full verified read matches the expected digest and byte count.
+- [ ] Keep provider clients injectable so tests exercise the adapter's exact request/response contract without network access.
+- [ ] Run all object-store contract and adapter tests; run `npm run typecheck`.
+
+### Task 4: Coordinate dual custody, retry, quarantine, and recovery
+
+**Files:**
+
+- Create: `web/src/server/helix/vault.ts`
+- Create: `web/src/server/helix/vault.test.ts`
+
+- [ ] Write failing tests for success, concurrent identical deposits, metadata conflict, hot failure, cold failure, authority failure after both uploads, retry after every partial state, oversize input, tampered hot bytes, tampered cold bytes, and both copies missing.
+- [ ] Hash and count bytes before side effects; enforce the configured maximum and exact semantic binding.
+- [ ] Register `REGISTERED`, write/verify hot custody, write/verify cold custody, then compare-and-swap to `MATERIALIZED_VERIFIED` with one canonical transition receipt.
+- [ ] Record `DEGRADED` on one-custodian failure and preserve enough evidence for a bounded idempotent retry; never release bytes from this state.
+- [ ] On read, require a verified identity row, stream and re-hash the hot copy, and release only after exact digest/size agreement.
+- [ ] If hot is missing or corrupt, verify cold bytes first, restore hot immutably, append a recovery receipt, and then release.
+- [ ] If cold is missing/corrupt or restored hot still mismatches, transition to `QUARANTINED` and fail closed.
+- [ ] Cap attempts per operation and make retry decisions state-based so failures cannot create unbounded provider writes.
+- [ ] Run `npx vitest run src/server/helix/vault.test.ts` and the complete Helix test set.
+
+### Task 5: Add safe local materialization and uncoil
+
+**Files:**
+
+- Create: `web/src/server/helix/materializer.ts`
+- Create: `web/src/server/helix/materializer.test.ts`
+
+- [ ] Write failing tests for non-iCloud destination enforcement, symlink/path traversal, existing corrupt file, interrupted temp write, fsync/rename failure, and verified re-use.
+- [ ] Resolve the exact parent/descendant closure from the identity strand before downloading.
+- [ ] Reject destinations inside iCloud-managed roots and any unresolved/symlinked escape.
+- [ ] Stream into a same-filesystem temporary file, hash and count while writing, fsync the file and containing directory, then atomically rename.
+- [ ] Mark `MATERIALIZED_VERIFIED` only after the promoted file is re-opened and re-hashed; remove only owned temporary files on failure.
+- [ ] Run the focused materializer suite on a temporary non-iCloud directory.
+
+### Task 6: Bind final `.wren-gift` release to Helix custody
+
+**Files:**
+
+- Create: `web/src/server/helix/runtime.ts`
+- Create: `web/src/server/helix/runtime.test.ts`
+- Modify: `web/src/server/murder/api-runtime.ts`
+- Modify: `web/src/app/api/murder/sessions/[sessionId]/artifact/route.ts`
+- Modify: `web/src/app/api/murder/api.test.ts`
+
+- [ ] Write failing runtime tests for missing Blob, cold-S3, max-size, and custody-required configuration; prove production refuses a memory identity store.
+- [ ] Write failing API tests proving a compiled gift is withheld when either custodian or the authority commit fails, and that retry returns the identical gift after custody reconciliation.
+- [ ] Construct the production vault lazily from `DATABASE_URL`, Vercel OIDC/Blob store identity, and cold-S3 settings.
+- [ ] After `FinalGiftCompiler` verifies/reassembles the gift, deposit the exact bytes with role `wren-gift`, run/generation/parent bindings, and the final archive digest.
+- [ ] Return the existing gift bytes only after `MATERIALIZED_VERIFIED`; add non-secret `x-helix-object-sha256`, `x-helix-receipt-id`, and `x-helix-custody: dual` headers.
+- [ ] Preserve all existing Wren/Murder headers and exact byte output; do not expose storage URLs or provider IDs.
+- [ ] Run the focused API/runtime suites, full Helix suite, `npm run typecheck`, and `npm run build`.
+
+### Task 7: Reconciliation, cost guards, and operator receipts
+
+**Files:**
+
+- Create: `scripts/helix_reconcile.mjs`
+- Create: `scripts/helix_reconcile.test.mjs`
+- Create: `scripts/helix_cold_recovery.mjs`
+- Create: `scripts/helix_cold_recovery.test.mjs`
+- Modify: `web/package.json`
+- Modify: `.env.example` or `web/.env.example`
+- Create: `docs/operations/forge-helix-vault.md`
+
+- [ ] Write failing tests for dry-run reconciliation, bounded page size, orphan reporting, degraded repair, quarantine reporting, redacted logs, and cold-only disaster recovery.
+- [ ] Add dry-run-by-default commands that reconcile authority/hot/cold evidence without deleting objects.
+- [ ] Require explicit object digest and receipt chain head for any repair; never accept a broad prefix as a destructive target.
+- [ ] Document least-privilege credentials, retention/versioning/object-lock recommendations, max object size, retry caps, provider request budgets, alerts, and rotation/revocation.
+- [ ] Document the exact environment contract without secret values.
+- [ ] Run script tests, the full Helix suite, typecheck, and build.
+
+### Task 8: Provision, deploy, and prove cold recovery
+
+**Files:**
+
+- Create: `docs/production/forge-helix-vault-receipt.json`
+- Modify: `docs/architecture/living-ancestral-forge-complete-system-spec-v1.md`
+- Modify: `docs/superpowers/plans/2026-12-06-forge-helix-vault.md`
+
+- [ ] Show the exact private-Blob and cold-provider price/retention configuration before activating paid resources.
+- [ ] Connect a private Vercel Blob store to the Forge frontend project using OIDC rather than a committed long-lived token.
+- [ ] Provision an independently credentialed S3-compatible bucket with versioning, encryption, lifecycle, and public access disabled.
+- [ ] Configure preview-only environment variables first; never print secret values into the receipt.
+- [ ] Run migrations, deploy a preview, and exercise one sealed Murder run through final-gift compilation and dual-custody release.
+- [ ] Verify the downloaded bytes, archive SHA-256, gift root, Murder capsule SHA-256, Helix receipt, Neon state, hot read, and cold read.
+- [ ] Simulate loss of the hot copy only through a dedicated disposable verification object, recover from cold custody, and verify the recovery receipt and identical bytes.
+- [ ] Record deployment ID, source commit, object digest, byte count, non-secret store identifiers, transition/recovery receipt IDs, test commands, result hashes, and timestamps.
+- [ ] Request review, address findings, rerun the complete release gate, and only then consider production promotion.
