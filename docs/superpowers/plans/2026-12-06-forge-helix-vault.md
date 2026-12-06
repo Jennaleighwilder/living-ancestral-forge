@@ -82,13 +82,13 @@
 - Modify: `web/package.json`
 - Modify: `web/package-lock.json`
 
-- [ ] Write failing adapter-contract tests for create-once, same-bytes idempotency, conflicting existing object, private read, missing object, metadata/size mismatch, and bounded streaming.
-- [ ] Add pinned compatible versions of `@vercel/blob` and `@aws-sdk/client-s3` through npm so the lockfile is authoritative.
-- [ ] Implement Vercel Blob writes with `access: "private"`, no random suffix, no overwrite, and digest-derived pathname; verify the returned pathname and a private read before emitting location evidence.
-- [ ] Implement S3-compatible writes with `IfNoneMatch: "*"`, base64 `ChecksumSHA256`, digest/byte-count metadata, and server-side encryption configuration; verify via `HeadObject` and a bounded read.
-- [ ] Treat a provider precondition conflict as idempotent only after a full verified read matches the expected digest and byte count.
-- [ ] Keep provider clients injectable so tests exercise the adapter's exact request/response contract without network access.
-- [ ] Run all object-store contract and adapter tests; run `npm run typecheck`.
+- [x] Write failing adapter-contract tests for create-once, same-bytes idempotency, conflicting existing object, private read, missing object, metadata/size mismatch, and bounded streaming. RED evidence: each focused suite first failed on its intentionally absent module.
+- [x] Add pinned compatible versions of `@vercel/blob@2.9.0` and `@aws-sdk/client-s3@3.1185.0` through npm so the lockfile is authoritative. Override the vulnerable nested `@vercel/cli-config` Zod to the already-pinned `4.6.7`; `npm audit` reports zero known vulnerabilities.
+- [x] Implement Vercel Blob writes with `access: "private"`, no random suffix, no overwrite, and digest-derived pathname; verify the returned pathname and an origin-bypassing private read before emitting location evidence.
+- [x] Implement S3-compatible writes with `IfNoneMatch: "*"`, base64 `ChecksumSHA256`, digest/byte-count metadata, mandatory version evidence, and configured server-side encryption; verify via checksum-enabled `HeadObject` and a bounded full read.
+- [x] Treat a provider precondition conflict as idempotent only after a full verified read matches the expected digest and byte count.
+- [x] Keep provider clients injectable so tests exercise the adapter's exact request/response contract without network access.
+- [x] Run all object-store contract and adapter tests: 3 files, 13 tests passed. `npm run typecheck` passed.
 
 ### Task 4: Coordinate dual custody, retry, quarantine, and recovery
 
