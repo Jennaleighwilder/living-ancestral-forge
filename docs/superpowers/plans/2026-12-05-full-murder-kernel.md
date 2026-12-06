@@ -187,9 +187,9 @@
 - Modify: `vercel.json` and `web/next.config.ts` only when verified routing requires it
 - Create: `docs/production/full-murder-release-receipt.md`
 
-- [ ] Exercise commission through HARMONY in a clean browser and verify every room receipt.
-- [ ] Exercise SCAR, LOCKJAW, recovery, stale tab, replay, tamper, refresh, reconnect, reduced motion, and negative artifact paths.
-- [ ] Prove production rejects an absent signing key and non-durable store.
-- [ ] Run native tests, reproducible WASM build, parity tests, Python suite, web suite, typecheck, build, media checks, and Playwright.
+- [x] Exercise commission through HARMONY in a clean browser and verify every room receipt.
+- [x] Exercise SCAR, LOCKJAW, recovery, stale tab, replay, tamper, refresh, reconnect, reduced motion, and negative artifact paths.
+- [x] Prove production rejects an absent signing key and non-durable store.
+- [x] Run native tests, reproducible WASM build, parity tests, Python suite, web suite, typecheck, build, media checks, and Playwright. The full Python tree is 214/215 because the unavailable authored `previsual-manifest-v1.json` remains honestly uncreated; all computational and Murder gates pass.
 - [ ] Deploy a preview, verify browser -> authority -> Forge -> artifact end-to-end, and record exact deployment and artifact hashes.
 - [ ] Request code review, address findings, rerun the complete release gate, and commit the final receipt.
