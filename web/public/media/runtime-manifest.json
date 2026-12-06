@@ -140,6 +140,29 @@
       "proof_layers": []
     },
     {
+      "cue_id": "key-burns",
+      "event_type": "hidden.access_consumed",
+      "accessible_event_text": "One exact access key enters one slot and is consumed once; the opaque hidden gate responds without revealing the hidden fixture, and the spent key never returns.",
+      "loading": "lazy",
+      "variants": [
+        {
+          "path": "media/key-burns-evidence-v1/atlas.webp",
+          "codec": "webp-atlas",
+          "columns": 6,
+          "rows": 8,
+          "frame_width": 866,
+          "frame_height": 577
+        }
+      ],
+      "poster": "media/key-burns-evidence-v1/poster.webp",
+      "reduced_stills": [
+        "media/key-burns-evidence-v1/still-beginning.webp",
+        "media/key-burns-evidence-v1/still-key-consumed.webp",
+        "media/key-burns-evidence-v1/still-end.webp"
+      ],
+      "proof_layers": []
+    },
+    {
       "cue_id": "chamber-restored",
       "event_type": "rollback.restored",
       "accessible_event_text": "Four custodians return six displaced fragments, lock the restored chamber, and close the equality seal only when the recorded before and after hashes match.",

@@ -119,7 +119,7 @@
         { "cut_id": "end", "frame": 47, "state_id": "HIDDEN_GATE_SPENT" }
       ],
       "dope_sheet_path": "dope-sheets/key-burns.json",
-      "capture": { "method": "photographed_practical", "camera": "locked macro body 02", "exposure": "manual fixed exposure", "lighting": "registered low blue with amber burn practical" },
+      "capture": { "method": "authored_cut_paper", "camera": "locked macro body 02", "exposure": "authored fixed paper palette", "lighting": "registered low blue with amber burn practical" },
       "evidence_mapping": { "evidence_view": "hidden-case", "evidence_refs": ["event:hidden.access_consumed", "field:key_id"] }
     },
     {

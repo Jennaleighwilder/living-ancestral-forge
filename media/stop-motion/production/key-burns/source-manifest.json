@@ -1,0 +1,321 @@
+{
+  "schema": "living_ancestral_forge_authored_source_frames/v1",
+  "cue_id": "key-burns",
+  "production_method": "authored_cut_paper",
+  "authorship": "original SVG paper layers and 48 explicit replacement-pose rows rendered locally",
+  "external_pixel_sources": [],
+  "automated_interpolation": false,
+  "dimensions": {
+    "width": 1152,
+    "height": 768
+  },
+  "frame_count": 48,
+  "fps": 12,
+  "renderer": {
+    "path": "scripts/build_key_burns_cut_paper_frames.mjs",
+    "sha256": "35733988bef58ea036d1908eaf3441ea5ee338f50937beea27a7257182d0ec4c"
+  },
+  "dope_sheet": {
+    "path": "media-production/dope-sheets/key-burns.json",
+    "sha256": "18a797dc69f213633dfea1313e3ba9bc1f0b486ae681944291b8164a22cf4cc4"
+  },
+  "contact_sheet": {
+    "path": "media/stop-motion/production/key-burns/contact-sheet.png",
+    "sha256": "7a302cd352752114b6101498e470429b642407f210275e8f100f91ff698d3115"
+  },
+  "license": {
+    "asset": "Room IV hidden gate, one-use key, one slot, one black-glass warden, and spent-gate register",
+    "holder": "Wren Research project",
+    "terms": "original locally authored project asset; no external pixel sources"
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0000.png",
+      "sha256": "3855d60062409c2b42d23d466212f8c439dde466bb75665d820b154cd35111c0",
+      "byte_count": 660630
+    },
+    {
+      "frame": 1,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0001.png",
+      "sha256": "3855d60062409c2b42d23d466212f8c439dde466bb75665d820b154cd35111c0",
+      "byte_count": 660630
+    },
+    {
+      "frame": 2,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0002.png",
+      "sha256": "3855d60062409c2b42d23d466212f8c439dde466bb75665d820b154cd35111c0",
+      "byte_count": 660630
+    },
+    {
+      "frame": 3,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0003.png",
+      "sha256": "1e20cedcd98b3d1c961a28c08fefbbde3f224b4a9e9f1cb07259329069a6c590",
+      "byte_count": 660508
+    },
+    {
+      "frame": 4,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0004.png",
+      "sha256": "1e20cedcd98b3d1c961a28c08fefbbde3f224b4a9e9f1cb07259329069a6c590",
+      "byte_count": 660508
+    },
+    {
+      "frame": 5,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0005.png",
+      "sha256": "3b20d734b03392284c049ed8b39a988d25b7a19e4fdb8fc512e449ed734ceb12",
+      "byte_count": 658709
+    },
+    {
+      "frame": 6,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0006.png",
+      "sha256": "17af308b33fcdc87868d2f8b4720684891f0df24dc9cc7a34fe8ebbc2a8247fc",
+      "byte_count": 656994
+    },
+    {
+      "frame": 7,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0007.png",
+      "sha256": "802433939ce3db1292e1ace37e3441a319599b1eaaaab5d757807b5836442fb1",
+      "byte_count": 655805
+    },
+    {
+      "frame": 8,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0008.png",
+      "sha256": "4268898fe7db28772900fdd86e7fb6c5cd5ffcae14affe85fa197ec4b887f15b",
+      "byte_count": 655548
+    },
+    {
+      "frame": 9,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0009.png",
+      "sha256": "7b4dea226a7f5e0fc2f38f62b0e9632eabfb411d7f39c3adc059d53e7f6cac56",
+      "byte_count": 655339
+    },
+    {
+      "frame": 10,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0010.png",
+      "sha256": "3a4956cc2afebe82d0a220b1730d8470cd44c78dae2214db2c63dce69e049df7",
+      "byte_count": 656106
+    },
+    {
+      "frame": 11,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0011.png",
+      "sha256": "8b3ba79133c9ff0017d388bd7c211a5c50421b90b56398bd493ce66aafcfd974",
+      "byte_count": 656675
+    },
+    {
+      "frame": 12,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0012.png",
+      "sha256": "85cdc7bd8379b6ef4a75a4f0e38b3f9dbe362ffca0c8f2ca0bc9e2f47b5d7a5b",
+      "byte_count": 657899
+    },
+    {
+      "frame": 13,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0013.png",
+      "sha256": "66c34a29fce3cd43f5ceccf0e25601999c4410e28046b0cb0bf45bef4126a457",
+      "byte_count": 658477
+    },
+    {
+      "frame": 14,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0014.png",
+      "sha256": "d520fed0256097fe7a1fc4b7545f846c90da4d1d4b65f342dfe2fb0b853a1dcf",
+      "byte_count": 658792
+    },
+    {
+      "frame": 15,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0015.png",
+      "sha256": "9e880cf60376cacd6f8fba95f23b070ca5ae137da4a1e8812c84082b8233e1b8",
+      "byte_count": 659118
+    },
+    {
+      "frame": 16,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0016.png",
+      "sha256": "1c7b0b2767a08c245bd46306b5dd837f485e5be4dfa68f3edaf8bb893a10385b",
+      "byte_count": 659435
+    },
+    {
+      "frame": 17,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0017.png",
+      "sha256": "d9ab42c0215c89c4b875b74539426e5dc4e61f1cf92840f8a9c6dfc440894ac7",
+      "byte_count": 659824
+    },
+    {
+      "frame": 18,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0018.png",
+      "sha256": "56ffdb7445c8a04694985518bb21b03d3c1f23098167e5c8cac7e389bdc9d5dc",
+      "byte_count": 660482
+    },
+    {
+      "frame": 19,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0019.png",
+      "sha256": "7f8ad98d4d6159943fd71fea0e9b1c6a0179cc9706f71d62a44b56105497ae37",
+      "byte_count": 660108
+    },
+    {
+      "frame": 20,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0020.png",
+      "sha256": "3d66a725f21f9d031bc2bb9710224438def0d8876c6e7e357c8bb7b05d583da4",
+      "byte_count": 660692
+    },
+    {
+      "frame": 21,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0021.png",
+      "sha256": "88f065cba4c375da9c58e7edfb641cb72386ded7244e06b5b06e5f755d60de96",
+      "byte_count": 661266
+    },
+    {
+      "frame": 22,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0022.png",
+      "sha256": "38b5549d07cfecb6cb6c5967643957b54652180612d6353205135dcf8b13435c",
+      "byte_count": 661481
+    },
+    {
+      "frame": 23,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0023.png",
+      "sha256": "aece3681b839b485c64fed863552659774b0c5c8c61110707b1d4fc5bd8a91bb",
+      "byte_count": 661671
+    },
+    {
+      "frame": 24,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0024.png",
+      "sha256": "ebd2515c316d5b533d0a8b1c681de0d170cf1f1ad1b07f8da7769bfc50fd1ee4",
+      "byte_count": 661686
+    },
+    {
+      "frame": 25,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0025.png",
+      "sha256": "d4ca75e4d3d918fe2402060d83aac08ef574f5c383dcfda83f4794fe1a0c807d",
+      "byte_count": 661779
+    },
+    {
+      "frame": 26,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0026.png",
+      "sha256": "86bbc33ee9040575287ee9e7196ea54ace6b956c21583f3629ac1dbc01d8fd6c",
+      "byte_count": 661841
+    },
+    {
+      "frame": 27,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0027.png",
+      "sha256": "b9038020090e1487653ffbd8a07c8c094e5ebbb98f253115510c165328631a95",
+      "byte_count": 661236
+    },
+    {
+      "frame": 28,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0028.png",
+      "sha256": "f90d2085116abac0526047451fa0c6ce3372e48aa085c5b809398d8cab87595e",
+      "byte_count": 661834
+    },
+    {
+      "frame": 29,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0029.png",
+      "sha256": "ec1a3667548f4563f941dc976a7463bd8544b58797e34b9026af6f116419cf7c",
+      "byte_count": 668692
+    },
+    {
+      "frame": 30,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0030.png",
+      "sha256": "47c44a7bb9aee5bd0b75de110b954b664d9a4366dcdbb2844427b5c688142836",
+      "byte_count": 675722
+    },
+    {
+      "frame": 31,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0031.png",
+      "sha256": "dcbc2c57dadd1cbf04e4dfa202602391fc35bcdbae7833e3ba739f99f39283d6",
+      "byte_count": 678486
+    },
+    {
+      "frame": 32,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0032.png",
+      "sha256": "551320a50b9db12c3c277ecf74cc52d30d009da0834e0b22422e4481ddc9e0ae",
+      "byte_count": 679853
+    },
+    {
+      "frame": 33,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0033.png",
+      "sha256": "cc2bdff58c72166db672ee8e898061f880aaa7ddedeba7387b55b48da172001d",
+      "byte_count": 679702
+    },
+    {
+      "frame": 34,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0034.png",
+      "sha256": "71e5ce220a1945b0a7e5287f20f46f45b1d0e3ec6bc4331170223a4793c3d430",
+      "byte_count": 677349
+    },
+    {
+      "frame": 35,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0035.png",
+      "sha256": "2c16fe3323a652d502f1c8d364a9cece905767d6babeb2180303aa5fb3c9df9b",
+      "byte_count": 675097
+    },
+    {
+      "frame": 36,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0036.png",
+      "sha256": "fa5b2ee87b65400500a87ef2c813eeef4a15ab9fba678195d9a25fbc1fdd5b00",
+      "byte_count": 666748
+    },
+    {
+      "frame": 37,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0037.png",
+      "sha256": "d75521245abcde3ea4c9364b7e3541f81d0f15b1b27633c9b31278b13aed59f2",
+      "byte_count": 661556
+    },
+    {
+      "frame": 38,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0038.png",
+      "sha256": "61ec0483c44006fa9140ae323b63a1f5a4f8854ec20fe994a848119fbf62fdbb",
+      "byte_count": 652975
+    },
+    {
+      "frame": 39,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0039.png",
+      "sha256": "628224aba8e2570d751e188590f08c65d0ed2844255879e92f0c951060c085b4",
+      "byte_count": 653276
+    },
+    {
+      "frame": 40,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0040.png",
+      "sha256": "628224aba8e2570d751e188590f08c65d0ed2844255879e92f0c951060c085b4",
+      "byte_count": 653276
+    },
+    {
+      "frame": 41,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0041.png",
+      "sha256": "628224aba8e2570d751e188590f08c65d0ed2844255879e92f0c951060c085b4",
+      "byte_count": 653276
+    },
+    {
+      "frame": 42,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0042.png",
+      "sha256": "7a4bfd25ffcac67c4c67d3d79d5b266341f5a5b97eb6ec122e0525864107d98c",
+      "byte_count": 653490
+    },
+    {
+      "frame": 43,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0043.png",
+      "sha256": "7a4bfd25ffcac67c4c67d3d79d5b266341f5a5b97eb6ec122e0525864107d98c",
+      "byte_count": 653490
+    },
+    {
+      "frame": 44,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0044.png",
+      "sha256": "7a4bfd25ffcac67c4c67d3d79d5b266341f5a5b97eb6ec122e0525864107d98c",
+      "byte_count": 653490
+    },
+    {
+      "frame": 45,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0045.png",
+      "sha256": "7a4bfd25ffcac67c4c67d3d79d5b266341f5a5b97eb6ec122e0525864107d98c",
+      "byte_count": 653490
+    },
+    {
+      "frame": 46,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0046.png",
+      "sha256": "7a4bfd25ffcac67c4c67d3d79d5b266341f5a5b97eb6ec122e0525864107d98c",
+      "byte_count": 653490
+    },
+    {
+      "frame": 47,
+      "path": "media/stop-motion/production/key-burns/frames/frame-0047.png",
+      "sha256": "3f70e5126d9fb737d11fde7c8628c5674f6796c825c9e7b61ce9f6cdadef1f90",
+      "byte_count": 653953
+    }
+  ]
+}

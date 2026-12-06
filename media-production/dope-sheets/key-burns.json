@@ -1,0 +1,399 @@
+{
+  "schema": "living_ancestral_forge_dope_sheet/v1",
+  "production_status": "ACCEPTED",
+  "contract_id": "hidden-key-burn-spent",
+  "cue_id": "key-burns",
+  "event_type": "hidden.access_consumed",
+  "actor": "hidden-gate-warden",
+  "frame_count": 48,
+  "fps": 12,
+  "capture": {
+    "method": "authored_cut_paper",
+    "camera": "locked macro body 02",
+    "exposure": "authored fixed paper palette",
+    "lighting": "registered low blue with amber burn practical"
+  },
+  "safe_cuts": [
+    {
+      "cut_id": "beginning",
+      "frame": 0,
+      "state_id": "HIDDEN_GATE_READY"
+    },
+    {
+      "cut_id": "key-consumed",
+      "frame": 28,
+      "state_id": "HIDDEN_KEY_CONSUMED"
+    },
+    {
+      "cut_id": "end",
+      "frame": 47,
+      "state_id": "HIDDEN_GATE_SPENT"
+    }
+  ],
+  "source_frame_directory": "media/stop-motion/production/key-burns/frames",
+  "references": [
+    {
+      "reference_id": "room-03-recorded-public-pass-handoff",
+      "role": "previsual-identity",
+      "path": "web/public/media/public-case-pass-evidence-v1/still-end.webp",
+      "sha256": "63cc2d47c5abf89631a1e5d27804412e690e2ba7334aea7628500c2601fa08bb",
+      "status": "PREVISUAL_ONLY",
+      "note": "The recorded public-pass terminal still registers the eligible handoff only; Room IV source pixels are independently authored and expose no hidden fixture."
+    }
+  ],
+  "identity_checklist": [
+    "exactly one three-eye black-glass warden remains countable throughout",
+    "exactly one brass-and-paper key approaches exactly one narrow key slot",
+    "the key is consumed exactly once at frame 28 and is absent from every later frame",
+    "the black-glass hidden gate remains completely opaque before, during, and after its aggregate response pulse",
+    "no hidden value, answer, result, second key, replacement key, GOLD, SCAR, or generated/interpolated production pixel appears"
+  ],
+  "evidence_mapping": {
+    "evidence_view": "hidden-case",
+    "evidence_refs": [
+      "event:hidden.access_consumed",
+      "field:key_id"
+    ]
+  },
+  "frame_actions": [
+    {
+      "frame": 0,
+      "event_phase": "beginning",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content.",
+      "safe_cut_id": "beginning"
+    },
+    {
+      "frame": 1,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 2,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 3,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 4,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 5,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 6,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 7,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 8,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 9,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 10,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 11,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 12,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 13,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 14,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 15,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 16,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 17,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 18,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 1",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 19,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 1",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 20,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 2",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 21,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 2",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 22,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 3",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 23,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 3",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 24,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 4",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 25,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 4",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 26,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 5",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 27,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_GATE_READY",
+      "pose": "one key approaches one slot; insertion stage 5",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 28,
+      "event_phase": "irreversible",
+      "state_id": "HIDDEN_KEY_CONSUMED",
+      "pose": "key absent after one consumption; ember stage 1; gate pulse 1",
+      "action": "Consume the exact one-use key once at the slot without opening or revealing the hidden fixture.",
+      "safe_cut_id": "key-consumed"
+    },
+    {
+      "frame": 29,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_KEY_CONSUMED",
+      "pose": "key absent after one consumption; ember stage 2; gate pulse 2",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 30,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_KEY_CONSUMED",
+      "pose": "key absent after one consumption; ember stage 3; gate pulse 3",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 31,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_KEY_CONSUMED",
+      "pose": "key absent after one consumption; ember stage 4; gate pulse 4",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 32,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_KEY_CONSUMED",
+      "pose": "key absent after one consumption; ember stage 5; gate pulse 5",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 33,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_KEY_CONSUMED",
+      "pose": "key absent after one consumption; ember stage 4; gate pulse 5",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 34,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_KEY_CONSUMED",
+      "pose": "key absent after one consumption; ember stage 3; gate pulse 4",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 35,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_KEY_CONSUMED",
+      "pose": "key absent after one consumption; ember stage 2; gate pulse 3",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 36,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_KEY_CONSUMED",
+      "pose": "key absent after one consumption; ember stage 1; gate pulse 2",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 37,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_KEY_CONSUMED",
+      "pose": "key absent after one consumption; ember stage 1; gate pulse 1",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 38,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_KEY_CONSUMED",
+      "pose": "key absent after one consumption; ember stage 0; gate pulse 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 39,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_KEY_CONSUMED",
+      "pose": "key absent after one consumption; ember stage 0; gate pulse 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 40,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_KEY_CONSUMED",
+      "pose": "key absent after one consumption; ember stage 0; gate pulse 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 41,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_KEY_CONSUMED",
+      "pose": "key absent after one consumption; ember stage 0; gate pulse 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 42,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_KEY_CONSUMED",
+      "pose": "key absent after one consumption; ember stage 0; gate pulse 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 43,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_KEY_CONSUMED",
+      "pose": "key absent after one consumption; ember stage 0; gate pulse 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 44,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_KEY_CONSUMED",
+      "pose": "key absent after one consumption; ember stage 0; gate pulse 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 45,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_KEY_CONSUMED",
+      "pose": "key absent after one consumption; ember stage 0; gate pulse 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 46,
+      "event_phase": "transition",
+      "state_id": "HIDDEN_KEY_CONSUMED",
+      "pose": "key absent after one consumption; ember stage 0; gate pulse 0",
+      "action": "Replace only the declared warden, key, slot, ember, or gate-pulse layer; never interpolate or reveal content."
+    },
+    {
+      "frame": 47,
+      "event_phase": "end",
+      "state_id": "HIDDEN_GATE_SPENT",
+      "pose": "gate spent; key absent; hidden fixture still opaque",
+      "action": "Settle the spent gate with an empty threshold and one cooling trace; the key must not return.",
+      "safe_cut_id": "end"
+    }
+  ]
+}
