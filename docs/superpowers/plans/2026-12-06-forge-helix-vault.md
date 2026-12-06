@@ -114,12 +114,12 @@
 - Create: `web/src/server/helix/materializer.ts`
 - Create: `web/src/server/helix/materializer.test.ts`
 
-- [ ] Write failing tests for non-iCloud destination enforcement, symlink/path traversal, existing corrupt file, interrupted temp write, fsync/rename failure, and verified re-use.
-- [ ] Resolve the exact parent/descendant closure from the identity strand before downloading.
-- [ ] Reject destinations inside iCloud-managed roots and any unresolved/symlinked escape.
-- [ ] Stream into a same-filesystem temporary file, hash and count while writing, fsync the file and containing directory, then atomically rename.
-- [ ] Mark `MATERIALIZED_VERIFIED` only after the promoted file is re-opened and re-hashed; remove only owned temporary files on failure.
-- [ ] Run the focused materializer suite on a temporary non-iCloud directory.
+- [x] Write failing tests for non-iCloud destination enforcement, symlink/path traversal, existing corrupt file, interrupted promotion, durable directory sync, and verified re-use. RED evidence: the suite first failed on its intentionally absent materializer module.
+- [x] Resolve the exact bounded ancestor closure from the identity strand before downloading. Descendants are deliberately excluded: future branches are not dependencies of the requested object and must not be silently uncoiled.
+- [x] Reject destinations inside iCloud-managed roots and any unresolved/symlinked escape before downloading bytes.
+- [x] Write into a same-filesystem create-once temporary file, hash/count against authority, fsync and make it read-only, then promote with an atomic no-clobber hard link and fsync the containing directory. Ordinary POSIX rename was rejected because it can overwrite a raced target.
+- [x] Emit a separate local-materialization receipt only after the promoted file is byte-verified; do not rewrite the remote dual-custody `MATERIALIZED_VERIFIED` state. Remove only the exact owned temporary file on failure.
+- [x] Run the focused materializer suite in disposable non-iCloud directories: 1 file, 5 tests passed. `npm run typecheck` passed.
 
 ### Task 6: Bind final `.wren-gift` release to Helix custody
 
