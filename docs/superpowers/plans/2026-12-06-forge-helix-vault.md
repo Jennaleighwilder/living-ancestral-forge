@@ -97,15 +97,15 @@
 - Create: `web/src/server/helix/vault.ts`
 - Create: `web/src/server/helix/vault.test.ts`
 
-- [ ] Write failing tests for success, concurrent identical deposits, metadata conflict, hot failure, cold failure, authority failure after both uploads, retry after every partial state, oversize input, tampered hot bytes, tampered cold bytes, and both copies missing.
-- [ ] Hash and count bytes before side effects; enforce the configured maximum and exact semantic binding.
-- [ ] Register `REGISTERED`, write/verify hot custody, write/verify cold custody, then compare-and-swap to `MATERIALIZED_VERIFIED` with one canonical transition receipt.
-- [ ] Record `DEGRADED` on one-custodian failure and preserve enough evidence for a bounded idempotent retry; never release bytes from this state.
-- [ ] On read, require a verified identity row, stream and re-hash the hot copy, and release only after exact digest/size agreement.
-- [ ] If hot is missing or corrupt, verify cold bytes first, restore hot immutably, append a recovery receipt, and then release.
-- [ ] If cold is missing/corrupt or restored hot still mismatches, transition to `QUARANTINED` and fail closed.
-- [ ] Cap attempts per operation and make retry decisions state-based so failures cannot create unbounded provider writes.
-- [ ] Run `npx vitest run src/server/helix/vault.test.ts` and the complete Helix test set.
+- [x] Write failing tests for success, concurrent identical deposits, metadata conflict, hot failure, cold failure, authority failure after both uploads, retry from `DEGRADED` and `REMOTE_ONLY`, oversize input, tampered hot bytes, tampered cold bytes, both copies missing, and a lying restore adapter. RED evidence: the restore-verification test resolved before the explicit post-restore read was added.
+- [x] Hash and count bytes before side effects; enforce the configured maximum and exact semantic binding.
+- [x] Register `REGISTERED`, write/verify hot custody, write/verify cold custody, then compare-and-swap to `MATERIALIZED_VERIFIED` with one canonical transition receipt.
+- [x] Record `DEGRADED` for hot-only custody and `REMOTE_ONLY` for cold-only custody; preserve enough evidence for a bounded idempotent retry and never release bytes from either state.
+- [x] On read, require a verified identity row, stream and re-hash the hot copy, and release only after exact digest/size agreement.
+- [x] If hot is missing, verify cold bytes first, transition to `REMOTE_ONLY`, restore hot immutably, re-read it, append a recovery receipt, and only then release. If corrupt bytes already occupy the immutable hot digest key, quarantine rather than violate the global no-overwrite rule.
+- [x] If cold is missing/corrupt during recovery, or restored hot still mismatches, transition to `QUARANTINED` and fail closed.
+- [x] Cap each operation to one hot and one cold attempt plus the single required verification reads; make retry decisions state-based so failures cannot create unbounded provider writes.
+- [x] Run `npx vitest run src/server/helix/vault.test.ts`: 1 file, 11 tests passed. `npm run typecheck` passed.
 
 ### Task 5: Add safe local materialization and uncoil
 

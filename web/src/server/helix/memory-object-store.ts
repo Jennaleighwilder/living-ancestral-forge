@@ -26,6 +26,7 @@ export interface MemoryHelixObjectStoreHarness {
     metadata: { readonly contentType: string; readonly etag: string; readonly versionId?: string | null },
   ): void;
   tamper(objectKey: string, bytes: Uint8Array): void;
+  remove(objectKey: string): void;
   readonly size: number;
 }
 
@@ -65,6 +66,9 @@ export class MemoryHelixObjectStore implements HelixObjectStore {
         const current = owner.objects.get(objectKey);
         if (!current) throw new Error("Cannot tamper with a missing memory object");
         owner.objects.set(objectKey, { ...current, bytes: new Uint8Array(bytes) });
+      },
+      remove(objectKey) {
+        owner.objects.delete(objectKey);
       },
       get size() {
         return owner.objects.size;
