@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+import { admitMurderRoom, bindMurderMirrorAnswer, MURDER_ROOMS } from "./murder-journey";
+
 test("autoplay denial, enable, and mute never change the verified run or event", async ({ page }) => {
   await page.goto("/");
   const runId = await page.getByTestId("active-run-id").textContent();
@@ -16,11 +18,19 @@ test("autoplay denial, enable, and mute never change the verified run or event",
 });
 
 test("keyboard and screen-reader paths expose fallback, proof layers, and reduced-motion landing", async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.route("**/media/**", (route) => route.abort("failed"));
   await page.goto("/");
-  await page.getByRole("button", { name: "Open Portable Gift Forge bench" }).focus();
-  await page.keyboard.press("Enter");
+  for (let index = 0; index < MURDER_ROOMS.length; index += 1) {
+    await admitMurderRoom(page, index);
+  }
+  const openMirror = page.getByRole("button", { name: "Open Room VII Mirror aperture" });
+  await openMirror.focus();
+  await openMirror.press("Enter");
   const transition = page.getByRole("region", { name: "Room unlock transition" });
-  await expect(transition.getByRole("status")).toContainText("Authored atlas unavailable");
+  await expect(transition).toBeVisible();
+  await bindMurderMirrorAnswer(page, "VII");
+  await expect(transition.locator(".media-fallback")).toContainText("Authored atlas unavailable");
   await expect(transition.getByRole("list", { name: "Finale proof layers" }).getByRole("listitem")).toHaveCount(5);
   await page.getByRole("button", { name: "Use authored stills" }).focus();
   await page.keyboard.press("Enter");

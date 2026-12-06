@@ -54,7 +54,7 @@ test("reconnect resumes from the exact verified cursor and seals the same chain"
   });
 
   await page.goto("/");
-  await page.getByLabel("Seed").fill("33");
+  await page.getByRole("textbox", { name: "Seed key" }).fill("33");
   await page.getByRole("button", { name: "Feed the room" }).click();
   await expect(page.getByRole("status", { name: "Execution mode" })).toHaveText(/COMPUTED LIVE/, { timeout: 15_000 });
   expect(cursorObserved).toBe(true);
@@ -119,7 +119,7 @@ test("a corrupted event rejects the live projection and preserves the rejected r
   });
 
   await page.goto("/");
-  await page.getByLabel("Seed").fill("33");
+  await page.getByRole("textbox", { name: "Seed key" }).fill("33");
   await page.getByRole("button", { name: "Feed the room" }).click();
   await expect(page.getByRole("status", { name: "Run evidence state" })).toHaveText(/REJECTED/);
   await expect(page.locator(".rejection-notice")).toContainText("hash does not match");

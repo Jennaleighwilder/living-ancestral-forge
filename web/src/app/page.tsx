@@ -59,6 +59,10 @@ import {
 
 const REFERENCE_RUN_ID = pythonProducedEvents[0].run_id;
 const REFERENCE_DOWNLOAD = "/reference/seed-33-forge-bundle.zip";
+const REFERENCE_REQUEST = FeedRequestV1Schema.parse({
+  seed: (pythonProducedEvents[0].payload as Record<string, unknown>).seed,
+  narrative_focus: (pythonProducedEvents[0].payload as Record<string, unknown>).narrative_focus,
+});
 const STATELESS_FORGE = process.env.NEXT_PUBLIC_STATELESS_FORGE === "1";
 
 function emptyState(runId: string = REFERENCE_RUN_ID): VerifiedRunState {
@@ -214,7 +218,7 @@ export default function ForgeInstrumentShell() {
     setMode("REPLAY");
     setFeedError(null);
     setRejectedRaw(null);
-    setActiveRequest(null);
+    setActiveRequest(REFERENCE_REQUEST);
     resetMirrorSession();
     setDownloadHref(REFERENCE_DOWNLOAD);
     setEvidence(referenceEvidence);

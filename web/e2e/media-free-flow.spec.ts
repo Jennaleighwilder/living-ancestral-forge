@@ -14,12 +14,12 @@ test("a bounded fixed-strategy feed computes live, seals, replays, and exposes i
   await expect(page.locator("video, audio")).toHaveCount(0);
 
   const form = page.getByRole("form", { name: "Feed the room" });
-  await form.getByLabel("Seed").fill("-1");
+  await form.getByRole("textbox", { name: "Seed key" }).fill("-1");
   await form.getByRole("button", { name: "Feed the room" }).click();
   await expect(page.locator(".feed-error")).toContainText("Seed must be an integer from 0 to 4294967295.");
 
-  await form.getByLabel("Seed").fill("104729");
-  await form.getByLabel("Ranking strategy").selectOption("fixed");
+  await form.getByRole("textbox", { name: "Seed key" }).fill("104729");
+  await form.getByRole("combobox", { name: "Ranking lens" }).selectOption("fixed");
   await form.getByRole("button", { name: "Feed the room" }).click();
   await expect(page.getByRole("status", { name: "Execution mode" })).toHaveText(/LIVE EXECUTION/);
   await expect(page.getByRole("link", { name: "Request a research walkthrough" })).toHaveCount(0);
@@ -30,12 +30,6 @@ test("a bounded fixed-strategy feed computes live, seals, replays, and exposes i
   const sealedRun = await page.getByTestId("active-run-id").textContent();
   expect(sealedRun).toMatch(/^sha256:[0-9a-f]{64}$/);
 
-  await page.getByRole("tab", { name: "Trace" }).click();
-  await expect(page.getByRole("region", { name: "Executed source excerpt" }).locator("pre"))
-    .toContainText(/\d+: /);
-  await expect(page.getByRole("region", { name: "Forward execution pulses" }))
-    .toContainText("bounded opening/closing pulse records");
-
   const playback = page.getByRole("group", { name: "Verified trace playback" });
   await playback.getByRole("button", { name: "Pause presentation" }).click();
   await expect(playback.getByRole("button", { name: "Resume presentation" })).toBeVisible();
@@ -44,7 +38,13 @@ test("a bounded fixed-strategy feed computes live, seals, replays, and exposes i
   await expect(page.getByTestId("active-run-id")).toHaveText(sealedRun!);
   await expect(page.getByText("SEALED", { exact: true })).toBeVisible();
 
-  const download = page.getByRole("link", { name: "Download verified bundle" });
+  await page.getByRole("tab", { name: "Trace" }).click();
+  await expect(page.getByRole("region", { name: "Executed source excerpt" }).locator("pre"))
+    .toContainText(/\d+: /);
+  await expect(page.getByRole("region", { name: "Forward execution pulses" }))
+    .toContainText("bounded opening/closing pulse records");
+
+  const download = page.getByRole("link", { name: "Download verified Forge bundle" });
   await expect(download).toHaveAttribute("href", `/api/runs/${sealedRun}/bundle?download=1`);
   const [downloadedArchive] = await Promise.all([
     page.waitForEvent("download"),
@@ -95,7 +95,7 @@ test("a declined visitor feed offers the separately labeled seed-33 replay", asy
     await route.fulfill({ status: 409, contentType: "application/json", body: JSON.stringify({ error: "queue unavailable" }) });
   });
   await page.goto("/");
-  await page.getByLabel("Seed").fill("8080");
+  await page.getByRole("textbox", { name: "Seed key" }).fill("8080");
   await page.getByRole("button", { name: "Feed the room" }).click();
   await expect(page.locator(".feed-error")).toContainText("Visitor feed declined");
   await page.getByRole("button", { name: "Use verified seed-33 replay" }).click();

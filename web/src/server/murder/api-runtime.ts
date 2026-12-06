@@ -54,6 +54,65 @@ export interface MurderApiRuntime {
 
 let configured: MurderApiRuntime | null = null;
 let production: Promise<MurderApiRuntime> | null = null;
+let isolatedE2e: Promise<MurderApiRuntime> | null = null;
+
+export function useIsolatedMurderE2eRuntime(
+  env: Readonly<Record<string, string | undefined>>,
+): boolean {
+  return env.NODE_ENV === "development" && env.MURDER_E2E_MODE === "1";
+}
+
+async function createIsolatedMurderE2eRuntime(): Promise<MurderApiRuntime> {
+  const [crypto, fs, path, kernelModule, storeModule, signingModule] = await Promise.all([
+    import("node:crypto"),
+    import("node:fs/promises"),
+    import("node:path"),
+    import("../../lib/murder/wasm-loader"),
+    import("./memory-store"),
+    import("./signing"),
+  ]);
+  const wasm = await fs.readFile(path.resolve(process.cwd(), "public/murder/murder_kernel.wasm"));
+  const kernel = await kernelModule.instantiateMurderKernel(wasm);
+  const store = new storeModule.MemoryMurderStore();
+  const { privateKey } = crypto.generateKeyPairSync("ed25519");
+  const authority = new (await import("./authority")).MurderAuthority({
+    store,
+    kernel,
+    signer: signingModule.createEd25519Signer({ keyId: "murder-e2e-v1", privateKey }),
+    scrambleSecretHex: "6b".repeat(32),
+    kernelSha256: "3d1aa89a83e782a66bd03f838636d952de079386b22de198d270075c0839d36f",
+  });
+  return {
+    authority,
+    forge: new ForgeBinding(getRunTransport()),
+    rateLimiter: store,
+    conductorVerifier: {
+      async verify(request) {
+        const preseal = request.mirrorPreseal as {
+          readonly run_id?: unknown;
+          readonly observations?: unknown;
+          readonly consent?: Readonly<Record<string, unknown>>;
+        } | null;
+        const consent = preseal?.consent;
+        const valid = preseal?.run_id === request.runId
+          && Array.isArray(preseal?.observations)
+          && preseal.observations.length === 7
+          && consent?.displayed_before_capture === true
+          && consent.verbatim_export_authorized === true
+          && consent.derived_export_authorized === true
+          && consent.ai_handoff_authorized === true
+          && /^[0-9a-f]{64}$/u.test(request.mirrorDossierSha256)
+          && /^[0-9a-f]{64}$/u.test(request.giftManifestSha256);
+        return { mirrorDossierValid: valid, giftManifestValid: valid };
+      },
+    },
+    artifactVault: {
+      async deposit() {
+        throw new Error("The isolated browser authority cannot release production artifacts");
+      },
+    },
+  };
+}
 
 const lazyProductionArtifactVault: MurderArtifactVault = {
   async deposit(request) {
@@ -67,6 +126,10 @@ export function configureMurderApiRuntime(runtime: MurderApiRuntime): void {
 
 export async function getMurderApiRuntime(): Promise<MurderApiRuntime> {
   if (configured) return configured;
+  if (useIsolatedMurderE2eRuntime(process.env)) {
+    isolatedE2e ??= createIsolatedMurderE2eRuntime();
+    return isolatedE2e;
+  }
   production ??= createProductionAuthority().then((authority) => ({
     authority,
     forge: new ForgeBinding(getRunTransport()),

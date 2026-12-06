@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import scoreData from "../../../../media-production/audio/seven-room-score.json";
+import scoreData from "../../../../media-production/audio/seven-room-score.json" with { type: "json" };
 import { textureFromAnalyser } from "./analyser-texture";
 import {
   changeMediaBusRun,

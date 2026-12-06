@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 
 import type { MurderAttempt, MurderSession } from "../../lib/murder/contracts";
 import { instantiateMurderKernel } from "../../lib/murder/wasm-loader";
-import { MurderAuthority, createProductionAuthority } from "./authority";
+import { MurderAuthority, assertDurableMurderStore, createProductionAuthority } from "./authority";
 import { MURDER_SCHEMA_STATEMENTS, NeonMurderStore } from "./durable-store";
 import { MemoryMurderStore } from "./memory-store";
 import { createEd25519Signer, verifySignedReceipt } from "./signing";
@@ -190,6 +190,13 @@ describe("Murder authority ledger", () => {
     await expect(createProductionAuthority({
       env: { NODE_ENV: "production" },
     })).rejects.toThrow(/DATABASE_URL/);
+
+    await expect(createProductionAuthority({
+      env: { NODE_ENV: "production", DATABASE_URL: "postgresql://authority.invalid/murder" },
+    })).rejects.toThrow(/MURDER_SIGNING_PRIVATE_KEY_PEM_BASE64/);
+
+    expect(() => assertDurableMurderStore({ durability: "memory" }))
+      .toThrow(/refuses non-durable storage/);
   });
 
   it("executes durable CAS as one row-locked Postgres function call", async () => {

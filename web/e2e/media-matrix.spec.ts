@@ -2,6 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { FINAL_PROOFS, initialMediaCueRegistry } from "../src/lib/media/cue-registry";
 import { beginCue, createPlaybackState, skipCue, type FinalProofSelection } from "../src/lib/media/playback-machine";
+import { openMurderRoomCue, openPortableGiftCue } from "./murder-journey";
+
+test.describe.configure({ timeout: 90_000 });
 
 const RUNTIME_PROOF_LAYERS = FINAL_PROOFS.map((proof) => ({
   proof,
@@ -12,8 +15,7 @@ const RUNTIME_PROOF_LAYERS = FINAL_PROOFS.map((proof) => ({
 async function openGift(page: Page) {
   await page.goto("/");
   await expect(page.getByRole("status", { name: "Run evidence state" })).toContainText("SEALED");
-  await page.getByRole("button", { name: "Open Portable Gift Forge bench" }).click();
-  return page.getByRole("region", { name: "Room unlock transition" });
+  return openPortableGiftCue(page);
 }
 
 test("normal, skipped, and absent media land on the same verified gift state", async ({ page }) => {
@@ -91,18 +93,16 @@ test("a registered authored atlas plays to its contracted end state", async ({ p
     body: Buffer.from("UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA", "base64"),
   }));
   await page.goto("/");
-  await page.getByRole("button", { name: "Open Commission bench" }).click();
-  const transition = page.getByRole("region", { name: "Room unlock transition" });
+  const transition = await openMurderRoomCue(page, 0);
   await expect(transition.getByRole("img", { name: /Frame 1 of 48/ })).toBeVisible();
   await expect(transition).toContainText("cue-completed", { timeout: 9_000 });
   await expect(transition).toContainText("CABINET_AWAKE");
 });
 
 test("the installed Room I hero film plays its receipted presentation and wakes the cabinet", async ({ page }) => {
-  const filmResponse = page.waitForResponse((response) => response.url().endsWith("/media/cabinet-wakes/hero-awakening-three-eye-v1.mp4"));
   await page.goto("/");
-  await page.getByRole("button", { name: "Open Commission bench" }).click();
-  const transition = page.getByRole("region", { name: "Room unlock transition" });
+  const filmResponse = page.waitForResponse((response) => response.url().endsWith("/media/cabinet-wakes/hero-awakening-three-eye-v1.mp4"));
+  const transition = await openMurderRoomCue(page, 0);
   const response = await filmResponse;
   expect([200, 206]).toContain(response.status());
   expect(response.headers()["content-type"]).toContain("video/mp4");
@@ -117,10 +117,9 @@ test("the installed Room I hero film plays its receipted presentation and wakes 
 
 test("Room I falls back to its receipted authored atlas when the hero film cannot load", async ({ page }) => {
   await page.route("**/media/cabinet-wakes/hero-awakening-three-eye-v1.mp4", (route) => route.abort("failed"));
-  const atlasResponse = page.waitForResponse((response) => response.url().endsWith("/media/cabinet-wakes/atlas.webp"));
   await page.goto("/");
-  await page.getByRole("button", { name: "Open Commission bench" }).click();
-  const transition = page.getByRole("region", { name: "Room unlock transition" });
+  const atlasResponse = page.waitForResponse((response) => response.url().endsWith("/media/cabinet-wakes/atlas.webp"));
+  const transition = await openMurderRoomCue(page, 0);
   const response = await atlasResponse;
   expect(response.status()).toBe(200);
   expect(response.headers()["content-type"]).toContain("image/webp");
@@ -153,7 +152,7 @@ test("a registered atlas request failure lands through the disposable-media fail
   const transition = await openGift(page);
   await expect(transition).toContainText("cue-failed");
   await expect(transition).toContainText("GIFT_VERIFIED");
-  await expect(transition.getByRole("status")).toContainText("Authored atlas unavailable");
+  await expect(transition.locator(".media-fallback")).toContainText("Authored atlas unavailable");
 });
 
 test("each corrupted final proof withholds only its layer and keeps raw evidence reachable", async ({ page }) => {

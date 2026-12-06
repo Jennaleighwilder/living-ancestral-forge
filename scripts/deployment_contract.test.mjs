@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const packageJsonUrl = new URL("../web/package.json", import.meta.url);
+const environmentExampleUrl = new URL("../web/.env.example", import.meta.url);
 
 test("production build regenerates and verifies derived evidence before compiling", async () => {
   const packageJson = JSON.parse(await readFile(packageJsonUrl, "utf8"));
@@ -13,4 +14,22 @@ test("production build regenerates and verifies derived evidence before compilin
     "npm run schemas:check",
     "next build",
   ]);
+});
+
+test("production environment example declares every Murder authority boundary", async () => {
+  const source = await readFile(environmentExampleUrl, "utf8");
+  const declared = new Set(source.split(/\r?\n/u)
+    .filter((line) => /^[A-Z][A-Z0-9_]*=/u.test(line))
+    .map((line) => line.slice(0, line.indexOf("="))));
+
+  assert.deepEqual(
+    [
+      "DATABASE_URL",
+      "FORGE_ENGINE_ORIGIN",
+      "MURDER_SIGNING_PRIVATE_KEY_PEM_BASE64",
+      "MURDER_SIGNING_KEY_ID",
+      "MURDER_SCRAMBLE_SECRET_HEX",
+    ].filter((name) => !declared.has(name)),
+    [],
+  );
 });

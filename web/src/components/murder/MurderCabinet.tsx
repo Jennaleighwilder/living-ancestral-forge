@@ -685,6 +685,7 @@ export function MurderCabinet({
         ready={Boolean(mirrorPreseal) && session.admitted_receipt_ids.length === 6}
         busy={busy}
         verdict={conductorReceipt?.verdict}
+        onOpenMirror={onInspectShell ? () => onInspectShell(7) : undefined}
         onConduct={() => void conduct()}
       />
     );
@@ -712,7 +713,7 @@ export function MurderCabinet({
     active = (
       <div className="murder-artifact-heart" aria-label="Sealed Murder artifact heart">
         <span aria-hidden="true">✤</span>
-        <strong>{conductorReceipt?.verdict ?? "SEALED"}</strong>
+        <strong role="status">{conductorReceipt?.verdict ?? "SEALED"}</strong>
         <small>The signed Conductor receipt is ready for final artifact assembly.</small>
         <button type="button" disabled={busy || !mirrorPreseal} onClick={() => void assembleArtifact()}>
           Assemble the final .wren-gift

@@ -604,6 +604,12 @@ function requireEnvironment(env: NodeJS.ProcessEnv, name: string): string {
   return value;
 }
 
+export function assertDurableMurderStore(store: Readonly<{ durability: string }>): void {
+  if (store.durability !== "durable") {
+    throw new Error("production Murder authority refuses non-durable storage");
+  }
+}
+
 export async function createProductionAuthority(options: {
   readonly env?: NodeJS.ProcessEnv;
   readonly now?: () => Date;
@@ -622,9 +628,7 @@ export async function createProductionAuthority(options: {
     throw new Error("production Murder kernel does not match its pinned SHA-256");
   }
   const store = NeonMurderStore.fromConnectionString(databaseUrl);
-  if (store.durability !== "durable") {
-    throw new Error("production Murder authority refuses non-durable storage");
-  }
+  assertDurableMurderStore(store);
   await store.migrate();
   return new MurderAuthority({
     store,

@@ -1,4 +1,4 @@
-import scoreData from "../../../../media-production/audio/seven-room-score.json";
+import scoreData from "../../../../media-production/audio/seven-room-score.json" with { type: "json" };
 
 export const HIDDEN_MUSICAL_CONTROL_FIELDS = [
   "fixture_pack_id",

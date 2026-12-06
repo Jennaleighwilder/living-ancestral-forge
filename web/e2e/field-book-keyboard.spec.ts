@@ -14,10 +14,10 @@ test("seed-33 field book remains complete without media and follows keyboard tab
   await expect(tabs.nth(4)).toBeFocused();
 
   await tabs.first().click();
-  await expect(page.getByRole("article", { name: /proof shell/i })).toHaveCount(7);
-  for (const verb of ["declare", "match", "test", "generalize", "restore", "admit", "transfer"]) {
-    await expect(page.locator(`[data-research-verb="${verb}"]`)).toBeVisible();
-  }
+  await expect(page.getByRole("region", { name: "Murder Lock Russian-doll cabinet" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Murder room I: Commission" })).toBeVisible();
+  await expect(page.getByRole("region", { name: /Murder room II:/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Wind the 33-voice cylinder" })).toBeVisible();
 
   for (const name of ["Trace", "Evidence", "Experiments", "Specimen"]) {
     await page.getByRole("tab", { name }).click();
