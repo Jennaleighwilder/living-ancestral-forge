@@ -1,11 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "api/forge_runtime.py": {
-      "maxDuration": 60,
-      "excludeFiles": "{docs/**,kernel/**,media/**,media-production/**,scripts/**,tests/**,web/**}"
-    },
-    "api/mirror_runtime.py": {
+    "api/runtime.py": {
       "maxDuration": 60,
       "excludeFiles": "{docs/**,kernel/**,media/**,media-production/**,scripts/**,tests/**,web/**}"
     }

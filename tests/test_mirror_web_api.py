@@ -21,7 +21,7 @@ class MirrorWebApiTests(unittest.TestCase):
     def test_vercel_runs_the_gift_compiler_with_the_same_bounded_python_contract(self) -> None:
         config = json.loads(Path("vercel.json").read_text(encoding="utf-8"))
 
-        self.assertEqual(config["functions"]["api/mirror_runtime.py"], {
+        self.assertEqual(config["functions"]["api/runtime.py"], {
             "maxDuration": 60,
             "excludeFiles": "{docs/**,kernel/**,media/**,media-production/**,scripts/**,tests/**,web/**}",
         })

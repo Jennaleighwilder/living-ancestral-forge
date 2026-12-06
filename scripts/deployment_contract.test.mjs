@@ -37,10 +37,9 @@ test("production environment example declares every Murder authority boundary", 
 
 test("Python engine functions exclude presentation media from their bundles", async () => {
   const config = JSON.parse(await readFile(vercelConfigUrl, "utf8"));
-  for (const route of ["api/forge_runtime.py", "api/mirror_runtime.py"]) {
-    const excluded = config.functions?.[route]?.excludeFiles;
-    assert.equal(typeof excluded, "string", `${route} must declare excludeFiles`);
-    assert.match(excluded, /(?:^|[,{])media\/\*\*(?:[,}]|$)/u, `${route} must exclude media/**`);
-    assert.match(excluded, /(?:^|[,{])web\/\*\*(?:[,}]|$)/u, `${route} must exclude web/**`);
-  }
+  assert.deepEqual(Object.keys(config.functions), ["api/runtime.py"]);
+  const excluded = config.functions["api/runtime.py"].excludeFiles;
+  assert.equal(typeof excluded, "string", "api/runtime.py must declare excludeFiles");
+  assert.match(excluded, /(?:^|[,{])media\/\*\*(?:[,}]|$)/u, "api/runtime.py must exclude media/**");
+  assert.match(excluded, /(?:^|[,{])web\/\*\*(?:[,}]|$)/u, "api/runtime.py must exclude web/**");
 });
