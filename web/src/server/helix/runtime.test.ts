@@ -98,4 +98,24 @@ describe("production Helix runtime", () => {
     expect(factories.createHot).toHaveBeenCalledOnce();
     expect(factories.createCold).toHaveBeenCalledOnce();
   });
+
+  it("binds the managed Amazon S3 resource through Vercel OIDC without static keys", async () => {
+    const env = { ...COMPLETE_ENV };
+    delete env.HELIX_COLD_S3_BUCKET;
+    delete env.HELIX_COLD_S3_REGION;
+    delete env.HELIX_COLD_S3_ACCESS_KEY_ID;
+    delete env.HELIX_COLD_S3_SECRET_ACCESS_KEY;
+    env.S3_BUCKET_NAME = "managed-helix-cold";
+    env.AWS_REGION = "us-east-2";
+    env.AWS_ROLE_ARN = "arn:aws:iam::123456789012:role/vercel-marketplace-s3";
+    const factories = durableFactories();
+
+    await initializeHelixVaultFromEnvironment(env, factories);
+
+    expect(factories.createCold).toHaveBeenCalledOnce();
+    const options = vi.mocked(factories.createCold).mock.calls[0]?.[0];
+    expect(options?.bucket).toBe("managed-helix-cold");
+    expect(options?.clientConfig.region).toBe("us-east-2");
+    expect(typeof options?.clientConfig.credentials).toBe("function");
+  });
 });

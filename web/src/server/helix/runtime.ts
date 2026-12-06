@@ -1,4 +1,5 @@
 import type { S3ClientConfig, ServerSideEncryption } from "@aws-sdk/client-s3";
+import { awsCredentialsProvider } from "@vercel/oidc-aws-credentials-provider";
 
 import { HelixError } from "./contracts";
 import type { HelixIdentityCatalog } from "./identity-store";
@@ -53,6 +54,17 @@ function required(env: NodeJS.ProcessEnv, name: string): string {
   return value;
 }
 
+function requiredOneOf(env: NodeJS.ProcessEnv, names: readonly string[]): string {
+  for (const name of names) {
+    const value = env[name]?.trim();
+    if (value) return value;
+  }
+  throw new HelixError(
+    "CONFIGURATION_MISSING",
+    `${names.join(" or ")} is required for Helix custody`,
+  );
+}
+
 function parseConfiguration(env: NodeJS.ProcessEnv): HelixRuntimeConfig {
   if (env.HELIX_CUSTODY_REQUIRED !== "1") {
     throw new HelixError(
@@ -73,10 +85,34 @@ function parseConfiguration(env: NodeJS.ProcessEnv): HelixRuntimeConfig {
     );
   }
 
-  const coldBucket = required(env, "HELIX_COLD_S3_BUCKET");
-  const region = required(env, "HELIX_COLD_S3_REGION");
-  const accessKeyId = required(env, "HELIX_COLD_S3_ACCESS_KEY_ID");
-  const secretAccessKey = required(env, "HELIX_COLD_S3_SECRET_ACCESS_KEY");
+  const coldBucket = requiredOneOf(env, ["HELIX_COLD_S3_BUCKET", "S3_BUCKET_NAME"]);
+  const region = requiredOneOf(env, ["HELIX_COLD_S3_REGION", "AWS_REGION"]);
+  const accessKeyId = env.HELIX_COLD_S3_ACCESS_KEY_ID?.trim();
+  const secretAccessKey = env.HELIX_COLD_S3_SECRET_ACCESS_KEY?.trim();
+  if (Boolean(accessKeyId) !== Boolean(secretAccessKey)) {
+    throw new HelixError(
+      "CONFIGURATION_MISSING",
+      "HELIX_COLD_S3_ACCESS_KEY_ID and HELIX_COLD_S3_SECRET_ACCESS_KEY must be supplied together",
+    );
+  }
+  const credentials: NonNullable<S3ClientConfig["credentials"]> = accessKeyId && secretAccessKey
+    ? {
+        accessKeyId,
+        secretAccessKey,
+        ...(env.HELIX_COLD_S3_SESSION_TOKEN?.trim()
+          ? { sessionToken: env.HELIX_COLD_S3_SESSION_TOKEN.trim() }
+          : {}),
+      }
+    : awsCredentialsProvider({
+        roleArn: required(env, "AWS_ROLE_ARN"),
+        clientConfig: { region },
+      });
+  if (!accessKeyId && !env.VERCEL_OIDC_TOKEN?.trim()) {
+    throw new HelixError(
+      "CONFIGURATION_MISSING",
+      "VERCEL_OIDC_TOKEN is required for managed Amazon S3 custody",
+    );
+  }
   const rawMaximum = required(env, "HELIX_MAX_OBJECT_BYTES");
   if (!/^[1-9][0-9]*$/u.test(rawMaximum)) {
     throw new HelixError("CONFIGURATION_MISSING", "HELIX_MAX_OBJECT_BYTES must be a bounded positive integer");
@@ -112,13 +148,7 @@ function parseConfiguration(env: NodeJS.ProcessEnv): HelixRuntimeConfig {
     coldClientConfig: {
       region,
       ...(endpoint ? { endpoint } : {}),
-      credentials: {
-        accessKeyId,
-        secretAccessKey,
-        ...(env.HELIX_COLD_S3_SESSION_TOKEN?.trim()
-          ? { sessionToken: env.HELIX_COLD_S3_SESSION_TOKEN.trim() }
-          : {}),
-      },
+      credentials,
     },
   };
 }
