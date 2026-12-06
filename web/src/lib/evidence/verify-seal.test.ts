@@ -29,6 +29,9 @@ describe("sealed evidence closure", () => {
       envelopeFixture,
     );
     expect(result.valid, result.reason ?? undefined).toBe(true);
+    expect(result.semanticSealEventId).toBe(
+      "sha256:4201ac27db9bab812a82aff68f2fe7eb338a033a2c4c68c2cdc207c170a5b422",
+    );
   });
 
   it("rejects a replay checksum that remains schema-valid", async () => {

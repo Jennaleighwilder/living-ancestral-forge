@@ -17,6 +17,7 @@ from chimera_foundry.mirror_gift import (
     compile_mirror_wren_gift,
 )
 from ancestral_forge.run_contracts import FeedRequestV1
+from ancestral_forge.replay import semantic_seal
 from ancestral_forge.web_runtime import build_web_run
 from chimera_foundry.gift_manifest import verify_gift
 from chimera_foundry.mirror_dossier import MIRROR_DYAD_ROOMS, verify_mirror_dossier
@@ -45,8 +46,11 @@ def _terminal_event(events: list[dict], room: int) -> dict:
 
 
 def _observations(run) -> list[dict[str, object]]:
-    return [
-        {
+    rows = []
+    for room in MIRROR_DYAD_ROOMS:
+        terminal = _terminal_event(run.response["events"], room.room)
+        event_id = semantic_seal(terminal)["event_id"] if room.room == 7 else terminal["event_id"]
+        rows.append({
             "room": room.room,
             "questionId": room.key,
             "questionText": room.question,
@@ -54,10 +58,9 @@ def _observations(run) -> list[dict[str, object]]:
                 f"Room {room.room} answer preserves the exact human observation, names the collaboration pattern, "
                 "and records the condition under which the exchange changed."
             ),
-            "eventId": _terminal_event(run.response["events"], room.room)["event_id"],
-        }
-        for room in MIRROR_DYAD_ROOMS
-    ]
+            "eventId": event_id,
+        })
+    return rows
 
 
 def _reflection_batch(run, observations: list[dict[str, object]]) -> dict[str, object]:
@@ -231,6 +234,25 @@ class MirrorGiftCompilerTests(unittest.TestCase):
                 run=self.web_run,
                 observations=observations,
                 reflection_batch=self.batch,
+                human_subject_token=_digest({"subject": "test-human"}),
+                consent={
+                    "displayed_before_capture": True,
+                    "verbatim_export_authorized": True,
+                    "derived_export_authorized": True,
+                    "ai_handoff_authorized": True,
+                },
+            )
+
+    def test_rejects_room_seven_bound_to_the_physical_sqlite_manifest_identity(self) -> None:
+        observations = deepcopy(self.observations)
+        observations[6]["eventId"] = _terminal_event(self.web_run.response["events"], 7)["event_id"]
+        batch = _reflection_batch(self.web_run, observations)
+
+        with self.assertRaisesRegex(ValueError, "room 7 answer is not bound"):
+            compile_mirror_wren_gift(
+                run=self.web_run,
+                observations=observations,
+                reflection_batch=batch,
                 human_subject_token=_digest({"subject": "test-human"}),
                 consent={
                     "displayed_before_capture": True,

@@ -33,6 +33,7 @@ export function UnlockTransition({
   mediaBus,
   mirrorConsent = false,
   mirrorAnswer,
+  mirrorEventId,
   onMirrorAuthorize,
   onMirrorAnswer,
   onDismiss,
@@ -45,11 +46,13 @@ export function UnlockTransition({
   mediaBus?: MediaBus;
   mirrorConsent?: boolean;
   mirrorAnswer?: MirrorSessionAnswer;
+  mirrorEventId?: string | null;
   onMirrorAuthorize?: () => void;
   onMirrorAnswer?: (answer: MirrorSessionAnswer) => void;
   onDismiss: () => void;
 }>) {
   const eventId = event.event_id;
+  const mirrorBindingEventId = shell === 7 ? mirrorEventId ?? null : eventId;
   const eventType = event.event_type;
   const eventPayload = event.payload as Record<string, unknown>;
   const childId = typeof eventPayload.child_id === "string" ? eventPayload.child_id : null;
@@ -61,7 +64,10 @@ export function UnlockTransition({
   const finaleReady = cue?.purpose !== "flora_portable_gift"
     || FINAL_PROOFS.every((proof) => proofSelection?.[proof] === true);
   const mirrorEnabled = Boolean(onMirrorAuthorize && onMirrorAnswer);
-  const mirrorReady = !mirrorEnabled || Boolean(mirrorAnswer);
+  const mirrorAnswerMatches = Boolean(
+    mirrorBindingEventId && mirrorAnswer?.eventId === mirrorBindingEventId,
+  );
+  const mirrorReady = !mirrorEnabled || mirrorAnswerMatches;
   // Mirror authorization gates the sensory rail. Finale proof selection gates
   // completion of the gift, but released proof layers must remain inspectable
   // even while another finale proof is withheld.
@@ -128,15 +134,20 @@ export function UnlockTransition({
           <strong>{playback.authoritativeState ?? "REGISTERED ROOM STATE"}</strong>
         </header>
         <RoomMechanism shell={shell} event={event} />
-        {mirrorEnabled && onMirrorAuthorize && onMirrorAnswer ? (
+        {mirrorEnabled && mirrorBindingEventId && onMirrorAuthorize && onMirrorAnswer ? (
           <MirrorQuestionGate
             room={shell}
-            eventId={eventId}
+            eventId={mirrorBindingEventId}
             consentGranted={mirrorConsent}
-            existingAnswer={mirrorAnswer}
+            existingAnswer={mirrorAnswerMatches ? mirrorAnswer : undefined}
             onAuthorize={onMirrorAuthorize}
             onAnswer={onMirrorAnswer}
           />
+        ) : null}
+        {mirrorEnabled && !mirrorBindingEventId ? (
+          <p className="mirror-media-withheld" role="alert">
+            Room VII Mirror capture is withheld because its verified semantic seal is unavailable.
+          </p>
         ) : null}
         {cue && !mirrorReady ? (
           <p className="mirror-media-withheld" role="status">

@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Mapping, Sequence
 
 from ancestral_forge.web_runtime import WebRunResult
+from ancestral_forge.replay import semantic_seal
 from ancestral_forge.specimen import build_specimen
 
 from .canonical import canonical_json_bytes
@@ -122,7 +123,10 @@ def _terminal_event_ids(events: object, run_id: str) -> dict[int, str]:
         for event_type in priorities:
             match = next((event for event in reversed(normalized) if event["event_type"] == event_type), None)
             if match is not None:
-                result[room] = match["event_id"]
+                # Room VII crosses the storage boundary. Its Mirror answer binds
+                # to the separately verified semantic seal, while the raw
+                # manifest event continues to attest the exact SQLite bytes.
+                result[room] = semantic_seal(dict(match))["event_id"] if room == 7 else match["event_id"]
                 break
         _require(room in result, f"sealed run has no terminal event for room {room}")
     return result

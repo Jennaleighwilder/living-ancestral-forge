@@ -12,13 +12,14 @@ export interface EvidenceSealResult {
   readonly valid: boolean;
   readonly bundle: unknown;
   readonly reason: string | null;
+  readonly semanticSealEventId: string | null;
 }
 
 const encoder = new TextEncoder();
 const GENESIS = "0".repeat(64);
 
 function fail(bundle: unknown, reason: string): EvidenceSealResult {
-  return { valid: false, bundle, reason };
+  return { valid: false, bundle, reason, semanticSealEventId: null };
 }
 
 function equal(left: unknown, right: unknown): boolean {
@@ -124,7 +125,24 @@ export async function verifyEvidenceSeal(
       return fail(bundle, "canonical event prefix differs from the browser-verified prefix");
     }
     const semanticSeal = asRecord(canonical.payload.semantic_seal);
-    if (semanticSeal.event_hash !== replay.event_chain_head
+    const semanticSealEventId = semanticSeal.event_id;
+    const semanticPrefixHead = canonicalEvents.at(-1)?.event_hash;
+    const semanticBody = Object.fromEntries(
+      Object.entries(semanticSeal).filter(([key]) => !["event_id", "prev_hash", "event_hash"].includes(key)),
+    );
+    const expectedSemanticEventId = `sha256:${await sha256Hex(canonicalJson(semanticBody))}`;
+    const expectedSemanticEventHash = await sha256Hex(canonicalJson({
+      ...semanticBody,
+      event_id: expectedSemanticEventId,
+      prev_hash: semanticPrefixHead,
+    }));
+    if (semanticSeal.schema !== "ancestral_program_forge_semantic_seal/v1"
+      || semanticSeal.run_id !== state.runId
+      || semanticSeal.event_type !== "manifest.sealed"
+      || semanticSeal.prev_hash !== semanticPrefixHead
+      || semanticSealEventId !== expectedSemanticEventId
+      || semanticSeal.event_hash !== expectedSemanticEventHash
+      || semanticSeal.event_hash !== replay.event_chain_head
       || asRecord(semanticSeal.payload).receipt_chain_head !== receiptHead) {
       return fail(bundle, "semantic seal does not close replay and receipts");
     }
@@ -183,7 +201,7 @@ export async function verifyEvidenceSeal(
         return fail(bundle, "bounded trace pulse is outside the verified run or source inventory");
       }
     }
-    return { valid: true, bundle, reason: null };
+    return { valid: true, bundle, reason: null, semanticSealEventId };
   } catch (error) {
     return fail(rawBundle, error instanceof Error ? error.message : "evidence verification failed");
   }

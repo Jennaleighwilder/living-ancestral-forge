@@ -192,3 +192,34 @@ describe("Room I hero film", () => {
     expect(screen.getByText(answer)).toBeInTheDocument();
   });
 });
+
+describe("Room VII Mirror binding", () => {
+  it("binds the answer to the verified semantic seal while preserving the raw event for presentation", () => {
+    const rawEvent = eventOfType("manifest.sealed");
+    const semanticSealEventId = "sha256:4201ac27db9bab812a82aff68f2fe7eb338a033a2c4c68c2cdc207c170a5b422";
+    const onAnswer = vi.fn();
+
+    render(
+      <UnlockTransition
+        runId="run-room-seven-mirror"
+        shell={7}
+        event={rawEvent}
+        cue={null}
+        mirrorEventId={semanticSealEventId}
+        mirrorConsent
+        onMirrorAuthorize={() => undefined}
+        onMirrorAnswer={onAnswer}
+        onDismiss={() => undefined}
+      />,
+    );
+
+    expect(screen.getByRole("region", { name: "Room unlock transition" }))
+      .toHaveAttribute("data-event-id", rawEvent.event_id);
+    fireEvent.change(screen.getByLabelText("Room VII Mirror answer"), {
+      target: { value: "The final room changed when the verified evidence remained stable across the different physical storage engines." },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Bind this answer to Room VII" }));
+
+    expect(onAnswer).toHaveBeenCalledWith(expect.objectContaining({ eventId: semanticSealEventId }));
+  });
+});

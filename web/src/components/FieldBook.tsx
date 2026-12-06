@@ -82,6 +82,7 @@ export function FieldBook({
   mediaBus,
   mirrorConsent = false,
   mirrorAnswers = {},
+  mirrorSemanticSealEventId = null,
   mirrorPreseal = null,
   onMirrorAuthorize,
   onMirrorAnswer,
@@ -97,6 +98,7 @@ export function FieldBook({
   mediaBus?: MediaBus;
   mirrorConsent?: boolean;
   mirrorAnswers?: MirrorSessionAnswers;
+  mirrorSemanticSealEventId?: string | null;
   mirrorPreseal?: MirrorPresealEvidence | null;
   onMirrorAuthorize?: () => void;
   onMirrorAnswer?: (answer: MirrorSessionAnswer) => void;
@@ -182,6 +184,7 @@ export function FieldBook({
           mediaBus={mediaBus}
           mirrorConsent={mirrorConsent}
           mirrorAnswer={mirrorAnswers[unlock.shell]}
+          mirrorEventId={unlock.shell === 7 ? mirrorSemanticSealEventId : unlock.event.event_id}
           onMirrorAuthorize={onMirrorAuthorize}
           onMirrorAnswer={onMirrorAnswer}
           onDismiss={() => setUnlock(null)}
