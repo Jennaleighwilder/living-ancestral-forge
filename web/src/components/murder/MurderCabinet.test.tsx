@@ -9,6 +9,7 @@ import type {
   MurderSession,
   MurderVerificationKey,
 } from "../../lib/murder/contracts";
+import { ROOM_TUMBLERS } from "../../lib/murder/contracts";
 import {
   fetchMurderCabinetTransport,
   MurderCabinet,
@@ -269,6 +270,130 @@ describe("signed Russian-doll Murder cabinet", () => {
         gift_manifest_sha256: "b".repeat(64),
       }),
     );
+  });
+
+  it("carries one exact sentence through all six nested rooms before conducting and assembling the final gift", async () => {
+    let current = session();
+    const admitted: MurderRoomReceipt[] = [];
+    const cabinetTransport = transport({
+      commission: vi.fn(async () => ({
+        session: current,
+        verificationKey: VERIFICATION_KEY,
+        receipts: admitted,
+        sensoryReceipts: [],
+      })),
+      attempt: vi.fn(async (_sessionId, _browserSession, _sentence, attempt) => {
+        const room = attempt.room as 1 | 2 | 3 | 4 | 5 | 6;
+        const nextChain = createHash("sha256").update(`full-chain-${room}`).digest("hex");
+        const receipt = roomReceipt({
+          receipt_id: `sha256:${createHash("sha256").update(`full-receipt-${room}`).digest("hex")}`,
+          prior_chain_head: current.chain_head,
+          chain_head: nextChain,
+          room,
+          tumbler_labels: [...ROOM_TUMBLERS[room]],
+          verified_event_ids: [EVENT_ID],
+          next_room: room === 6 ? 7 : room + 1,
+        });
+        admitted.push(receipt);
+        current = session({
+          state: "ROOM_ACTIVE",
+          active_room: room === 6 ? 7 : room + 1,
+          chain_head: nextChain,
+          admitted_receipt_ids: admitted.map((item) => item.receipt_id),
+        });
+        return { session: current, receipt };
+      }),
+      conduct: vi.fn(async () => {
+        const receipt: ConductorReceipt = {
+          schema: "murder.receipt/v1",
+          receipt_id: `sha256:${"e".repeat(64)}`,
+          session_id: SESSION_ID,
+          run_id: RUN_ID,
+          prior_chain_head: current.chain_head,
+          chain_head: "f".repeat(64),
+          kernel_sha256: "7".repeat(64),
+          rules_sha256: "7160f11b70fddafee1e9b1d1841dae7ddbc436f4574cc10ec066bcc557e3b3f2",
+          issued_at: "2026-12-06T13:45:00.000Z",
+          key_id: "murder-test-v1",
+          signature: "8".repeat(128),
+          verdict: "HARMONY",
+          room_receipt_ids: admitted.map((item) => item.receipt_id),
+          tumbler_transcript_sha256: "1".repeat(64),
+          forge_bundle_sha256: "2".repeat(64),
+          mirror_dossier_sha256: "a".repeat(64),
+          proof_layer_sha256: ["3", "4", "5", "6", "7"].map((value) => value.repeat(64)),
+          gift_manifest_sha256: "b".repeat(64),
+          forge_replay_checksum: "c".repeat(64),
+          forge_event_chain_head: "d".repeat(64),
+        };
+        current = session({
+          state: "SEALED",
+          active_room: null,
+          chain_head: receipt.chain_head,
+          admitted_receipt_ids: admitted.map((item) => item.receipt_id),
+        });
+        return { session: current, receipt };
+      }),
+    });
+    render(
+      <MurderCabinet
+        runId={RUN_ID}
+        browserSession="browser-session-full-puzzle"
+        verifiedEventIdsByRoom={{
+          1: [EVENT_ID], 2: [EVENT_ID], 3: [EVENT_ID],
+          4: [EVENT_ID], 5: [EVENT_ID], 6: [EVENT_ID],
+        }}
+        mirrorPreseal={{
+          request: {
+            seed: 33,
+            narrative_focus: "lineage",
+            run_id: RUN_ID,
+            observations: Array.from({ length: 7 }, () => ({})),
+            reflection_batch: {} as never,
+            human_subject_token: `sha256:${"9".repeat(64)}`,
+            consent: {
+              displayed_before_capture: true,
+              verbatim_export_authorized: true,
+              derived_export_authorized: true,
+              ai_handoff_authorized: true,
+            },
+          },
+          mirrorDossierSha256: "a".repeat(64),
+          giftManifestSha256: "b".repeat(64),
+          archiveSha256: "c".repeat(64),
+        }}
+        transport={cabinetTransport}
+        transformSentence={transform}
+        verifyReceipt={async () => true}
+      />,
+    );
+
+    const roomNames = [
+      "Commission", "Twin Nursery", "Public Corridor",
+      "One-use Hidden Gate", "Restoration Chamber", "Admission Archive",
+    ];
+    const numerals = ["I", "II", "III", "IV", "V", "VI"];
+    for (let index = 0; index < roomNames.length; index += 1) {
+      const room = (index + 1) as 1 | 2 | 3 | 4 | 5 | 6;
+      const region = await screen.findByRole("region", {
+        name: `Murder room ${numerals[index]}: ${roomNames[index]}`,
+      });
+      fireEvent.click(within(region).getByRole("button", { name: "Wind the 33-voice cylinder" }));
+      for (const label of ROOM_TUMBLERS[room]) {
+        fireEvent.click(await within(region).findByRole("button", { name: `Turn tumbler ${label}` }));
+      }
+      fireEvent.click(within(region).getByRole("button", { name: `Submit Room ${numerals[index]} alignment` }));
+    }
+
+    expect(await screen.findByRole("region", { name: "Gate 33 Conductor" })).toBeVisible();
+    expect(screen.getAllByRole("region", { name: /Admitted Murder room/u })).toHaveLength(6);
+    fireEvent.click(screen.getByRole("button", { name: "Conduct the sealed chain" }));
+    expect(await screen.findByText("HARMONY")).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Assemble the final .wren-gift" }));
+    expect(await screen.findByRole("link", { name: "Download full-murder-fixture.wren-gift" })).toBeVisible();
+    expect(cabinetTransport.attempt).toHaveBeenCalledTimes(6);
+    expect(cabinetTransport.conduct).toHaveBeenCalledTimes(1);
+    expect(cabinetTransport.artifact).toHaveBeenCalledTimes(1);
   });
 
   it("verifies and restores the signed receipt ledger before remounting an admitted room", async () => {
