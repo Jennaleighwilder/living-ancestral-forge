@@ -3,11 +3,11 @@
   "functions": {
     "api/forge_runtime.py": {
       "maxDuration": 60,
-      "excludeFiles": "{docs/**,media-production/**,scripts/**,tests/**,web/**}"
+      "excludeFiles": "{docs/**,media/**,media-production/**,scripts/**,tests/**,web/**}"
     },
     "api/mirror_runtime.py": {
       "maxDuration": 60,
-      "excludeFiles": "{docs/**,media-production/**,scripts/**,tests/**,web/**}"
+      "excludeFiles": "{docs/**,media/**,media-production/**,scripts/**,tests/**,web/**}"
     }
   }
 }
