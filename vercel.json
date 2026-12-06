@@ -3,7 +3,7 @@
   "functions": {
     "api/runtime.py": {
       "maxDuration": 60,
-      "excludeFiles": "{docs/**,kernel/**,media/**,media-production/**,scripts/**,tests/**,web/**}"
+      "excludeFiles": "{docs/**,media/**,media-production/**,scripts/**,tests/**,web/**}"
     }
   }
 }

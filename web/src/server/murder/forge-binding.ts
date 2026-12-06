@@ -226,7 +226,6 @@ export class ForgeBinding {
     readonly proofLayerSha256: readonly [string, string, string, string, string];
     readonly forgeReplayChecksum: string;
     readonly forgeEventChainHead: string;
-    readonly forgeBundleSha256: string;
   }> {
     const verified = await this.loadVerifiedRun(input.runId);
     assertRoomObligation(verified.events, 7);
@@ -241,7 +240,6 @@ export class ForgeBinding {
       proofLayerSha256: conductorProofLayers(verified),
       forgeReplayChecksum: verified.bundle.replay_checksum,
       forgeEventChainHead: verified.bundle.event_chain_head,
-      forgeBundleSha256: sha256(canonicalJson(verified.bundle)),
     };
   }
 }

@@ -3,10 +3,11 @@ from __future__ import annotations
 from urllib.parse import urlsplit
 
 from api.forge_runtime import handler as ForgeRuntimeHandler
+from api.mirror_final import handler as MirrorFinalHandler
 from api.mirror_runtime import handler as MirrorRuntimeHandler
 
 
-class handler(ForgeRuntimeHandler, MirrorRuntimeHandler):
+class handler(ForgeRuntimeHandler, MirrorRuntimeHandler, MirrorFinalHandler):
     """One Vercel entrypoint with explicit, fail-closed runtime routing."""
 
     def _runtime_path(self) -> str:
@@ -22,6 +23,9 @@ class handler(ForgeRuntimeHandler, MirrorRuntimeHandler):
             return
         if path == "/api/mirror_runtime":
             MirrorRuntimeHandler.do_POST(self)
+            return
+        if path == "/api/mirror_final":
+            MirrorFinalHandler.do_POST(self)
             return
         self._not_found()
 

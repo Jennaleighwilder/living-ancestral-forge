@@ -99,6 +99,7 @@ describe("Forge-bound Murder API", () => {
           return {
             mirrorDossierValid: true,
             giftManifestValid: true,
+            forgeBundleSha256: "4".repeat(64),
           };
         },
       },

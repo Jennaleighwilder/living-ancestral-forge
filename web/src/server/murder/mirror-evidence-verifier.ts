@@ -14,6 +14,7 @@ const MAX_TOTAL_BYTES = MAX_PARTS * MAX_PART_BYTES;
 const INVALID: MurderConductorEvidenceDecision = {
   mirrorDossierValid: false,
   giftManifestValid: false,
+  forgeBundleSha256: null,
 };
 
 function headerDigest(response: Response, name: string): string | null {
@@ -31,6 +32,7 @@ interface PartContract {
   readonly archiveSha256: string;
   readonly dossierSha256: string;
   readonly giftRootSha256: string;
+  readonly forgeBundleSha256: string;
   readonly partCount: number;
   readonly totalBytes: number;
 }
@@ -39,10 +41,12 @@ function contract(response: Response): PartContract | null {
   const archiveSha256 = headerDigest(response, "x-wren-gift-sha256");
   const dossierSha256 = headerDigest(response, "x-mirror-dossier-sha256");
   const giftRootSha256 = headerDigest(response, "x-wren-gift-root");
+  const forgeBundleSha256 = headerDigest(response, "x-forge-bundle-sha256");
   const partCount = headerInteger(response, "x-wren-gift-part-count", 1, MAX_PARTS);
   const totalBytes = headerInteger(response, "x-wren-gift-total-bytes", 1, MAX_TOTAL_BYTES);
-  return archiveSha256 && dossierSha256 && giftRootSha256 && partCount !== null && totalBytes !== null
-    ? { archiveSha256, dossierSha256, giftRootSha256, partCount, totalBytes }
+  return archiveSha256 && dossierSha256 && giftRootSha256 && forgeBundleSha256
+    && partCount !== null && totalBytes !== null
+    ? { archiveSha256, dossierSha256, giftRootSha256, forgeBundleSha256, partCount, totalBytes }
     : null;
 }
 
@@ -50,6 +54,7 @@ function sameContract(left: PartContract, right: PartContract): boolean {
   return left.archiveSha256 === right.archiveSha256
     && left.dossierSha256 === right.dossierSha256
     && left.giftRootSha256 === right.giftRootSha256
+    && left.forgeBundleSha256 === right.forgeBundleSha256
     && left.partCount === right.partCount
     && left.totalBytes === right.totalBytes;
 }
@@ -101,6 +106,10 @@ export class MirrorEvidenceVerifier implements MurderConductorEvidenceVerifier {
       || expected.giftRootSha256 !== request.giftManifestSha256) {
       return INVALID;
     }
-    return { mirrorDossierValid: true, giftManifestValid: true };
+    return {
+      mirrorDossierValid: true,
+      giftManifestValid: true,
+      forgeBundleSha256: expected.forgeBundleSha256,
+    };
   }
 }

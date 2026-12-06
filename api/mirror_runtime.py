@@ -99,6 +99,7 @@ class handler(BaseHTTPRequestHandler):
                 x_wren_gift_sha256=artifact.archive_sha256,
                 x_wren_gift_root=artifact.gift_root_digest,
                 x_mirror_dossier_sha256=artifact.dossier_digest,
+                x_forge_bundle_sha256="sha256:" + built.archive_sha256,
                 x_wren_gift_part_index=str(part_index),
                 x_wren_gift_part_count=str(part_count),
                 x_wren_gift_total_bytes=str(len(artifact.archive_bytes)),

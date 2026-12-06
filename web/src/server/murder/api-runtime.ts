@@ -21,6 +21,7 @@ export interface MurderConductorEvidenceRequest {
 export interface MurderConductorEvidenceDecision {
   readonly mirrorDossierValid: boolean;
   readonly giftManifestValid: boolean;
+  readonly forgeBundleSha256: string | null;
 }
 
 export interface MurderConductorEvidenceVerifier {
@@ -32,6 +33,10 @@ export interface MurderConductorEvidenceVerifier {
 export interface MurderArtifactVault {
   deposit(request: HelixDepositRequest): Promise<HelixDepositResult>;
 }
+
+// Exact deterministic Forge archive for the only run admitted by the isolated
+// development runtime. Production obtains this digest from the verified preseal.
+const ISOLATED_REFERENCE_ARCHIVE_SHA256 = "ce841263bf6f6b4c3c476f0e12e87a96db008842bc3d627aa444d56a3f4817d6";
 
 const missingMirrorEngineVerifier: MurderConductorEvidenceVerifier = {
   async verify() {
@@ -103,7 +108,11 @@ async function createIsolatedMurderE2eRuntime(): Promise<MurderApiRuntime> {
           && consent.ai_handoff_authorized === true
           && /^[0-9a-f]{64}$/u.test(request.mirrorDossierSha256)
           && /^[0-9a-f]{64}$/u.test(request.giftManifestSha256);
-        return { mirrorDossierValid: valid, giftManifestValid: valid };
+        return {
+          mirrorDossierValid: valid,
+          giftManifestValid: valid,
+          forgeBundleSha256: valid ? ISOLATED_REFERENCE_ARCHIVE_SHA256 : null,
+        };
       },
     },
     artifactVault: {

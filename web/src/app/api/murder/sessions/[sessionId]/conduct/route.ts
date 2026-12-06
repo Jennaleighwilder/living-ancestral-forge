@@ -61,6 +61,9 @@ export async function POST(
       giftManifestSha256: input.gift_manifest_sha256,
       mirrorPreseal: input.mirror_preseal,
     });
+    if (!evidence.forgeBundleSha256) {
+      throw new MurderHttpError(409, "Murder Conductor could not bind the exact Forge archive carried by the preseal");
+    }
     const result = await runtimeState.authority.conduct({
       sessionId,
       runId: input.run_id,
@@ -72,7 +75,7 @@ export async function POST(
       giftManifestValid: evidence.giftManifestValid,
       roomReceiptIds: input.room_receipt_ids,
       tumblerTranscriptSha256: binding.tumblerTranscriptSha256,
-      forgeBundleSha256: binding.forgeBundleSha256,
+      forgeBundleSha256: evidence.forgeBundleSha256,
       mirrorDossierSha256: input.mirror_dossier_sha256,
       proofLayerSha256: binding.proofLayerSha256,
       giftManifestSha256: input.gift_manifest_sha256,

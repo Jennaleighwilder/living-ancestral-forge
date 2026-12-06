@@ -33,7 +33,7 @@ class MirrorWebApiTests(unittest.TestCase):
 
         self.assertEqual(config["functions"]["api/runtime.py"], {
             "maxDuration": 60,
-            "excludeFiles": "{docs/**,kernel/**,media/**,media-production/**,scripts/**,tests/**,web/**}",
+            "excludeFiles": "{docs/**,media/**,media-production/**,scripts/**,tests/**,web/**}",
         })
 
     @classmethod
@@ -97,6 +97,10 @@ class MirrorWebApiTests(unittest.TestCase):
                 observed_digest = response.headers["x-wren-gift-sha256"]
                 observed_root = response.headers["x-wren-gift-root"]
                 observed_filename = response.headers["content-disposition"]
+                self.assertEqual(
+                    response.headers["x-forge-bundle-sha256"],
+                    "sha256:" + self.web_run.archive_sha256,
+                )
                 if part_count is None:
                     part_count, total_bytes = observed_count, observed_total
                     gift_digest, gift_root, filename = observed_digest, observed_root, observed_filename

@@ -14,6 +14,7 @@ function partResponse(input: {
   readonly all: Uint8Array;
   readonly dossier: string;
   readonly root: string;
+  readonly forgeBundle: string;
 }): Response {
   const body = new ArrayBuffer(input.part.byteLength);
   new Uint8Array(body).set(input.part);
@@ -28,6 +29,7 @@ function partResponse(input: {
       "x-wren-gift-sha256": `sha256:${sha(input.all)}`,
       "x-wren-gift-root": `sha256:${input.root}`,
       "x-mirror-dossier-sha256": `sha256:${input.dossier}`,
+      "x-forge-bundle-sha256": `sha256:${input.forgeBundle}`,
     },
   });
 }
@@ -39,9 +41,10 @@ describe("server-owned Mirror pre-seal verifier", () => {
     const all = new Uint8Array([...first, ...second]);
     const dossier = "a".repeat(64);
     const root = "b".repeat(64);
+    const forgeBundle = "c".repeat(64);
     const fetcher = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
       const index = Number((init?.headers as Record<string, string>)["x-wren-gift-part"]);
-      return partResponse({ part: index === 0 ? first : second, index, all, dossier, root });
+      return partResponse({ part: index === 0 ? first : second, index, all, dossier, root, forgeBundle });
     });
     const verifier = new MirrorEvidenceVerifier({ origin: "https://engine.example", fetcher });
 
@@ -51,7 +54,11 @@ describe("server-owned Mirror pre-seal verifier", () => {
       mirrorDossierSha256: dossier,
       giftManifestSha256: root,
       mirrorPreseal: { exact: "request" },
-    })).resolves.toEqual({ mirrorDossierValid: true, giftManifestValid: true });
+    })).resolves.toEqual({
+      mirrorDossierValid: true,
+      giftManifestValid: true,
+      forgeBundleSha256: forgeBundle,
+    });
     expect(fetcher).toHaveBeenCalledTimes(2);
   });
 
@@ -61,9 +68,10 @@ describe("server-owned Mirror pre-seal verifier", () => {
     const all = new Uint8Array([...first, ...second]);
     const dossier = "a".repeat(64);
     const root = "b".repeat(64);
+    const forgeBundle = "c".repeat(64);
     const fetcher = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
       const index = Number((init?.headers as Record<string, string>)["x-wren-gift-part"]);
-      const response = partResponse({ part: index === 0 ? first : second, index, all, dossier, root });
+      const response = partResponse({ part: index === 0 ? first : second, index, all, dossier, root, forgeBundle });
       if (index === 1) response.headers.set("x-wren-gift-part-sha256", `sha256:${"0".repeat(64)}`);
       return response;
     });
@@ -75,6 +83,10 @@ describe("server-owned Mirror pre-seal verifier", () => {
       mirrorDossierSha256: dossier,
       giftManifestSha256: root,
       mirrorPreseal: { exact: "request" },
-    })).resolves.toEqual({ mirrorDossierValid: false, giftManifestValid: false });
+    })).resolves.toEqual({
+      mirrorDossierValid: false,
+      giftManifestValid: false,
+      forgeBundleSha256: null,
+    });
   });
 });

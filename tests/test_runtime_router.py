@@ -35,13 +35,15 @@ class RuntimeRouterTests(unittest.TestCase):
             urllib.request.urlopen(request, timeout=5)
         return raised.exception.code, json.load(raised.exception)
 
-    def test_routes_forge_and_mirror_to_distinct_bounded_contracts(self) -> None:
+    def test_routes_forge_mirror_and_final_gift_to_distinct_bounded_contracts(self) -> None:
         forge_status, forge = self._invalid_post("/api/forge_runtime")
         mirror_status, mirror = self._invalid_post("/api/mirror_runtime")
+        final_status, final = self._invalid_post("/api/mirror_final")
 
-        self.assertEqual((forge_status, mirror_status), (400, 400))
+        self.assertEqual((forge_status, mirror_status, final_status), (400, 400, 400))
         self.assertEqual(forge["error"], "request must contain only seed and narrative_focus")
         self.assertEqual(mirror["error"], "Mirror gift request fields do not match the handoff contract")
+        self.assertEqual(final["error"], "Final gift request fields do not match the handoff contract")
 
     def test_rejects_unknown_api_paths(self) -> None:
         status, body = self._invalid_post("/api/not-a-runtime")
