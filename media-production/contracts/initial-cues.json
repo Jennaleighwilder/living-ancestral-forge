@@ -79,7 +79,7 @@
         { "cut_id": "end", "frame": 35, "state_id": "PUBLIC_CASE_RECORDED" }
       ],
       "dope_sheet_path": "dope-sheets/public-case-pass.json",
-      "capture": { "method": "photographed_practical", "camera": "locked macro body 02", "exposure": "manual fixed exposure", "lighting": "registered amber practical" },
+      "capture": { "method": "authored_cut_paper", "camera": "locked macro body 02", "exposure": "authored fixed paper palette", "lighting": "registered amber practical" },
       "evidence_mapping": { "evidence_view": "public-case", "evidence_refs": ["event:public.case_passed", "field:expected", "field:actual"] }
     },
     {

@@ -1,0 +1,249 @@
+{
+  "schema": "living_ancestral_forge_authored_source_frames/v1",
+  "cue_id": "public-case-pass",
+  "production_method": "authored_cut_paper",
+  "authorship": "original SVG paper layers and 36 explicit replacement-pose rows rendered locally",
+  "external_pixel_sources": [],
+  "automated_interpolation": false,
+  "dimensions": {
+    "width": 1152,
+    "height": 768
+  },
+  "frame_count": 36,
+  "fps": 12,
+  "renderer": {
+    "path": "scripts/build_public_case_pass_cut_paper_frames.mjs",
+    "sha256": "4e36423e9d9f514200b4920f551cbe05a5346eb7a13c8df106815c1cc4fdf8ec"
+  },
+  "dope_sheet": {
+    "path": "media-production/dope-sheets/public-case-pass.json",
+    "sha256": "0f470feb57ccea147b16c6dfdecc5369007c975c5bd23246d975b60421facbec"
+  },
+  "contact_sheet": {
+    "path": "media/stop-motion/production/public-case-pass/contact-sheet.png",
+    "sha256": "f62798bb00d97b21439e150c0a80a366ac5aabd7e7cc85137a767fe31415b905"
+  },
+  "license": {
+    "asset": "Room III public pass corridor, candidate, two witnesses, comparison register, and one public mark",
+    "holder": "Wren Research project",
+    "terms": "original locally authored project asset; no external pixel sources"
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0000.png",
+      "sha256": "27d453046c7b6cc234d8522d4c1aba5c1f44b73717b90bfeb28b9253bec52c30",
+      "byte_count": 699513
+    },
+    {
+      "frame": 1,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0001.png",
+      "sha256": "27d453046c7b6cc234d8522d4c1aba5c1f44b73717b90bfeb28b9253bec52c30",
+      "byte_count": 699513
+    },
+    {
+      "frame": 2,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0002.png",
+      "sha256": "27d453046c7b6cc234d8522d4c1aba5c1f44b73717b90bfeb28b9253bec52c30",
+      "byte_count": 699513
+    },
+    {
+      "frame": 3,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0003.png",
+      "sha256": "7b2803852b351a7730b18fdded89ab7d44ac11f379f483d3712cdc48fd88ee82",
+      "byte_count": 699547
+    },
+    {
+      "frame": 4,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0004.png",
+      "sha256": "7b2803852b351a7730b18fdded89ab7d44ac11f379f483d3712cdc48fd88ee82",
+      "byte_count": 699547
+    },
+    {
+      "frame": 5,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0005.png",
+      "sha256": "4277e3a54b6b5f5ac90dd58712e0ad68811e9d8a79f3370ef68940d5a447adf4",
+      "byte_count": 699918
+    },
+    {
+      "frame": 6,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0006.png",
+      "sha256": "2a1b03cb7c5cde3d1c91d69b114ac5d5c7afd6fe7510946f0d60cf739a7fac28",
+      "byte_count": 699691
+    },
+    {
+      "frame": 7,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0007.png",
+      "sha256": "2a1b03cb7c5cde3d1c91d69b114ac5d5c7afd6fe7510946f0d60cf739a7fac28",
+      "byte_count": 699691
+    },
+    {
+      "frame": 8,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0008.png",
+      "sha256": "6af3de024f06f8442fa563ec172b43db88e2d700ca38d8b2b400cb816d6f63ec",
+      "byte_count": 700033
+    },
+    {
+      "frame": 9,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0009.png",
+      "sha256": "1c58e5939ac79484cf3405ad442c184e962292d35eb8e915b8118f3a59f1ee0c",
+      "byte_count": 700062
+    },
+    {
+      "frame": 10,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0010.png",
+      "sha256": "1c58e5939ac79484cf3405ad442c184e962292d35eb8e915b8118f3a59f1ee0c",
+      "byte_count": 700062
+    },
+    {
+      "frame": 11,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0011.png",
+      "sha256": "41316b792a18076aff50df4c57900aa1356814c1da727ddb7a6a8cd4d8a05239",
+      "byte_count": 700675
+    },
+    {
+      "frame": 12,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0012.png",
+      "sha256": "f3b5fa18764394a882218aed6b6782b611bbc7a22346d9bfea7bed378e88f99b",
+      "byte_count": 701006
+    },
+    {
+      "frame": 13,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0013.png",
+      "sha256": "f3b5fa18764394a882218aed6b6782b611bbc7a22346d9bfea7bed378e88f99b",
+      "byte_count": 701006
+    },
+    {
+      "frame": 14,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0014.png",
+      "sha256": "3c3da7a46a44ff958b34200af61395cd94afc7ae232eeb1608439fc64ae68a34",
+      "byte_count": 700368
+    },
+    {
+      "frame": 15,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0015.png",
+      "sha256": "da2ea76ea2b3eccc4c8f5cd008fe88866a177f2f0d7dbc131d7305a82da38542",
+      "byte_count": 700701
+    },
+    {
+      "frame": 16,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0016.png",
+      "sha256": "da2ea76ea2b3eccc4c8f5cd008fe88866a177f2f0d7dbc131d7305a82da38542",
+      "byte_count": 700701
+    },
+    {
+      "frame": 17,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0017.png",
+      "sha256": "2e911f2fd2c530ad364676505562690d5215596b5ce851459234fb15e367d863",
+      "byte_count": 702368
+    },
+    {
+      "frame": 18,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0018.png",
+      "sha256": "2ef9745e151d0a05dc2c056183ff5ec17876108d536c2affc19d5991e582891d",
+      "byte_count": 702227
+    },
+    {
+      "frame": 19,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0019.png",
+      "sha256": "2ef9745e151d0a05dc2c056183ff5ec17876108d536c2affc19d5991e582891d",
+      "byte_count": 702227
+    },
+    {
+      "frame": 20,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0020.png",
+      "sha256": "bbb6403161b46599dcc3e122684b323b3daad2388b1310d33fda7188f3b3f4dc",
+      "byte_count": 702548
+    },
+    {
+      "frame": 21,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0021.png",
+      "sha256": "bbb6403161b46599dcc3e122684b323b3daad2388b1310d33fda7188f3b3f4dc",
+      "byte_count": 702548
+    },
+    {
+      "frame": 22,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0022.png",
+      "sha256": "31cbd179f23b8d6a5ddc910db861f1b9367d9badfb7d1d801d19591eb3ba8749",
+      "byte_count": 703021
+    },
+    {
+      "frame": 23,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0023.png",
+      "sha256": "31cbd179f23b8d6a5ddc910db861f1b9367d9badfb7d1d801d19591eb3ba8749",
+      "byte_count": 703021
+    },
+    {
+      "frame": 24,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0024.png",
+      "sha256": "71ace484107723d8b0b23bb5bb0012bdcdb4e61eb7bcd327c1f11d9a6164a93a",
+      "byte_count": 702429
+    },
+    {
+      "frame": 25,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0025.png",
+      "sha256": "71ace484107723d8b0b23bb5bb0012bdcdb4e61eb7bcd327c1f11d9a6164a93a",
+      "byte_count": 702429
+    },
+    {
+      "frame": 26,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0026.png",
+      "sha256": "e0e6dcae3c60d2ed04f77296990cfe784462abf8302052c234a8e7f8ad441fbc",
+      "byte_count": 702737
+    },
+    {
+      "frame": 27,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0027.png",
+      "sha256": "e0e6dcae3c60d2ed04f77296990cfe784462abf8302052c234a8e7f8ad441fbc",
+      "byte_count": 702737
+    },
+    {
+      "frame": 28,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0028.png",
+      "sha256": "c5406ebd16ba4687c2d12c6ad9cbbf9b9dd5268bcd18bee3a529d71c9a1335ee",
+      "byte_count": 702814
+    },
+    {
+      "frame": 29,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0029.png",
+      "sha256": "c5406ebd16ba4687c2d12c6ad9cbbf9b9dd5268bcd18bee3a529d71c9a1335ee",
+      "byte_count": 702814
+    },
+    {
+      "frame": 30,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0030.png",
+      "sha256": "ef4f09f6a88f42d7b3d7dd0f58035245870f1df2a5963a3cb952565a7095742e",
+      "byte_count": 703227
+    },
+    {
+      "frame": 31,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0031.png",
+      "sha256": "ef4f09f6a88f42d7b3d7dd0f58035245870f1df2a5963a3cb952565a7095742e",
+      "byte_count": 703227
+    },
+    {
+      "frame": 32,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0032.png",
+      "sha256": "8e0cd600d3fa4de361296cf994a05e22827c88388879e8b06211b7e151ba9c68",
+      "byte_count": 703646
+    },
+    {
+      "frame": 33,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0033.png",
+      "sha256": "8e0cd600d3fa4de361296cf994a05e22827c88388879e8b06211b7e151ba9c68",
+      "byte_count": 703646
+    },
+    {
+      "frame": 34,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0034.png",
+      "sha256": "152554f40ac02b0f8195ecd8350e939346c421fb8ffac23b3df67f06b37fd66f",
+      "byte_count": 704025
+    },
+    {
+      "frame": 35,
+      "path": "media/stop-motion/production/public-case-pass/frames/frame-0035.png",
+      "sha256": "985f8d55d7df34176b024bb661f40e9c4deeeb172fa0cd9bf7578bae5adf99b3",
+      "byte_count": 704494
+    }
+  ]
+}

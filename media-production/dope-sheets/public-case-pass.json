@@ -1,0 +1,316 @@
+{
+  "schema": "living_ancestral_forge_dope_sheet/v1",
+  "production_status": "ACCEPTED",
+  "contract_id": "public-case-pass-recorded",
+  "cue_id": "public-case-pass",
+  "event_type": "public.case_passed",
+  "actor": "candidate",
+  "frame_count": 36,
+  "fps": 12,
+  "capture": {
+    "method": "authored_cut_paper",
+    "camera": "locked macro body 02",
+    "exposure": "authored fixed paper palette",
+    "lighting": "registered amber practical"
+  },
+  "safe_cuts": [
+    {
+      "cut_id": "beginning",
+      "frame": 0,
+      "state_id": "PUBLIC_CASE_ACTIVE"
+    },
+    {
+      "cut_id": "mark-lit",
+      "frame": 17,
+      "state_id": "PUBLIC_MARK_LIT"
+    },
+    {
+      "cut_id": "end",
+      "frame": 35,
+      "state_id": "PUBLIC_CASE_RECORDED"
+    }
+  ],
+  "source_frame_directory": "media/stop-motion/production/public-case-pass/frames",
+  "references": [
+    {
+      "reference_id": "room-03-public-approach-handoff",
+      "role": "previsual-identity",
+      "path": "web/public/media/public-approach-evidence-v1/still-end.webp",
+      "sha256": "27b22704fccea483a4b3ca8d9b1ca21057dd85012b799d9d8bbc4bf8bf20fa3e",
+      "status": "PREVISUAL_ONLY",
+      "note": "The exact public-approach terminal still registers corridor geometry and candidate scale only; the pass cue is independently authored."
+    }
+  ],
+  "identity_checklist": [
+    "exactly one neutral three-eye candidate remains fixed at the public case rail",
+    "exactly two paper-and-brass witnesses make one restrained mirrored inspection gesture",
+    "expected and actual are abstract countable mechanical shapes with no readable answer text",
+    "exactly one public mark illuminates at frame 17 and remains durable through frame 35",
+    "GOLD, lineage, hidden fixtures, crowns, winners, and generated or interpolated production pixels remain absent"
+  ],
+  "evidence_mapping": {
+    "evidence_view": "public-case",
+    "evidence_refs": [
+      "event:public.case_passed",
+      "field:expected",
+      "field:actual"
+    ]
+  },
+  "frame_actions": [
+    {
+      "frame": 0,
+      "event_phase": "beginning",
+      "state_id": "PUBLIC_CASE_ACTIVE",
+      "pose": "public expected/actual comparison closes at stage 0",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate.",
+      "safe_cut_id": "beginning"
+    },
+    {
+      "frame": 1,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CASE_ACTIVE",
+      "pose": "public expected/actual comparison closes at stage 0",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 2,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CASE_ACTIVE",
+      "pose": "public expected/actual comparison closes at stage 0",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 3,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CASE_ACTIVE",
+      "pose": "public expected/actual comparison closes at stage 1",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 4,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CASE_ACTIVE",
+      "pose": "public expected/actual comparison closes at stage 1",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 5,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CASE_ACTIVE",
+      "pose": "public expected/actual comparison closes at stage 1",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 6,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CASE_ACTIVE",
+      "pose": "public expected/actual comparison closes at stage 2",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 7,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CASE_ACTIVE",
+      "pose": "public expected/actual comparison closes at stage 2",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 8,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CASE_ACTIVE",
+      "pose": "public expected/actual comparison closes at stage 2",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 9,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CASE_ACTIVE",
+      "pose": "public expected/actual comparison closes at stage 3",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 10,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CASE_ACTIVE",
+      "pose": "public expected/actual comparison closes at stage 3",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 11,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CASE_ACTIVE",
+      "pose": "public expected/actual comparison closes at stage 3",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 12,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CASE_ACTIVE",
+      "pose": "public expected/actual comparison closes at stage 4",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 13,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CASE_ACTIVE",
+      "pose": "public expected/actual comparison closes at stage 4",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 14,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CASE_ACTIVE",
+      "pose": "public expected/actual comparison closes at stage 4",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 15,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CASE_ACTIVE",
+      "pose": "public expected/actual comparison closes at stage 5",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 16,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_CASE_ACTIVE",
+      "pose": "public expected/actual comparison closes at stage 5",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 17,
+      "event_phase": "irreversible",
+      "state_id": "PUBLIC_MARK_LIT",
+      "pose": "single public mark remains lit; archive rail stage 0",
+      "action": "Illuminate exactly one public mark only after expected and actual agree.",
+      "safe_cut_id": "mark-lit"
+    },
+    {
+      "frame": 18,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_MARK_LIT",
+      "pose": "single public mark remains lit; archive rail stage 0",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 19,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_MARK_LIT",
+      "pose": "single public mark remains lit; archive rail stage 0",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 20,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_MARK_LIT",
+      "pose": "single public mark remains lit; archive rail stage 0",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 21,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_MARK_LIT",
+      "pose": "single public mark remains lit; archive rail stage 0",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 22,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_MARK_LIT",
+      "pose": "single public mark remains lit; archive rail stage 0",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 23,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_MARK_LIT",
+      "pose": "single public mark remains lit; archive rail stage 0",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 24,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_MARK_LIT",
+      "pose": "single public mark remains lit; archive rail stage 0",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 25,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_MARK_LIT",
+      "pose": "single public mark remains lit; archive rail stage 0",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 26,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_MARK_LIT",
+      "pose": "single public mark remains lit; archive rail stage 1",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 27,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_MARK_LIT",
+      "pose": "single public mark remains lit; archive rail stage 1",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 28,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_MARK_LIT",
+      "pose": "single public mark remains lit; archive rail stage 2",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 29,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_MARK_LIT",
+      "pose": "single public mark remains lit; archive rail stage 2",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 30,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_MARK_LIT",
+      "pose": "single public mark remains lit; archive rail stage 3",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 31,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_MARK_LIT",
+      "pose": "single public mark remains lit; archive rail stage 3",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 32,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_MARK_LIT",
+      "pose": "single public mark remains lit; archive rail stage 4",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 33,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_MARK_LIT",
+      "pose": "single public mark remains lit; archive rail stage 4",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 34,
+      "event_phase": "transition",
+      "state_id": "PUBLIC_MARK_LIT",
+      "pose": "single public mark remains lit; archive rail stage 5",
+      "action": "Replace only the declared comparison, witness, public-mark, or archive-rail layer; never interpolate."
+    },
+    {
+      "frame": 35,
+      "event_phase": "end",
+      "state_id": "PUBLIC_CASE_RECORDED",
+      "pose": "public case recorded; mark durable; result scope remains public only",
+      "action": "Settle the public case in the recorded rail without adding GOLD, lineage, or hidden proof.",
+      "safe_cut_id": "end"
+    }
+  ]
+}

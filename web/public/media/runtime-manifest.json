@@ -94,6 +94,29 @@
       "proof_layers": []
     },
     {
+      "cue_id": "public-case-pass",
+      "event_type": "public.case_passed",
+      "accessible_event_text": "The public expected and actual shapes align, exactly one public mark lights, and the case settles as recorded without claiming GOLD, hidden proof, or lineage.",
+      "loading": "lazy",
+      "variants": [
+        {
+          "path": "media/public-case-pass-evidence-v1/atlas.webp",
+          "codec": "webp-atlas",
+          "columns": 5,
+          "rows": 8,
+          "frame_width": 948,
+          "frame_height": 632
+        }
+      ],
+      "poster": "media/public-case-pass-evidence-v1/poster.webp",
+      "reduced_stills": [
+        "media/public-case-pass-evidence-v1/still-beginning.webp",
+        "media/public-case-pass-evidence-v1/still-mark-lit.webp",
+        "media/public-case-pass-evidence-v1/still-end.webp"
+      ],
+      "proof_layers": []
+    },
+    {
       "cue_id": "chamber-restored",
       "event_type": "rollback.restored",
       "accessible_event_text": "Four custodians return six displaced fragments, lock the restored chamber, and close the equality seal only when the recorded before and after hashes match.",
