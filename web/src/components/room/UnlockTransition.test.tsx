@@ -89,8 +89,10 @@ describe("Room I hero film", () => {
         }],
         hero_film: {
           path: "media/cabinet-wakes/hero-awakening.mp4",
+          sha256: "a".repeat(64),
           codec: "h264",
           poster: "media/cabinet-wakes/hero-awakening-poster.webp",
+          poster_sha256: "b".repeat(64),
           presentation_only: true,
           evidence_authority: false,
         },

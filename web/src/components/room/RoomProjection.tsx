@@ -4,72 +4,31 @@ import { type ReactNode, useMemo } from "react";
 
 import type { DomainEventV1 } from "../../lib/schemas/forge";
 import type { VerifiedRunState } from "../../lib/run-store/reducer";
+import type { MediaBus } from "../../lib/audio/media-bus";
+import { terminalCueEventForShell } from "../../lib/media/cue-registry";
 import {
   selectCandidatePresentation,
-  selectShellObligations,
 } from "../../lib/run-store/selectors";
+import { eventIdsByMurderRoom } from "../../lib/murder/room-events";
 import { projectVerifiedEvent } from "../../lib/world/project-event";
 import { createWorldProjection } from "../../lib/world/world-state";
 import { WorldStage } from "../world/WorldStage";
-import { ROOMS } from "./room-contracts";
+import { MurderCabinet } from "../murder/MurderCabinet";
+import type { MirrorPresealEvidence } from "../mirror/MirrorGiftForge";
 
 function payload(event: DomainEventV1): Record<string, unknown> {
   return event.payload as Record<string, unknown>;
 }
 
-function NestedRoomStack({ index, obligations, onInspectShell }: Readonly<{
-  index: number;
-  obligations: readonly boolean[];
-  onInspectShell?: (shell: number) => void;
-}>) {
-  const room = ROOMS[index];
-  if (!room) return <div className="artifact-heart" aria-label="Portable artifact heart"><span>✤</span></div>;
-  const open = obligations[index];
-  return (
-    <ol className="nested-room-stack" aria-label={index === 0 ? "Seven proof shells" : undefined}>
-      <li data-room-depth={index + 1}>
-        <article
-          aria-label={`Proof shell ${room.numeral}: ${room.name}. ${room.question}`}
-          data-research-verb={room.verb}
-          data-mechanism={room.mechanism}
-          data-open={open}
-          className="proof-shell"
-        >
-          <div className="room-number-plate">
-            <span className="shell-numeral">{room.numeral}</span>
-            <i aria-hidden="true" />
-          </div>
-          <div className="room-copy">
-            <p className="shell-verb">{room.verb}</p>
-            <h3>{room.name}</h3>
-            <span className="visually-hidden">{room.question} {room.action}</span>
-          </div>
-          <span className="room-sigil" aria-hidden="true">{room.sigil}</span>
-          <div className="room-gear" aria-hidden="true"><span /><span /><span /></div>
-          <strong className="shell-state">{open ? "OPEN" : "WITHHELD"}</strong>
-          {open && onInspectShell ? (
-            <button
-              type="button"
-              aria-label={`Open ${room.name} bench`}
-              onClick={() => onInspectShell(room.number)}
-            >
-              Turn key
-            </button>
-          ) : <span className="withheld-key">awaiting its event</span>}
-        </article>
-        <NestedRoomStack index={index + 1} obligations={obligations} onInspectShell={onInspectShell} />
-      </li>
-    </ol>
-  );
-}
-
-export function RoomProjection({ state, controls, onInspectEvent, onInspectShell }: Readonly<{
+export function RoomProjection({ state, controls, onInspectEvent, onInspectShell, browserSession, mediaBus, mirrorPreseal }: Readonly<{
   state: VerifiedRunState;
   controls?: ReactNode;
   onInspectEvent?: (eventId: string, childId: string) => void;
   onInspectShell?: (shell: number) => void;
+  browserSession?: string | null;
+  mediaBus?: MediaBus;
+  mirrorPreseal?: MirrorPresealEvidence | null;
 }>) {
-  const obligations = selectShellObligations(state);
   const world = useMemo(
     () => state.events.reduce(projectVerifiedEvent, createWorldProjection({
       runId: state.runId,
@@ -85,6 +44,15 @@ export function RoomProjection({ state, controls, onInspectEvent, onInspectShell
   const terminalChildren = children
     .map((childId) => ({ childId, presentation: selectCandidatePresentation(state, childId) }))
     .filter(({ presentation }) => presentation.status !== "CANDIDATE");
+  const sensoryEventsByRoom = Object.fromEntries(Array.from({ length: 6 }, (_, index) => {
+    const room = index + 1;
+    const terminal = terminalCueEventForShell(state.events, room);
+    return terminal?.cue ? [room, {
+      event_id: terminal.event.event_id,
+      event_type: terminal.event.event_type,
+      cue_id: terminal.cue.cue_id,
+    }] : [];
+  }).filter((entry) => entry.length === 2));
 
   return (
     <div className="room-projection">
@@ -122,27 +90,21 @@ export function RoomProjection({ state, controls, onInspectEvent, onInspectShell
           if (creature) onInspectEvent(creature.lastEventId, childId);
         } : undefined}
       />
-      <section
-        className="music-box-cabinet"
-        aria-label="Nested music-box treehouse cabinet"
-        data-verified-roots={world.threadkeeper.connections.length}
-      >
-        <div className="treehouse-canopy" aria-hidden="true"><i /><i /><i /><i /><i /></div>
-        <header>
-          <div>
-            <p className="eyebrow">THE ROOT-GROWN INSTRUMENT</p>
-            <h3>A house inside a box inside a tree.</h3>
-          </div>
-          <p>Turn an earned key. Each smaller chamber carries every verified room around it.</p>
-        </header>
-        <div className="treehouse-trunk">
-          <NestedRoomStack index={0} obligations={obligations} onInspectShell={onInspectShell} />
-        </div>
-        <svg className="cabinet-root-system" viewBox="0 0 1000 160" role="img" aria-label={`${world.threadkeeper.connections.length} verified lineage roots under the cabinet`}>
-          <path d="M500 4C470 42 388 43 330 88S197 98 84 150M500 4c25 37 110 42 172 85s142 50 247 61M495 18c-32 51-20 87-2 135M440 54c-74 26-113 60-151 99M558 54c73 26 110 61 150 99" />
-          <circle cx="500" cy="10" r="7" />
-        </svg>
-      </section>
+      {state.lifecycle === "SEALED" ? (
+        <MurderCabinet
+          runId={state.runId}
+          browserSession={browserSession ?? null}
+          verifiedEventIdsByRoom={eventIdsByMurderRoom(state.events)}
+          sensoryEventsByRoom={sensoryEventsByRoom}
+          mediaBus={mediaBus}
+          mirrorPreseal={mirrorPreseal}
+          onInspectShell={onInspectShell}
+        />
+      ) : (
+        <section className="murder-cabinet murder-awaiting" aria-label="Murder Lock Russian-doll cabinet">
+          <p>The Murder cabinet is absent until the Forge run seals.</p>
+        </section>
+      )}
       {terminalChildren.length ? (
         <section className="candidate-ledger" aria-label="Candidate outcome marks">
           <h3>Marks the room must remember</h3>

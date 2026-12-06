@@ -154,6 +154,8 @@ export function UnlockTransition({
             aria-label={`AI-assisted presentation film ${cue.cue_id}`}
             data-presentation-only="true"
             data-evidence-authority="false"
+            data-video-sha256={atlas.heroFilm.sha256}
+            data-poster-sha256={atlas.heroFilm.posterSha256}
           >
             <video
               aria-label={`Room ${room.numeral} AI-assisted hero film`}

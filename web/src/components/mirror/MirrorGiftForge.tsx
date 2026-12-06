@@ -33,6 +33,26 @@ interface GiftAssemblyContract {
   readonly totalBytes: number;
 }
 
+export interface MirrorPresealEvidence {
+  readonly request: {
+    readonly seed: number;
+    readonly narrative_focus: FeedRequestV1["narrative_focus"];
+    readonly run_id: string;
+    readonly observations: readonly unknown[];
+    readonly reflection_batch: MirrorReflectionBatchView;
+    readonly human_subject_token: string;
+    readonly consent: {
+      readonly displayed_before_capture: boolean;
+      readonly verbatim_export_authorized: boolean;
+      readonly derived_export_authorized: boolean;
+      readonly ai_handoff_authorized: boolean;
+    };
+  };
+  readonly mirrorDossierSha256: string;
+  readonly giftManifestSha256: string;
+  readonly archiveSha256: string;
+}
+
 interface VerifiedGiftPart {
   readonly contract: GiftAssemblyContract;
   readonly bytes: Uint8Array;
@@ -190,12 +210,14 @@ export function MirrorGiftForge({
   request,
   answers,
   captureAuthorized,
+  onPresealReady,
 }: Readonly<{
   runId: string;
   eventChainHead: string;
   request: FeedRequestV1;
   answers: MirrorSessionAnswers;
   captureAuthorized: boolean;
+  onPresealReady?: (evidence: MirrorPresealEvidence) => void;
 }>) {
   const observations = useMemo(() => ROOMS.map((room) => answers[room.number]), [answers]);
   const complete = observations.every(Boolean);
@@ -238,7 +260,7 @@ export function MirrorGiftForge({
     setStatus("SEALING");
     setError(null);
     try {
-      const body = JSON.stringify({
+      const presealRequest: MirrorPresealEvidence["request"] = {
         seed: request.seed,
         narrative_focus: request.narrative_focus,
         run_id: runId,
@@ -251,7 +273,8 @@ export function MirrorGiftForge({
           derived_export_authorized: derivedAuthorized,
           ai_handoff_authorized: handoffAuthorized,
         },
-      });
+      };
+      const body = JSON.stringify(presealRequest);
       const requestPart = (index: number) => fetch("/api/mirror_runtime", {
         method: "POST",
         headers: {
@@ -271,6 +294,12 @@ export function MirrorGiftForge({
       if (await sha256Receipt(giftBytes) !== first.contract.digest) {
         throw new TypeError("Reassembled Mirror gift failed its final SHA-256 receipt");
       }
+      onPresealReady?.({
+        request: presealRequest,
+        mirrorDossierSha256: first.contract.dossierDigest.slice("sha256:".length),
+        giftManifestSha256: first.contract.root.slice("sha256:".length),
+        archiveSha256: first.contract.digest.slice("sha256:".length),
+      });
       const blob = new Blob([ownedArrayBuffer(giftBytes)], { type: GIFT_ARCHIVE_TYPE });
       const next = {
         href: URL.createObjectURL(blob),

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://living-ancestral-forge.invalid/schemas/murder-kernel-build-manifest-v1.json",
+  "title": "Murder Kernel Build Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "source_date_epoch",
+    "source_sha256",
+    "rules_sha256",
+    "container_image",
+    "rustc",
+    "cargo",
+    "target",
+    "wasm_sha256",
+    "native_vector_sha256",
+    "reproducible_builds"
+  ],
+  "properties": {
+    "schema": { "const": "murder.kernel-build/v1" },
+    "source_date_epoch": { "type": "integer", "minimum": 0 },
+    "source_sha256": { "$ref": "#/$defs/hash" },
+    "rules_sha256": { "$ref": "#/$defs/hash" },
+    "container_image": { "type": "string", "minLength": 1 },
+    "rustc": { "type": "string", "minLength": 1 },
+    "cargo": { "type": "string", "minLength": 1 },
+    "target": { "const": "wasm32-unknown-unknown" },
+    "wasm_sha256": { "$ref": "#/$defs/hash" },
+    "native_vector_sha256": { "$ref": "#/$defs/hash" },
+    "reproducible_builds": { "const": 2 }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

@@ -17,6 +17,7 @@ import {
 import { selectPresentationState, selectSelectedEvent } from "../lib/run-store/selectors";
 import { EvidenceProjection } from "./evidence/EvidenceProjection";
 import { ExperimentsProjection } from "./experiments/ExperimentsProjection";
+import type { MirrorPresealEvidence } from "./mirror/MirrorGiftForge";
 import { FieldBookTabs } from "./navigation/FieldBookTabs";
 import { RoomProjection } from "./room/RoomProjection";
 import { UnlockTransition } from "./room/UnlockTransition";
@@ -34,14 +35,20 @@ function projection(input: {
   onCounterfactual?: CounterfactualLauncher;
   onOpenShell: (shell: number) => void;
   roomControls?: ReactNode;
+  browserSession?: string | null;
+  mediaBus?: MediaBus;
+  mirrorPreseal?: MirrorPresealEvidence | null;
 }): ReactNode {
-  const { tab, state, evidence, onStateChange, onCounterfactual, onOpenShell, roomControls } = input;
+  const { tab, state, evidence, onStateChange, onCounterfactual, onOpenShell, roomControls, browserSession, mediaBus, mirrorPreseal } = input;
   const onNavigate = (next: FieldBookTab) => onStateChange(changeTab(state, next));
   if (tab === "Room") {
     return (
       <RoomProjection
         state={state}
         controls={roomControls}
+        browserSession={browserSession}
+        mediaBus={mediaBus}
+        mirrorPreseal={mirrorPreseal}
         onInspectShell={onOpenShell}
         onInspectEvent={(eventId, creatureId) => {
           const selected = resolveRequestedSelection(state, { eventId, creatureId });
@@ -75,10 +82,12 @@ export function FieldBook({
   mediaBus,
   mirrorConsent = false,
   mirrorAnswers = {},
+  mirrorPreseal = null,
   onMirrorAuthorize,
   onMirrorAnswer,
   onRoomOpened,
   roomControls,
+  browserSession = null,
 }: Readonly<{
   state: VerifiedRunState;
   evidence: EvidenceCorpus;
@@ -88,10 +97,12 @@ export function FieldBook({
   mediaBus?: MediaBus;
   mirrorConsent?: boolean;
   mirrorAnswers?: MirrorSessionAnswers;
+  mirrorPreseal?: MirrorPresealEvidence | null;
   onMirrorAuthorize?: () => void;
   onMirrorAnswer?: (answer: MirrorSessionAnswer) => void;
   onRoomOpened?: (event: DomainEventV1, presentationTime: number) => void;
   roomControls?: ReactNode;
+  browserSession?: string | null;
 }>) {
   const [unlock, setUnlock] = useState<(NonNullable<ReturnType<typeof terminalCueEventForShell>> & {
     readonly shell: RoomNumber;
@@ -157,7 +168,7 @@ export function FieldBook({
         className="field-panel"
       >
         <ErrorBoundary key={`${tab}-${selectedEvent?.event_id ?? "empty"}`} rawEvidence={selectedEvent}>
-          {projection({ tab, state, evidence, onStateChange, onCounterfactual, onOpenShell: openShell, roomControls })}
+          {projection({ tab, state, evidence, onStateChange, onCounterfactual, onOpenShell: openShell, roomControls, browserSession, mediaBus, mirrorPreseal })}
         </ErrorBoundary>
       </section>
       {unlock ? (

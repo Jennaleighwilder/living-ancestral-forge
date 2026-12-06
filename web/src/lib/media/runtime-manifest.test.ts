@@ -29,8 +29,10 @@ describe("runtime authored-media manifest", () => {
         }],
         hero_film: {
           path: "media/portable-gift-assembly/awakening.mp4",
+          sha256: "a".repeat(64),
           codec: "h264",
           poster: "media/portable-gift-assembly/awakening-poster.webp",
+          poster_sha256: "b".repeat(64),
           presentation_only: true,
           evidence_authority: false,
         },
@@ -62,6 +64,8 @@ describe("runtime authored-media manifest", () => {
       heroFilm: {
         src: "/media/portable-gift-assembly/awakening.mp4",
         posterSrc: "/media/portable-gift-assembly/awakening-poster.webp",
+        sha256: "a".repeat(64),
+        posterSha256: "b".repeat(64),
       },
       proofLayerSrcs: ["manifest", "receipt_event_chain", "source_closure", "cue_closure", "replay"].map((proof) => ({
         proof,
@@ -99,8 +103,10 @@ describe("runtime authored-media manifest", () => {
         ...base.assets[0],
         hero_film: {
           path: "media/cue/awakening.mp4",
+          sha256: "a".repeat(64),
           codec: "h264",
           poster: "media/cue/awakening.webp",
+          poster_sha256: "b".repeat(64),
           presentation_only: true,
           evidence_authority: true,
         },

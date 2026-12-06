@@ -650,6 +650,175 @@ summary { min-height: 2.75rem; color: var(--gold); cursor: pointer; }
 .mirror-gift-download { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem; margin-top: 1rem; }
 .mirror-gift-download code { overflow-wrap: anywhere; color: #d9cba9; }
 
+/* The Murder cabinet is a signed mechanism, not a navigation list. */
+.murder-cabinet {
+  --murder-wood: #21170f;
+  --murder-brass: #e4bd66;
+  --murder-ember: #ff914d;
+  position: relative;
+  isolation: isolate;
+  margin-top: clamp(2rem, 7vw, 6rem);
+  padding: clamp(1rem, 3.5vw, 3.2rem);
+  overflow: hidden;
+  border: 1px solid rgba(228, 189, 102, 0.48);
+  border-radius: 1.6rem 1.6rem 0.45rem 0.45rem;
+  background:
+    radial-gradient(circle at 50% 118%, rgba(255, 145, 77, 0.19), transparent 34%),
+    radial-gradient(circle at 8% 4%, rgba(140, 231, 193, 0.11), transparent 24rem),
+    linear-gradient(110deg, rgba(255,255,255,0.025), transparent 17% 82%, rgba(255,255,255,0.018)),
+    repeating-linear-gradient(96deg, #15100c 0 2.5rem, #1a120d 2.55rem 5.4rem, #0e0b09 5.45rem 8rem);
+  box-shadow:
+    inset 0 0 0 0.55rem rgba(64, 43, 26, 0.44),
+    inset 0 0 7rem #000,
+    0 2.4rem 8rem rgba(0,0,0,0.54);
+}
+.murder-cabinet::before,
+.murder-cabinet::after { position: absolute; z-index: -1; content: ""; pointer-events: none; }
+.murder-cabinet::before {
+  inset: 0.65rem;
+  border: 1px solid rgba(228, 189, 102, 0.17);
+  border-radius: 1.15rem 1.15rem 0.3rem 0.3rem;
+  box-shadow: inset 0 0 0 0.35rem rgba(0,0,0,0.26);
+}
+.murder-cabinet::after {
+  left: 50%; bottom: -17rem; width: 38rem; aspect-ratio: 1;
+  border: 1px solid rgba(228, 189, 102, 0.16); border-radius: 50%;
+  box-shadow: inset 0 0 0 3rem rgba(228, 189, 102, 0.015), inset 0 0 0 7rem rgba(140, 231, 193, 0.012);
+  transform: translateX(-50%);
+}
+.murder-awaiting { display: grid; min-height: 14rem; place-items: center; color: #bba985; text-align: center; }
+.murder-cabinet-heading {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.55fr);
+  gap: 1rem 3rem; align-items: end; margin-bottom: clamp(1.4rem, 4vw, 3rem);
+}
+.murder-cabinet-heading p,
+.murder-room > header > p,
+.murder-admitted-shell > header p,
+.lockjaw-recovery > header p,
+.murder-conductor > p:first-of-type {
+  margin: 0 0 0.55rem; color: var(--murder-brass); font-size: 0.67rem; font-weight: 800;
+  letter-spacing: 0.21em; text-transform: uppercase;
+}
+.murder-cabinet-heading h2,
+.murder-room h3,
+.murder-admitted-shell h3,
+.lockjaw-recovery h3,
+.murder-conductor h3 {
+  margin: 0; color: #f7e9ca; font-family: Iowan Old Style, Baskerville, ui-serif, serif;
+  font-weight: 500; letter-spacing: -0.035em;
+}
+.murder-cabinet-heading h2 { max-width: 11ch; font-size: clamp(2.3rem, 5vw, 5rem); line-height: 0.88; }
+.murder-cabinet-heading dl { margin: 0; padding: 1rem; border: 1px solid rgba(228, 189, 102, 0.2); background: rgba(2, 3, 3, 0.48); }
+.murder-cabinet-heading dl > div { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 0.5rem; padding: 0.4rem 0; }
+.murder-cabinet-heading dt { color: #a69678; font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.murder-cabinet-heading dd { min-width: 0; margin: 0; color: #d7c7a6; font-size: 0.7rem; }
+.murder-cabinet-heading code { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.murder-nesting-well { width: min(78rem, 100%); margin: 0 auto; }
+.murder-admitted-shell {
+  position: relative; padding: clamp(0.75rem, 2.1vw, 1.45rem); border: 1px solid rgba(228, 189, 102, 0.3);
+  border-radius: 1.2rem 1.2rem 0.35rem 0.35rem;
+  background: linear-gradient(135deg, rgba(82, 53, 27, 0.72), rgba(9, 10, 9, 0.93) 42%, rgba(28, 52, 40, 0.7));
+  box-shadow: inset 0 0 3.2rem rgba(0,0,0,0.66), 0 1.2rem 3rem rgba(0,0,0,0.28);
+}
+.murder-admitted-shell + .murder-admitted-shell { margin-top: 0.5rem; }
+.murder-admitted-shell > header { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 1rem; align-items: center; }
+.murder-admitted-shell > header > span { display: grid; width: 3.25rem; aspect-ratio: 1; place-items: center; border: 1px solid var(--murder-brass); border-radius: 50%; color: var(--murder-brass); font-family: ui-serif, serif; }
+.murder-admitted-shell h3 { font-size: clamp(1.3rem, 2.3vw, 2rem); }
+.murder-admitted-shell > header button { padding: 0.6rem 0.8rem; border-color: rgba(228, 189, 102, 0.35); color: var(--murder-brass); }
+.murder-smaller-door { margin: 1rem clamp(0.1rem, 2.4vw, 2.4rem) 0; padding-top: 1rem; border-top: 1px solid rgba(228, 189, 102, 0.16); }
+.murder-sensory-stage { display: grid; gap: 0.75rem; margin: 1rem 0 0; padding: 0.75rem; border: 1px solid rgba(140,231,193,0.26); background: rgba(0,0,0,0.38); }
+.murder-sensory-stage video { display: block; width: 100%; max-height: 32rem; object-fit: contain; background: #030503; }
+.murder-sensory-audio { display: grid; gap: 0.35rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.murder-sensory-audio audio { width: 100%; height: 2.25rem; }
+.murder-sensory-stage p { margin: 0; color: #b9cfc3; font-size: 0.72rem; overflow-wrap: anywhere; }
+.murder-sensory-stage code { color: var(--murder-brass); font-size: 0.64rem; overflow-wrap: anywhere; }
+.murder-sensory-stage.missing { border-color: rgba(228,189,102,0.25); }
+.murder-room {
+  position: relative; padding: clamp(1rem, 3vw, 2.5rem); overflow: hidden;
+  border: 1px solid rgba(228, 189, 102, 0.42); border-radius: 1rem 1rem 0.25rem 0.25rem;
+  background:
+    radial-gradient(circle at 83% 8%, rgba(255, 145, 77, 0.12), transparent 14rem),
+    linear-gradient(145deg, rgba(5, 14, 12, 0.95), rgba(17, 12, 9, 0.98));
+}
+.murder-room > header { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0.45rem 2rem; padding-bottom: 1.3rem; border-bottom: 1px solid rgba(228, 189, 102, 0.18); }
+.murder-room > header > p { grid-column: 1 / -1; }
+.murder-room h3 { font-size: clamp(2.2rem, 5vw, 4.8rem); line-height: 0.88; }
+.murder-room > header > span { grid-row: 2; grid-column: 2; align-self: center; color: var(--verdigris); font-size: clamp(2rem, 5vw, 4.5rem); text-shadow: 0 0 2rem rgba(140,231,193,0.42); }
+.murder-room blockquote { grid-column: 1 / -1; margin: 0.9rem 0 0; color: #cdbf9f; font-family: ui-serif, serif; font-size: clamp(1rem, 2vw, 1.35rem); }
+.murder-sentence { display: grid; gap: 0.55rem; margin: 1.4rem 0; color: var(--verdigris); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+.murder-sentence textarea { width: 100%; resize: vertical; padding: 0.9rem 1rem; border: 1px solid rgba(140,231,193,0.25); border-radius: 0.2rem; color: #efe6d2; background: rgba(0,0,0,0.44); font-family: ui-monospace, monospace; font-size: 0.82rem; line-height: 1.5; text-transform: none; }
+.murder-wind, .murder-submit { min-height: 3rem; padding: 0.7rem 1rem; border-color: rgba(228,189,102,0.48); color: #f0cb7b; background: linear-gradient(90deg, rgba(228,189,102,0.1), rgba(140,231,193,0.06)); }
+.murder-tumbler-bank { display: grid; gap: 0.55rem; margin: 1.4rem 0; }
+.murder-tumbler { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 0.75rem 1rem; align-items: center; padding: 0.75rem; border: 1px solid rgba(228,189,102,0.14); background: rgba(0,0,0,0.3); }
+.murder-tumbler[data-aligned="true"] { border-color: rgba(140,231,193,0.45); box-shadow: inset 0 0 2rem rgba(140,231,193,0.04); }
+.murder-tumbler > button { position: relative; display: grid; width: clamp(3.8rem, 8vw, 5.4rem); aspect-ratio: 1; place-items: center; border: 1px solid rgba(228,189,102,0.46); border-radius: 50%; color: var(--murder-brass); background: radial-gradient(circle, #24170e, #070806 72%); box-shadow: inset 0 0 0 0.45rem rgba(228,189,102,0.035); }
+.murder-tumbler > button i { position: absolute; top: -0.35rem; width: 0.4rem; height: 0.7rem; background: var(--murder-ember); box-shadow: 0 0 0.9rem var(--murder-ember); transform: rotate(var(--scramble-turn, 0deg)); transform-origin: 50% calc(clamp(3.8rem, 8vw, 5.4rem) / 2 + 0.35rem); transition: transform 360ms cubic-bezier(.2,.8,.2,1); }
+.murder-tumbler[data-aligned="true"] > button i { transform: rotate(calc(var(--scramble-turn, 0deg) + 180deg)); background: var(--verdigris); box-shadow: 0 0 0.9rem var(--verdigris); }
+.murder-tumbler strong { color: #ead4a6; font-size: 0.7rem; letter-spacing: 0.12em; }
+.murder-tumbler p { margin: 0.25rem 0; color: #a99e88; font-size: 0.72rem; }
+.murder-tumbler output { display: block; max-height: 4.5rem; padding: 0.45rem 0.55rem; overflow: auto; color: #d9eee4; background: rgba(6,10,9,0.76); font-family: ui-monospace, monospace; font-size: 0.68rem; line-height: 1.4; overflow-wrap: anywhere; }
+.murder-outcome, .murder-recovery-notice { padding: 0.75rem 1rem; border: 1px solid currentColor; letter-spacing: 0.18em; text-align: center; }
+.outcome-admitted { color: var(--verdigris); }
+.outcome-scar, .outcome-lockjaw { color: var(--danger); }
+.murder-error { margin: 1rem 0 0; color: #ffabb6; }
+.murder-recovery-notice { color: var(--murder-brass); }
+.lockjaw-recovery, .murder-conductor { padding: clamp(1.2rem, 4vw, 3.5rem); border: 1px solid rgba(255,141,156,0.43); background: radial-gradient(circle, rgba(255,141,156,0.08), transparent 56%), #090708; text-align: center; }
+.lockjaw-recovery > header { display: flex; justify-content: center; gap: 1rem; align-items: center; }
+.lockjaw-recovery > header > span { color: var(--danger); font-size: 4rem; }
+.lockjaw-recovery h3, .murder-conductor h3 { font-size: clamp(2.5rem, 7vw, 6rem); }
+.lockjaw-recovery > p, .murder-conductor > p { max-width: 47rem; margin: 1rem auto; color: #b9ac98; line-height: 1.6; }
+.recovery-keys { display: flex; justify-content: center; gap: 0.8rem; margin: 1.5rem 0; }
+.recovery-keys button { width: 4.5rem; aspect-ratio: 0.72; border-color: rgba(228,189,102,0.5); color: var(--murder-brass); font-family: ui-serif, serif; font-size: 1.5rem; background: linear-gradient(#241b11, #090a08); }
+.lockjaw-recovery output { display: block; min-height: 1.5rem; margin-bottom: 1rem; color: var(--verdigris); letter-spacing: 0.18em; }
+.lockjaw-recovery > button, .murder-conductor > button { min-height: 3rem; padding: 0.7rem 1rem; color: var(--murder-brass); }
+.murder-conductor { border-color: rgba(228,189,102,0.43); }
+.conductor-orbit { position: relative; display: grid; width: clamp(9rem, 22vw, 15rem); aspect-ratio: 1; margin: 0 auto 1rem; place-items: center; border: 1px solid rgba(228,189,102,0.32); border-radius: 50%; }
+.conductor-orbit i { position: absolute; inset: 14%; border: 1px solid rgba(140,231,193,0.24); border-radius: 50%; transform: rotate(33deg); }
+.conductor-orbit i:nth-child(2) { inset: 28%; border-color: rgba(165,140,255,0.32); transform: rotate(-33deg); }
+.conductor-orbit span { color: var(--murder-brass); font-family: ui-serif, serif; font-size: clamp(2.3rem, 6vw, 4.2rem); }
+.murder-artifact-heart {
+  display: grid;
+  min-height: 22rem;
+  place-items: center;
+  align-content: center;
+  gap: 0.9rem;
+  padding: clamp(1.4rem, 5vw, 4rem);
+  border: 1px solid rgba(228,189,102,0.33);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(228,189,102,0.12), transparent 13rem),
+    linear-gradient(145deg, rgba(7,12,10,0.93), rgba(12,8,7,0.98));
+  color: var(--murder-brass);
+  text-align: center;
+}
+.murder-artifact-heart > span {
+  font-size: clamp(4rem, 11vw, 8rem);
+  line-height: 0.8;
+  text-shadow: 0 0 2.8rem rgba(228,189,102,0.42);
+}
+.murder-artifact-heart > strong {
+  color: #f7e9ca;
+  font-family: Iowan Old Style, Baskerville, ui-serif, serif;
+  font-size: clamp(2.4rem, 7vw, 5.8rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.murder-artifact-heart > small { max-width: 48rem; color: #b9ac98; font-size: 0.78rem; line-height: 1.6; }
+.murder-artifact-heart > button,
+.murder-artifact-heart > a {
+  width: fit-content;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(228,189,102,0.6);
+  color: #160f08;
+  background: linear-gradient(120deg, #e4bd66, #8ce7c1);
+  font: inherit;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+.murder-artifact-heart > button:disabled { opacity: 0.45; cursor: not-allowed; }
+.murder-artifact-heart code { overflow-wrap: anywhere; color: #d9cba9; font-size: 0.66rem; }
+
 @media (max-width: 800px) {
   .feed-cabinet, .walkthrough-handoff { grid-template-columns: 1fr; }
   .feed-cabinet form { grid-template-columns: 1fr; }
@@ -685,6 +854,13 @@ summary { min-height: 2.75rem; color: var(--gold); cursor: pointer; }
   .threshold-track i { width: 1px; height: 2rem; }
   .restore-balance-stage { grid-template-columns: 1fr; }
   .balance-beam, .restore-balance-stage > strong { grid-column: 1; }
+  .murder-cabinet-heading { grid-template-columns: 1fr; }
+  .murder-admitted-shell > header { grid-template-columns: auto minmax(0,1fr); }
+  .murder-admitted-shell > header button { grid-column: 2; justify-self: start; }
+  .murder-smaller-door { margin-inline: 0.15rem; }
+  .murder-room > header { grid-template-columns: 1fr; }
+  .murder-room > header > span { grid-row: auto; grid-column: 1; }
+  .murder-tumbler { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

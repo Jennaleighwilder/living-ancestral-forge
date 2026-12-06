@@ -21,8 +21,10 @@
       ],
       "hero_film": {
         "path": "media/cabinet-wakes/hero-awakening-three-eye-v1.mp4",
+        "sha256": "267b0df95e4a76ae7763c350d29dbc89a244411cdae224c0892fb77304733d64",
         "codec": "h264",
         "poster": "media/cabinet-wakes/hero-awakening-three-eye-poster-v1.webp",
+        "poster_sha256": "da55e47714c28a3470ddab6a1d036bd90e00c83846b96789e18c6cb098c09a19",
         "receipt": "media-production/presentation-receipts/cabinet-wakes-hero-film-v1.json",
         "presentation_only": true,
         "evidence_authority": false
@@ -52,8 +54,10 @@
       ],
       "hero_film": {
         "path": "media/twin-inspection/hero-twin-inspection-v1.mp4",
+        "sha256": "b8e8f111a03844462a065c4f172917aa8ffaa360a305ac11b9669707edb65167",
         "codec": "h264",
         "poster": "media/twin-inspection/hero-twin-inspection-poster-v1.webp",
+        "poster_sha256": "e898a756d2a8261294ded62e83cc7501a3f5a22ceb0323cc3d38009d3ea7e44e",
         "receipt": "media-production/presentation-receipts/twin-inspection-hero-film-v1.json",
         "presentation_only": true,
         "evidence_authority": false

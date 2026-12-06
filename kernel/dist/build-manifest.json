@@ -1,0 +1,13 @@
+{
+  "schema": "murder.kernel-build/v1",
+  "source_date_epoch": 1764950400,
+  "source_sha256": "d6f47f132efd473f52da30ebc9dd398b0b267ec77f92390d72c2b2f1331dcd40",
+  "rules_sha256": "7160f11b70fddafee1e9b1d1841dae7ddbc436f4574cc10ec066bcc557e3b3f2",
+  "container_image": "rust@sha256:a45bf1f5d9af0a23b26703b3500d70af1abff7f984a7abef5a104b42c02a292b",
+  "rustc": "rustc 1.83.0 (90b35a623 2024-11-26)",
+  "cargo": "cargo 1.83.0 (5ffbef321 2024-10-29)",
+  "target": "wasm32-unknown-unknown",
+  "wasm_sha256": "3d1aa89a83e782a66bd03f838636d952de079386b22de198d270075c0839d36f",
+  "native_vector_sha256": "b308acbda860a9cd2f9bc0ef4dabb0b637660c95ee53744cd2126bdbef16339d",
+  "reproducible_builds": 2
+}

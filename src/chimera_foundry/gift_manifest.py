@@ -58,6 +58,19 @@ _ROLES = frozenset(
         "mirror-dossier",
         "mirror-observation-ledger",
         "mirror-reflection",
+        "murder-capsule-manifest",
+        "murder-kernel",
+        "murder-kernel-manifest",
+        "murder-rules",
+        "murder-rules-provenance",
+        "murder-transcript",
+        "murder-room-receipt",
+        "murder-conductor-receipt",
+        "murder-render-receipt",
+        "murder-verification-key",
+        "murder-verifier",
+        "murder-descendant-receipt",
+        "murder-descendant-evidence",
     }
 )
 _MAX_SAFE_INTEGER = 9_007_199_254_740_991
@@ -444,6 +457,23 @@ def verify_gift(root: Path) -> GiftVerification:
             _require(observed == item.sha256, f"gift file digest mismatch: {item.path}")
             _require(observed not in observed_digests, f"gift repeats content identity: {item.path}")
             observed_digests.add(observed)
+        murder_manifest = directory / "murder" / "capsule-manifest.json"
+        if murder_manifest.exists():
+            _require((directory / "forge" / "verified-bundle.zip").is_file(), "Murder gift has no original Forge bundle")
+            from .murder_capsule import verify_murder_capsule
+
+            murder_files = {
+                item.path: _read_stable_bytes(directory / item.path)
+                for item in manifest.files
+                if item.path.startswith("murder/")
+            }
+            murder = verify_murder_capsule(
+                murder_files,
+                original_bundle_bytes=_read_stable_bytes(directory / "forge" / "verified-bundle.zip"),
+            )
+            _require(murder.verified, f"Murder capsule did not verify: {murder.errors}")
+            expected_classification = "ADMITTED_OPERATOR" if murder.classification == "HARMONY" else "SEALED_NEGATIVE"
+            _require(manifest.classification == expected_classification, "gift classification does not match Murder capsule")
         final, final_directories = _scan(directory)
         _require(initial == final and directories == final_directories, "gift inventory changed during verification")
         return GiftVerification(True, gift_root_digest, classification, ())

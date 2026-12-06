@@ -27,6 +27,7 @@ describe("authored score playback control", () => {
     const audio = screen.getByLabelText("Authored score: Commission");
     expect(audio).toHaveAttribute("src", "/media/audio/commission-master.flac");
     expect(audio).toHaveAttribute("preload", "none");
+    expect(audio).toHaveAttribute("data-asset-sha256", "a".repeat(64));
     expect(screen.getByRole("status")).toHaveTextContent("Authored room master enabled");
   });
 
@@ -62,6 +63,8 @@ describe("authored score playback control", () => {
     render(<AudioControls bus={{ ...scheduled, movement }} onMutedChange={vi.fn()} onRequestAudio={vi.fn()} />);
     expect(screen.getByLabelText("Authored event accent: cabinet-wake-click"))
       .toHaveAttribute("src", "/media/audio/cabinet-wake-click.flac");
+    expect(screen.getByLabelText("Authored event accent: cabinet-wake-click"))
+      .toHaveAttribute("data-asset-sha256", "c".repeat(64));
     expect(screen.getByRole("status")).toHaveTextContent("Authored event accent enabled");
   });
 });

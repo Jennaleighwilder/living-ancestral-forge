@@ -7,7 +7,7 @@ import { AudioControls } from "../components/audio/AudioControls";
 import { FeedRitual } from "../components/feed/FeedRitual";
 import { RunStatus, type InstrumentMode } from "../components/feed/RunStatus";
 import { ResearchWalkthroughLink } from "../components/meeting/ResearchWalkthroughLink";
-import { MirrorGiftForge } from "../components/mirror/MirrorGiftForge";
+import { MirrorGiftForge, type MirrorPresealEvidence } from "../components/mirror/MirrorGiftForge";
 import { ReplayControls } from "../components/replay/ReplayControls";
 import { referenceEvidence } from "../lib/evidence/reference-evidence";
 import {
@@ -180,6 +180,7 @@ export default function ForgeInstrumentShell() {
   const [downloadHref, setDownloadHref] = useState<string | null>(REFERENCE_DOWNLOAD);
   const [mirrorConsent, setMirrorConsent] = useState(false);
   const [mirrorAnswers, setMirrorAnswers] = useState<MirrorSessionAnswers>({});
+  const [mirrorPreseal, setMirrorPreseal] = useState<MirrorPresealEvidence | null>(null);
   const [mediaBus, setMediaBus] = useState(() => createMediaBus({
     runId: REFERENCE_RUN_ID,
     worldChecksum: pythonProducedBundle.replay_checksum,
@@ -187,10 +188,25 @@ export default function ForgeInstrumentShell() {
   }));
   const generationRef = useRef(0);
   const sessionRef = useRef<string | null>(null);
+  const [browserSession, setBrowserSession] = useState<string | null>(null);
+
+  const ensureBrowserSession = () => {
+    if (sessionRef.current) return sessionRef.current;
+    const storageKey = "living-forge-browser-session-v1";
+    const stored = window.sessionStorage.getItem(storageKey);
+    const value = stored && /^[A-Za-z0-9._:-]{8,128}$/.test(stored)
+      ? stored
+      : window.crypto.randomUUID();
+    window.sessionStorage.setItem(storageKey, value);
+    sessionRef.current = value;
+    setBrowserSession(value);
+    return value;
+  };
 
   const resetMirrorSession = () => {
     setMirrorConsent(false);
     setMirrorAnswers({});
+    setMirrorPreseal(null);
   };
 
   const showReferenceReplay = async (requested: UrlRequest | null = null) => {
@@ -333,13 +349,13 @@ export default function ForgeInstrumentShell() {
     setActiveRequest(request);
     resetMirrorSession();
     setDownloadHref(null);
-    sessionRef.current ??= window.crypto.randomUUID();
+    const browserKey = ensureBrowserSession();
     try {
       const started = await responseJson<{ run_id: string }>(await fetch("/api/runs", {
         method: "POST",
         headers: {
           "content-type": "application/json",
-          "x-forge-session": sessionRef.current,
+          "x-forge-session": browserKey,
         },
         body: JSON.stringify(request),
       }));
@@ -364,12 +380,12 @@ export default function ForgeInstrumentShell() {
       }));
       return (await verifyStatelessRun(sealed)).state.runId;
     }
-    sessionRef.current ??= window.crypto.randomUUID();
+    const browserKey = ensureBrowserSession();
     const response = await fetch("/api/runs", {
       method: "POST",
       headers: {
         "content-type": "application/json",
-        "x-forge-session": sessionRef.current,
+        "x-forge-session": browserKey,
       },
       body: JSON.stringify(request),
     });
@@ -377,6 +393,7 @@ export default function ForgeInstrumentShell() {
   };
 
   useEffect(() => {
+    ensureBrowserSession();
     const requested = parseUrlRequest(new URL(window.location.href));
     const linked = requested.runId;
     if (linked && linked !== REFERENCE_RUN_ID && /^sha256:[0-9a-f]{64}$/.test(linked)) {
@@ -452,10 +469,12 @@ export default function ForgeInstrumentShell() {
     <>
       <FieldBook
         state={state}
+        browserSession={browserSession}
         evidence={evidence}
         mediaBus={mediaBus}
         mirrorConsent={mirrorConsent}
         mirrorAnswers={mirrorAnswers}
+        mirrorPreseal={mirrorPreseal}
         onMirrorAuthorize={() => setMirrorConsent(true)}
         onMirrorAnswer={(answer) => {
           setMirrorAnswers((current) => bindMirrorSessionAnswer(current, answer));
@@ -522,6 +541,7 @@ export default function ForgeInstrumentShell() {
           request={activeRequest}
           answers={mirrorAnswers}
           captureAuthorized={mirrorConsent}
+          onPresealReady={setMirrorPreseal}
         />
       ) : null}
     </>

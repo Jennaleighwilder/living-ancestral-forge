@@ -76,6 +76,7 @@ export function AudioControls({ bus, onMutedChange, onRequestAudio }: Readonly<{
           muted={bus.muted}
           preload="none"
           loop
+          data-asset-sha256={master?.sha256}
         />
       ) : null}
       {accentSource && accent ? (
@@ -86,6 +87,7 @@ export function AudioControls({ bus, onMutedChange, onRequestAudio }: Readonly<{
           aria-label={`Authored event accent: ${accent.assetId}`}
           muted={bus.muted}
           preload="none"
+          data-asset-sha256={accentAsset?.sha256}
         />
       ) : null}
       <small>Audio is presentation-only and cannot unlock a room.</small>

@@ -93,6 +93,7 @@ describe("Mirror gift forge", () => {
       revokeObjectURL: vi.fn(),
     });
     vi.stubGlobal("crypto", { randomUUID: () => "session-token", subtle: crypto.subtle });
+    const onPresealReady = vi.fn();
 
     render(
       <MirrorGiftForge
@@ -101,6 +102,7 @@ describe("Mirror gift forge", () => {
         request={{ seed: 33, narrative_focus: "lineage" }}
         answers={answers}
         captureAuthorized
+        onPresealReady={onPresealReady}
       />,
     );
 
@@ -149,6 +151,12 @@ describe("Mirror gift forge", () => {
       derived_export_authorized: true,
       ai_handoff_authorized: true,
     });
+    expect(onPresealReady).toHaveBeenCalledWith(expect.objectContaining({
+      request: giftBody,
+      mirrorDossierSha256: "b".repeat(64),
+      giftManifestSha256: "a".repeat(64),
+      archiveSha256: sha256(fullGift).slice("sha256:".length),
+    }));
   });
 
   it("withholds the download when any numbered part fails its SHA-256 receipt", async () => {

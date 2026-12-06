@@ -18,7 +18,7 @@ from ancestral_forge.web_runtime import WebRunResult
 from ancestral_forge.specimen import build_specimen
 
 from .canonical import canonical_json_bytes
-from .gift_manifest import GiftDescriptorV1, compile_gift, verify_gift
+from .gift_manifest import GiftDescriptorV1, GiftManifestV1, compile_gift, verify_gift
 from .mirror_dossier import (
     MIRROR_DYAD_ROOMS,
     build_collaboration_claim,
@@ -28,6 +28,7 @@ from .mirror_dossier import (
     verify_mirror_dossier,
 )
 from .mirror_engine_adapter import load_mirror_engine, mirror_engine_source_digest
+from .murder_capsule import MurderCapsuleArtifact, verify_murder_capsule
 
 
 _DIGEST = re.compile(r"^sha256:[0-9a-f]{64}$")
@@ -261,7 +262,33 @@ class MirrorGiftArtifact:
     archive_sha256: str
     gift_root_digest: str
     dossier_digest: str
+    manifest_bytes: bytes
     filename: str
+
+
+def _verified_parent_manifest(parent: MirrorGiftArtifact, *, run_id: str) -> GiftManifestV1:
+    _require(type(parent) is MirrorGiftArtifact, "parent gift is invalid")
+    observed_archive_digest = "sha256:" + hashlib.sha256(parent.archive_bytes).hexdigest()
+    _require(observed_archive_digest == parent.archive_sha256, "parent gift archive digest changed")
+    try:
+        manifest_value = json.loads(parent.manifest_bytes)
+        _require(canonical_json_bytes(manifest_value) == parent.manifest_bytes, "parent gift manifest is not canonical JSON")
+        manifest = GiftManifestV1.from_mapping(manifest_value)
+        _require(manifest.gift_root_digest == parent.gift_root_digest, "parent gift root changed")
+        _require(manifest.run_id == run_id, "parent gift belongs to another Forge run")
+        _require(manifest.generation == 0, "final Murder gift requires a generation-zero preseal parent")
+        expected_names = {"GIFT_MANIFEST.json", *(item.path for item in manifest.files)}
+        with zipfile.ZipFile(io.BytesIO(parent.archive_bytes)) as archive:
+            names = archive.namelist()
+            _require(len(names) == len(set(names)) and set(names) == expected_names, "parent gift archive inventory changed")
+            _require(archive.read("GIFT_MANIFEST.json") == parent.manifest_bytes, "parent gift manifest bytes changed")
+            for item in manifest.files:
+                raw = archive.read(item.path)
+                _require(len(raw) == item.byte_count, f"parent gift byte count changed: {item.path}")
+                _require("sha256:" + hashlib.sha256(raw).hexdigest() == item.sha256, f"parent gift digest changed: {item.path}")
+    except (json.JSONDecodeError, KeyError, zipfile.BadZipFile) as error:
+        raise MirrorGiftError("parent gift archive is not a valid Wren gift") from error
+    return manifest
 
 
 def compile_mirror_wren_gift(
@@ -274,6 +301,8 @@ def compile_mirror_wren_gift(
     generation: int = 0,
     parent_gift_digest: str | None = None,
     parent_dossier_digest: str | None = None,
+    murder_capsule: MurderCapsuleArtifact | None = None,
+    parent_gift: MirrorGiftArtifact | None = None,
 ) -> MirrorGiftArtifact:
     """Close a seven-room run into a model-read, independently verifiable handoff."""
 
@@ -344,6 +373,72 @@ def compile_mirror_wren_gift(
     )
     dossier_check = verify_mirror_dossier(dossier)
     _require(dossier_check.verified, f"compiled Mirror dossier did not verify: {dossier_check.errors}")
+    murder_roles: dict[str, str] = {}
+    conductor: Mapping[str, object] | None = None
+    gift_classification = "ADMITTED_OPERATOR"
+    if murder_capsule is not None:
+        _require(type(murder_capsule) is MurderCapsuleArtifact, "Murder capsule is invalid")
+        murder_check = verify_murder_capsule(
+            murder_capsule.files,
+            original_bundle_bytes=run.archive_bytes,
+        )
+        _require(murder_check.verified, f"Murder capsule did not verify against the Forge bundle: {murder_check.errors}")
+        conductor = json.loads(murder_capsule.files["murder/conductor-receipt.json"])
+        _require(conductor.get("run_id") == run_id, "Murder capsule belongs to another Forge run")
+        inventory = murder_capsule.manifest.get("files")
+        _require(type(inventory) is list, "Murder capsule inventory is absent")
+        murder_roles = {
+            str(item["path"]): str(item["role"])
+            for item in inventory
+            if type(item) is dict
+        }
+        _require(set(murder_roles) == set(murder_capsule.files) - {"murder/capsule-manifest.json"}, "Murder capsule role inventory changed")
+        murder_roles["murder/capsule-manifest.json"] = "murder-capsule-manifest"
+        gift_classification = "ADMITTED_OPERATOR" if murder_check.classification == "HARMONY" else "SEALED_NEGATIVE"
+
+    gift_generation = generation
+    if parent_gift is not None:
+        parent_manifest = _verified_parent_manifest(parent_gift, run_id=run_id)
+        _require(parent_gift.dossier_digest == dossier["dossier_digest"], "parent gift Mirror dossier changed")
+        _require(
+            parent_manifest.operator_deck_digest == parent_gift.dossier_digest,
+            "parent gift manifest does not bind its Mirror dossier",
+        )
+        if parent_gift_digest is not None:
+            _require(parent_gift_digest == parent_gift.archive_sha256, "declared parent gift digest changed")
+        gift_generation = parent_manifest.generation + 1
+        parent_gift_digest = parent_gift.archive_sha256
+        if conductor is not None:
+            _require(
+                conductor.get("mirror_dossier_sha256") == parent_gift.dossier_digest.removeprefix("sha256:"),
+                "Conductor does not bind the parent Mirror dossier",
+            )
+            _require(
+                conductor.get("gift_manifest_sha256") == parent_gift.gift_root_digest.removeprefix("sha256:"),
+                "Conductor does not bind the parent gift manifest",
+            )
+
+    read_order = [
+        "GIFT_MANIFEST.json",
+        "mirror/handoff.json",
+        "forge/SPECIMEN_README.md",
+        "forge/specimen.zip",
+        "mirror/dossier.json",
+        "mirror/observations.json",
+        "mirror/reflections.json",
+        "forge/verified-bundle.zip",
+    ]
+    if murder_capsule is not None:
+        read_order[2:2] = [
+            "murder/capsule-manifest.json",
+            "murder/verify.mjs",
+            "murder/conductor-receipt.json",
+        ]
+    if parent_gift is not None:
+        read_order[2:2] = [
+            "lineage/parent-manifest.json",
+            "lineage/parent-preseal.wren-gift",
+        ]
     handoff = {
         "schema": _HANDOFF_SCHEMA,
         "giftPurpose": "portable_human_ai_collaboration_handoff",
@@ -351,16 +446,7 @@ def compile_mirror_wren_gift(
         "reflectionBatchDigest": batch["batchDigest"],
         "engineIdentityDigest": engine_digest,
         "continuationMode": "DESCENDANT_ONLY",
-        "readOrder": [
-            "GIFT_MANIFEST.json",
-            "mirror/handoff.json",
-            "forge/SPECIMEN_README.md",
-            "forge/specimen.zip",
-            "mirror/dossier.json",
-            "mirror/observations.json",
-            "mirror/reflections.json",
-            "forge/verified-bundle.zip",
-        ],
+        "readOrder": read_order,
     }
 
     with tempfile.TemporaryDirectory(prefix="mirror-wren-gift-") as directory:
@@ -394,13 +480,21 @@ Stop if either command fails. Read `prompts/VERIFY_BEFORE_INTERPRETING.md` befor
             "mirror/observations.json": canonical_json_bytes(compiled_observations),
             "mirror/reflections.json": _json_bytes(batch),
         }
+        if murder_capsule is not None:
+            files.update(murder_capsule.files)
+        if parent_gift is not None:
+            files.update({
+                "lineage/parent-manifest.json": parent_gift.manifest_bytes,
+                "lineage/parent-preseal.wren-gift": parent_gift.archive_bytes,
+            })
         for name, raw in files.items():
             path = root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(raw)
+        _require(files["forge/verified-bundle.zip"] == run.archive_bytes, "original Forge bundle changed while adding Murder capsule")
         descriptor = GiftDescriptorV1(
-            classification="ADMITTED_OPERATOR",
-            generation=generation,
+            classification=gift_classification,
+            generation=gift_generation,
             parent_gift_digest=parent_gift_digest,
             run_id=run_id,
             commission_digest="sha256:" + commission,
@@ -417,11 +511,17 @@ Stop if either command fails. Read `prompts/VERIFY_BEFORE_INTERPRETING.md` befor
                 "mirror/handoff.json": "ai-handoff",
                 "mirror/observations.json": "mirror-observation-ledger",
                 "mirror/reflections.json": "mirror-reflection",
+                **({
+                    "lineage/parent-manifest.json": "lineage",
+                    "lineage/parent-preseal.wren-gift": "source-seal",
+                } if parent_gift is not None else {}),
+                **murder_roles,
             },
         )
         manifest = compile_gift(root, descriptor)
         verification = verify_gift(root)
         _require(verification.verified, f"compiled Wren gift did not verify: {verification.errors}")
+        manifest_bytes = (root / "GIFT_MANIFEST.json").read_bytes()
         archive_bytes = _deterministic_zip(root)
 
     return MirrorGiftArtifact(
@@ -429,6 +529,7 @@ Stop if either command fails. Read `prompts/VERIFY_BEFORE_INTERPRETING.md` befor
         archive_sha256="sha256:" + hashlib.sha256(archive_bytes).hexdigest(),
         gift_root_digest=manifest.gift_root_digest,
         dossier_digest=dossier["dossier_digest"],
+        manifest_bytes=manifest_bytes,
         filename=f"mirror-{run_id[7:19]}.wren-gift",
     )
 

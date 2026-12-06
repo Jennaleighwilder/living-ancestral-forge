@@ -16,6 +16,8 @@ export interface RuntimeProofLayerSource {
 export interface HeroFilmSource {
   readonly src: string;
   readonly posterSrc: string;
+  readonly sha256: string;
+  readonly posterSha256: string;
 }
 
 export interface FrameAtlasSource {
@@ -46,6 +48,13 @@ function publicUrl(value: unknown, label: string): string {
     throw new TypeError(`${label} must be a safe public-relative media path`);
   }
   return `/${value}`;
+}
+
+function digest(value: unknown, label: string): string {
+  if (typeof value !== "string" || !/^[0-9a-f]{64}$/.test(value)) {
+    throw new TypeError(`${label} must be a lowercase SHA-256 digest`);
+  }
+  return value;
 }
 
 export function runtimeAtlasForCue(value: unknown, cue: RuntimeCueIdentity): FrameAtlasSource | null {
@@ -102,6 +111,8 @@ export function runtimeAtlasForCue(value: unknown, cue: RuntimeCueIdentity): Fra
       heroFilm: {
         src: publicUrl(heroFilm.path, "hero film path"),
         posterSrc: publicUrl(heroFilm.poster, "hero film poster path"),
+        sha256: digest(heroFilm.sha256, "hero film SHA-256"),
+        posterSha256: digest(heroFilm.poster_sha256, "hero film poster SHA-256"),
       },
     } : {}),
     proofLayerSrcs: proofLayers.map((layer, index) => {
