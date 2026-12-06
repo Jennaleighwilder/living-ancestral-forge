@@ -28,6 +28,9 @@ describe("stateless sealed runs", () => {
     expect(verified.semanticSealEventId).toBe(
       "sha256:4201ac27db9bab812a82aff68f2fe7eb338a033a2c4c68c2cdc207c170a5b422",
     );
+    expect(verified.semanticSealEventHash).toBe(
+      "c1c6ebc10b939e8fbf8fd60ac85718f2b3388e103b42f32c42f032fe2aed6c8c",
+    );
     expect(verified.downloadHref).toBe(sealed.download_url);
   });
 

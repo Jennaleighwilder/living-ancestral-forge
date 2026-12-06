@@ -74,7 +74,15 @@ test("the protected deployment completes Full Murder and attempts the dual-custo
   await expect(page.getByRole("heading", { name: "Seven-room Mirror read" })).toBeVisible();
 
   await page.getByLabel("Authorize this dossier for AI-to-AI handoff").check();
-  await page.getByRole("button", { name: "Seal descendant-only .wren-gift" }).click();
+  const [presealResponse] = await Promise.all([
+    page.waitForResponse((candidate) => candidate.url().endsWith("/api/mirror_runtime") && candidate.request().method() === "POST"),
+    page.getByRole("button", { name: "Seal descendant-only .wren-gift" }).click(),
+  ]);
+  if (!presealResponse.ok()) {
+    const presealFailure = await presealResponse.json();
+    await attachJson(testInfo, "mirror-preseal-failure", presealFailure);
+    throw new Error(`Mirror preseal was withheld with HTTP ${presealResponse.status()}: ${JSON.stringify(presealFailure)}`);
+  }
   const presealLink = page.getByRole("link", { name: "Download .wren-gift" });
   await expect(presealLink).toBeVisible({ timeout: 180_000 });
   const presealDownloadPromise = page.waitForEvent("download");

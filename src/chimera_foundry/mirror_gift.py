@@ -318,16 +318,21 @@ def compile_mirror_wren_gift(
     bundle = response.get("bundle")
     _require(type(bundle) is dict, "run bundle is absent")
     _require(bundle.get("run_id") == run_id, "run bundle belongs to another run")
-    event_head = _hash(bundle.get("event_chain_head"), "run/bundle/event_chain_head")
+    physical_event_head = _hash(bundle.get("event_chain_head"), "run/bundle/event_chain_head")
     replay = _hash(bundle.get("replay_checksum"), "run/bundle/replay_checksum")
     commission = _hash(bundle.get("canonical_payload_sha256"), "run/bundle/canonical_payload_sha256")
     terminal_ids = _terminal_event_ids(response.get("events"), run_id)
-    _require(response["events"][-1].get("event_hash") == event_head, "run event chain does not end at the sealed bundle head")
+    raw_terminal = response["events"][-1]
+    _require(raw_terminal.get("event_hash") == physical_event_head, "run event chain does not end at the sealed bundle head")
+    portable_seal = semantic_seal(dict(raw_terminal))
+    portable_event_head = _hash(portable_seal.get("event_hash"), "run/semantic_seal/event_hash")
+    canonical_seal = response["evidence"]["canonicalPayload"]["payload"]["semantic_seal"]
+    _require(portable_seal == canonical_seal, "run semantic seal differs from its canonical evidence")
     compiled_observations = _compile_observations(observations, terminal_event_ids=terminal_ids)
     batch = _validate_model_batch(
         reflection_batch,
         run_id=run_id,
-        event_chain_head=event_head,
+        event_chain_head=portable_event_head,
         raw_observations=observations,
     )
     engine_digest = mirror_engine_source_digest(PINNED_MIRROR_ENGINE_PATH)
@@ -363,7 +368,7 @@ def compile_mirror_wren_gift(
     ]
     dossier = build_mirror_dossier(
         run_id=run_id,
-        event_chain_head="sha256:" + event_head,
+        event_chain_head="sha256:" + portable_event_head,
         counterpart_digest=batch["authorIdentityDigest"],
         human_subject_token=_digest(human_subject_token, "human_subject_token"),
         engine_identity_digest=engine_digest,
@@ -502,7 +507,7 @@ Stop if either command fails. Read `prompts/VERIFY_BEFORE_INTERPRETING.md` befor
             parent_gift_digest=parent_gift_digest,
             run_id=run_id,
             commission_digest="sha256:" + commission,
-            event_chain_head="sha256:" + event_head,
+            event_chain_head="sha256:" + portable_event_head,
             replay_digest="sha256:" + replay,
             operator_deck_digest=dossier["dossier_digest"],
             media_mode="NONE",

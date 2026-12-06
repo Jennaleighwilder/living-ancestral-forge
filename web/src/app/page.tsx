@@ -90,6 +90,7 @@ function withheldEvidence(runId: string): EvidenceCorpus {
 async function buildReferenceState(requested: UrlRequest | null): Promise<{
   readonly state: VerifiedRunState;
   readonly semanticSealEventId: string | null;
+  readonly semanticSealEventHash: string | null;
 }> {
   let next = emptyState();
   for (const event of pythonProducedEvents) next = await acceptEvent(next, event);
@@ -102,6 +103,7 @@ async function buildReferenceState(requested: UrlRequest | null): Promise<{
   return {
     state: requested ? applyUrlRequest(next, requested) : next,
     semanticSealEventId: verification.semanticSealEventId,
+    semanticSealEventHash: verification.semanticSealEventHash,
   };
 }
 
@@ -191,6 +193,7 @@ export default function ForgeInstrumentShell() {
   const [mirrorConsent, setMirrorConsent] = useState(false);
   const [mirrorAnswers, setMirrorAnswers] = useState<MirrorSessionAnswers>({});
   const [mirrorSemanticSealEventId, setMirrorSemanticSealEventId] = useState<string | null>(null);
+  const [mirrorSemanticSealEventHash, setMirrorSemanticSealEventHash] = useState<string | null>(null);
   const [mirrorPreseal, setMirrorPreseal] = useState<MirrorPresealEvidence | null>(null);
   const [mediaBus, setMediaBus] = useState(() => createMediaBus({
     runId: REFERENCE_RUN_ID,
@@ -219,6 +222,7 @@ export default function ForgeInstrumentShell() {
     setMirrorAnswers({});
     setMirrorPreseal(null);
     setMirrorSemanticSealEventId(null);
+    setMirrorSemanticSealEventHash(null);
   };
 
   const showReferenceReplay = async (requested: UrlRequest | null = null) => {
@@ -234,6 +238,7 @@ export default function ForgeInstrumentShell() {
     if (generation === generationRef.current) {
       setState(verified.state);
       setMirrorSemanticSealEventId(verified.semanticSealEventId);
+      setMirrorSemanticSealEventHash(verified.semanticSealEventHash);
     }
   };
 
@@ -309,6 +314,7 @@ export default function ForgeInstrumentShell() {
           }
           setEvidence(liveEnvelope.corpus);
           setMirrorSemanticSealEventId(verification.semanticSealEventId);
+          setMirrorSemanticSealEventHash(verification.semanticSealEventHash);
           setDownloadHref(`/api/runs/${runId}/bundle?download=1`);
           setMode("LIVE_PLAYBACK");
           return;
@@ -344,6 +350,7 @@ export default function ForgeInstrumentShell() {
       setState(next);
       setEvidence(verified.evidence);
       setMirrorSemanticSealEventId(verified.semanticSealEventId);
+      setMirrorSemanticSealEventHash(verified.semanticSealEventHash);
       setActiveRequest(verified.request);
       setDownloadHref(verified.downloadHref);
       setMode("LIVE_PLAYBACK");
@@ -550,12 +557,12 @@ export default function ForgeInstrumentShell() {
           </p>
         </div>
       ) : null}
-      {state.lifecycle === "SEALED" && state.bundle && activeRequest
+      {state.lifecycle === "SEALED" && state.bundle && activeRequest && mirrorSemanticSealEventHash
         && mirrorConsent && mirrorSessionComplete(mirrorAnswers) ? (
         <MirrorGiftForge
-          key={`${state.runId}:${state.bundle.event_chain_head}`}
+          key={`${state.runId}:${mirrorSemanticSealEventHash}`}
           runId={state.runId}
-          eventChainHead={state.bundle.event_chain_head}
+          eventChainHead={mirrorSemanticSealEventHash}
           request={activeRequest}
           answers={mirrorAnswers}
           captureAuthorized={mirrorConsent}

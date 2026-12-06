@@ -64,6 +64,7 @@ def _observations(run) -> list[dict[str, object]]:
 
 
 def _reflection_batch(run, observations: list[dict[str, object]]) -> dict[str, object]:
+    semantic_head = semantic_seal(run.response["events"][-1])["event_hash"]
     author = _digest({
         "schema": "chimera_foundry.mirror_reflection_author/v1",
         "requestedModelId": "openai/gpt-5.4",
@@ -74,7 +75,7 @@ def _reflection_batch(run, observations: list[dict[str, object]]) -> dict[str, o
     unsigned = {
         "schema": "chimera_foundry.mirror_reflection_batch/v1",
         "runId": run.response["run_id"],
-        "eventChainHead": run.response["bundle"]["event_chain_head"],
+        "eventChainHead": semantic_head,
         "observationsDigest": _digest(observations),
         "protocol": "mirror_dyad_phase_two/v1",
         "authorIdentityDigest": author,
@@ -164,7 +165,10 @@ class MirrorGiftCompilerTests(unittest.TestCase):
             dossier_check = verify_mirror_dossier(dossier)
             self.assertTrue(dossier_check.verified, dossier_check.errors)
             self.assertEqual(dossier["run_id"], self.web_run.response["run_id"])
-            self.assertEqual(dossier["event_chain_head"], "sha256:" + self.web_run.response["bundle"]["event_chain_head"])
+            semantic_head = semantic_seal(self.web_run.response["events"][-1])["event_hash"]
+            self.assertEqual(dossier["event_chain_head"], "sha256:" + semantic_head)
+            gift_manifest = json.loads((root / "GIFT_MANIFEST.json").read_text(encoding="utf-8"))
+            self.assertEqual(gift_manifest["event_chain_head"], "sha256:" + semantic_head)
             self.assertEqual(dossier["engine_identity_digest"], PINNED_MIRROR_ENGINE_DIGEST)
             self.assertEqual(dossier["handoff"]["continuation_mode"], "DESCENDANT_ONLY")
             self.assertEqual((root / "mirror" / "engine.py").read_bytes(), Path(
@@ -186,6 +190,25 @@ class MirrorGiftCompilerTests(unittest.TestCase):
         batch["batchDigest"] = _digest({key: value for key, value in batch.items() if key != "batchDigest"})
 
         with self.assertRaisesRegex(ValueError, "author identity"):
+            compile_mirror_wren_gift(
+                run=self.web_run,
+                observations=self.observations,
+                reflection_batch=batch,
+                human_subject_token=_digest({"subject": "test-human"}),
+                consent={
+                    "displayed_before_capture": True,
+                    "verbatim_export_authorized": True,
+                    "derived_export_authorized": True,
+                    "ai_handoff_authorized": True,
+                },
+            )
+
+    def test_rejects_a_reflection_batch_bound_to_the_physical_sqlite_manifest_head(self) -> None:
+        batch = deepcopy(self.batch)
+        batch["eventChainHead"] = self.web_run.response["bundle"]["event_chain_head"]
+        batch["batchDigest"] = _digest({key: value for key, value in batch.items() if key != "batchDigest"})
+
+        with self.assertRaisesRegex(ValueError, "reflection batch cites another event chain"):
             compile_mirror_wren_gift(
                 run=self.web_run,
                 observations=self.observations,

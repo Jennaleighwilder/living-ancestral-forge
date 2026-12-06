@@ -13,13 +13,20 @@ export interface EvidenceSealResult {
   readonly bundle: unknown;
   readonly reason: string | null;
   readonly semanticSealEventId: string | null;
+  readonly semanticSealEventHash: string | null;
 }
 
 const encoder = new TextEncoder();
 const GENESIS = "0".repeat(64);
 
 function fail(bundle: unknown, reason: string): EvidenceSealResult {
-  return { valid: false, bundle, reason, semanticSealEventId: null };
+  return {
+    valid: false,
+    bundle,
+    reason,
+    semanticSealEventId: null,
+    semanticSealEventHash: null,
+  };
 }
 
 function equal(left: unknown, right: unknown): boolean {
@@ -201,7 +208,13 @@ export async function verifyEvidenceSeal(
         return fail(bundle, "bounded trace pulse is outside the verified run or source inventory");
       }
     }
-    return { valid: true, bundle, reason: null, semanticSealEventId };
+    return {
+      valid: true,
+      bundle,
+      reason: null,
+      semanticSealEventId,
+      semanticSealEventHash: expectedSemanticEventHash,
+    };
   } catch (error) {
     return fail(rawBundle, error instanceof Error ? error.message : "evidence verification failed");
   }

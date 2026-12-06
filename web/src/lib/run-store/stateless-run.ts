@@ -27,6 +27,7 @@ export interface VerifiedStatelessRun {
   readonly state: VerifiedRunState;
   readonly evidence: EvidenceCorpus;
   readonly semanticSealEventId: string;
+  readonly semanticSealEventHash: string;
   readonly request: FeedRequestV1;
   readonly downloadHref: string;
 }
@@ -69,13 +70,14 @@ export async function verifyStatelessRun(raw: StatelessRunResponse): Promise<Ver
   if (state.lifecycle !== "SEALED") {
     throw new Error(state.rejectionReason ?? "stateless Forge evidence seal was rejected");
   }
-  if (!verification.semanticSealEventId) {
+  if (!verification.semanticSealEventId || !verification.semanticSealEventHash) {
     throw new Error("stateless Forge evidence did not expose a verified semantic seal");
   }
   return {
     state,
     evidence: raw.evidence.corpus,
     semanticSealEventId: verification.semanticSealEventId,
+    semanticSealEventHash: verification.semanticSealEventHash,
     request,
     downloadHref: verifyDownloadUrl(raw.download_url, request, raw.run_id),
   };
