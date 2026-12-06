@@ -29,6 +29,20 @@ export interface HelixObjectStore {
   read(request: HelixObjectReadRequest): Promise<Uint8Array>;
 }
 
+export interface HelixObjectCatalogRequest {
+  readonly cursor: string | null;
+  readonly limit: number;
+}
+
+export interface HelixObjectCatalogPage {
+  readonly objectKeys: readonly string[];
+  readonly nextCursor: string | null;
+}
+
+export interface HelixObjectCatalog extends HelixObjectStore {
+  listPage(request: HelixObjectCatalogRequest): Promise<HelixObjectCatalogPage>;
+}
+
 export interface ValidatedHelixObjectPut {
   readonly bytes: Uint8Array;
   readonly objectSha256: string;

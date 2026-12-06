@@ -1,4 +1,7 @@
 import type {
+  HelixIdentityCatalog,
+  HelixIdentityCatalogPage,
+  HelixIdentityCatalogRequest,
   HelixIdentityStore,
   HelixRegisterCommand,
   HelixRegisterResult,
@@ -8,6 +11,7 @@ import type {
   HelixTransitionResult,
   StoredHelixObject,
 } from "./identity-store";
+import { HelixDigestSchema } from "./contracts";
 import {
   createRegisteredObject,
   registrationMatches,
@@ -29,7 +33,7 @@ function snapshot(record: StoredHelixObject): StoredHelixObject {
   return deepFreeze(structuredClone(record));
 }
 
-export class MemoryHelixIdentityStore implements HelixIdentityStore {
+export class MemoryHelixIdentityStore implements HelixIdentityStore, HelixIdentityCatalog {
   readonly durability = "memory" as const;
 
   private readonly records = new Map<string, StoredHelixObject>();
@@ -50,6 +54,23 @@ export class MemoryHelixIdentityStore implements HelixIdentityStore {
   async read(objectSha256: string): Promise<StoredHelixObject | null> {
     const record = this.records.get(objectSha256);
     return record ? snapshot(record) : null;
+  }
+
+  async listPage(request: HelixIdentityCatalogRequest): Promise<HelixIdentityCatalogPage> {
+    if (!Number.isSafeInteger(request.limit) || request.limit < 1 || request.limit > 100) {
+      throw new TypeError("Helix authority page limit must be between 1 and 100");
+    }
+    const after = request.afterObjectSha256 === null
+      ? null
+      : HelixDigestSchema.parse(request.afterObjectSha256);
+    const digests = [...this.records.keys()]
+      .sort()
+      .filter((digest) => after === null || digest > after);
+    const selected = digests.slice(0, request.limit);
+    return {
+      records: selected.map((digest) => snapshot(this.records.get(digest)!)),
+      nextCursor: digests.length > selected.length ? selected.at(-1) ?? null : null,
+    };
   }
 
   async compareAndSwap(command: HelixTransitionCommand): Promise<HelixTransitionResult> {

@@ -4,15 +4,17 @@ import { createHash } from "node:crypto";
 import {
   GetObjectCommand,
   HeadObjectCommand,
+  ListObjectsV2Command,
   PutObjectCommand,
   S3Client,
   type GetObjectCommandOutput,
   type HeadObjectCommandOutput,
   type S3ClientConfig,
   type ServerSideEncryption,
+  type ListObjectsV2CommandOutput,
 } from "@aws-sdk/client-s3";
 
-import { HelixError, type HelixLocationReceipt } from "./contracts";
+import { HelixError, HelixObjectKeySchema, type HelixLocationReceipt } from "./contracts";
 import {
   collectBoundedAsyncIterable,
   collectBoundedWebStream,
@@ -22,11 +24,13 @@ import {
   verifyObjectBytes,
   type HelixObjectPutRequest,
   type HelixObjectReadRequest,
-  type HelixObjectStore,
+  type HelixObjectCatalog,
+  type HelixObjectCatalogPage,
+  type HelixObjectCatalogRequest,
   type ValidatedHelixObjectPut,
 } from "./object-store";
 
-export type HelixS3Command = PutObjectCommand | HeadObjectCommand | GetObjectCommand;
+export type HelixS3Command = PutObjectCommand | HeadObjectCommand | GetObjectCommand | ListObjectsV2Command;
 
 export interface HelixS3Client {
   send(command: HelixS3Command): Promise<unknown>;
@@ -111,7 +115,7 @@ async function boundedS3Body(body: unknown, maximumBytes: number): Promise<Uint8
   throw new HelixError("COLD_CUSTODY_FAILED", "Cold provider did not return a bounded-readable body");
 }
 
-export class S3ColdHelixStore implements HelixObjectStore {
+export class S3ColdHelixStore implements HelixObjectCatalog {
   readonly custodian = "cold" as const;
   readonly provider = "s3-compatible" as const;
 
@@ -191,6 +195,31 @@ export class S3ColdHelixStore implements HelixObjectStore {
   async read(request: HelixObjectReadRequest): Promise<Uint8Array> {
     const validated = validateObjectRead(request, this.maximumBytes);
     return (await this.readVerified(validated)).bytes;
+  }
+
+  async listPage(request: HelixObjectCatalogRequest): Promise<HelixObjectCatalogPage> {
+    if (!Number.isSafeInteger(request.limit) || request.limit < 1 || request.limit > 1_000) {
+      throw new HelixError("CONFIGURATION_MISSING", "Cold catalog limit must be between 1 and 1000");
+    }
+    let result: ListObjectsV2CommandOutput;
+    try {
+      result = await this.client.send(new ListObjectsV2Command({
+        Bucket: this.bucket,
+        Prefix: "helix/v1/sha256/",
+        MaxKeys: request.limit,
+        ...(request.cursor ? { ContinuationToken: request.cursor } : {}),
+      })) as ListObjectsV2CommandOutput;
+    } catch (error) {
+      throw new HelixError("COLD_CUSTODY_FAILED", "Cold object catalog failed", { cause: error });
+    }
+    const objectKeys = (result.Contents ?? []).map((entry) => HelixObjectKeySchema.parse(entry.Key));
+    if (result.IsTruncated && !result.NextContinuationToken) {
+      throw new HelixError("COLD_CUSTODY_FAILED", "Cold catalog omitted its continuation token");
+    }
+    return {
+      objectKeys,
+      nextCursor: result.IsTruncated ? result.NextContinuationToken ?? null : null,
+    };
   }
 
   private async readVerified(

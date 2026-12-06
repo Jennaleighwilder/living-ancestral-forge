@@ -8,6 +8,7 @@ import {
   VercelBlobHelixStore,
   type HelixBlobClient,
   type HelixBlobGetResult,
+  type HelixBlobListResult,
   type HelixBlobPutOptions,
 } from "./vercel-blob-store";
 
@@ -176,5 +177,21 @@ describe("VercelBlobHelixStore", () => {
       now: () => NOW,
     }).read({ objectSha256: DIGEST, byteCount: BYTES.byteLength }))
       .rejects.toSatisfy(expectCode("OBJECT_TOO_LARGE"));
+  });
+
+  it("lists only the Helix prefix with bounded pagination", async () => {
+    const client: HelixBlobClient = {
+      async put() { throw new Error("unused"); },
+      async get() { throw new Error("unused"); },
+      async list(options): Promise<HelixBlobListResult> {
+        expect(options).toEqual({ prefix: "helix/v1/sha256/", limit: 2, cursor: "next" });
+        return { pathnames: [KEY], cursor: "after", hasMore: true };
+      },
+    };
+    const store = new VercelBlobHelixStore({ client, maximumBytes: 32, now: () => NOW });
+    await expect(store.listPage({ cursor: "next", limit: 2 })).resolves.toEqual({
+      objectKeys: [KEY],
+      nextCursor: "after",
+    });
   });
 });

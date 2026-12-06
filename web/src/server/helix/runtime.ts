@@ -1,16 +1,16 @@
 import type { S3ClientConfig, ServerSideEncryption } from "@aws-sdk/client-s3";
 
 import { HelixError } from "./contracts";
-import type { HelixIdentityStore } from "./identity-store";
+import type { HelixIdentityCatalog } from "./identity-store";
 import { NeonHelixIdentityStore } from "./neon-identity-store";
-import type { HelixObjectStore } from "./object-store";
+import type { HelixObjectCatalog } from "./object-store";
 import { S3ColdHelixStore } from "./s3-cold-store";
 import { ForgeHelixVault } from "./vault";
 import { VercelBlobHelixStore } from "./vercel-blob-store";
 
 const MAX_CONFIGURED_OBJECT_BYTES = 1_073_741_824;
 
-export interface HelixRuntimeAuthority extends HelixIdentityStore {
+export interface HelixRuntimeAuthority extends HelixIdentityCatalog {
   readonly durability: "durable" | "memory";
   migrate(): Promise<void>;
 }
@@ -32,8 +32,8 @@ interface HelixColdRuntimeOptions {
 
 export interface HelixRuntimeFactories {
   createAuthority(connectionString: string): HelixRuntimeAuthority;
-  createHot(options: HelixHotRuntimeOptions): HelixObjectStore;
-  createCold(options: HelixColdRuntimeOptions): HelixObjectStore;
+  createHot(options: HelixHotRuntimeOptions): HelixObjectCatalog;
+  createCold(options: HelixColdRuntimeOptions): HelixObjectCatalog;
   readonly now: () => string;
 }
 
@@ -134,30 +134,48 @@ export async function initializeHelixVaultFromEnvironment(
   env: NodeJS.ProcessEnv,
   factories: HelixRuntimeFactories = productionFactories,
 ): Promise<ForgeHelixVault> {
+  return (await initializeHelixRuntimeComponents(env, factories)).vault;
+}
+
+export interface HelixRuntimeComponents {
+  readonly authority: HelixRuntimeAuthority;
+  readonly hot: HelixObjectCatalog;
+  readonly cold: HelixObjectCatalog;
+  readonly vault: ForgeHelixVault;
+  readonly maximumBytes: number;
+}
+
+export async function initializeHelixRuntimeComponents(
+  env: NodeJS.ProcessEnv,
+  factories: HelixRuntimeFactories = productionFactories,
+): Promise<HelixRuntimeComponents> {
   const config = parseConfiguration(env);
   const authority = factories.createAuthority(config.databaseUrl);
   if (authority.durability !== "durable") {
     throw new HelixError("CONFIGURATION_MISSING", "Production Helix requires a durable authority");
   }
   await authority.migrate();
-  return new ForgeHelixVault({
-    authority,
-    hot: factories.createHot({
-      blobStoreId: config.blobStoreId,
-      maximumBytes: config.maximumBytes,
-      now: factories.now,
-    }),
-    cold: factories.createCold({
-      bucket: config.coldBucket,
-      clientConfig: config.coldClientConfig,
-      maximumBytes: config.maximumBytes,
-      serverSideEncryption: config.serverSideEncryption,
-      ...(config.sseKmsKeyId ? { sseKmsKeyId: config.sseKmsKeyId } : {}),
-      now: factories.now,
-    }),
+  const hot = factories.createHot({
+    blobStoreId: config.blobStoreId,
     maximumBytes: config.maximumBytes,
     now: factories.now,
   });
+  const cold = factories.createCold({
+    bucket: config.coldBucket,
+    clientConfig: config.coldClientConfig,
+    maximumBytes: config.maximumBytes,
+    serverSideEncryption: config.serverSideEncryption,
+    ...(config.sseKmsKeyId ? { sseKmsKeyId: config.sseKmsKeyId } : {}),
+    now: factories.now,
+  });
+  const vault = new ForgeHelixVault({
+    authority,
+    hot,
+    cold,
+    maximumBytes: config.maximumBytes,
+    now: factories.now,
+  });
+  return { authority, hot, cold, vault, maximumBytes: config.maximumBytes };
 }
 
 let productionVault: Promise<ForgeHelixVault> | null = null;

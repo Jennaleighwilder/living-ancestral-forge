@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 
 import { HelixError, helixObjectKey } from "./contracts";
-import type { HelixObjectStore } from "./object-store";
+import type { HelixObjectCatalog } from "./object-store";
 import {
   MemoryHelixObjectStore,
   type MemoryHelixObjectStoreHarness,
@@ -21,7 +21,7 @@ function expectHelixError(code: HelixError["code"]): (error: unknown) => boolean
 function contract(
   name: string,
   createStore: (maximumBytes?: number) => {
-    store: HelixObjectStore;
+    store: HelixObjectCatalog;
     harness: MemoryHelixObjectStoreHarness;
   },
 ): void {
@@ -47,6 +47,20 @@ function contract(
         objectSha256: DIGEST,
         byteCount: BYTES.byteLength,
       }))).toEqual(Array.from(BYTES));
+    });
+
+    it("lists only canonical object keys through a bounded page", async () => {
+      const { store } = createStore();
+      await store.put({
+        bytes: BYTES,
+        objectSha256: DIGEST,
+        byteCount: BYTES.byteLength,
+        mediaType: "application/vnd.wrentech.wren-gift",
+      });
+      await expect(store.listPage({ cursor: null, limit: 1 })).resolves.toEqual({
+        objectKeys: [helixObjectKey(DIGEST)],
+        nextCursor: null,
+      });
     });
 
     it("treats an identical create-once retry as idempotent", async () => {

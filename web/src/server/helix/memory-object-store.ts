@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 
-import { HelixError, type HelixLocationReceipt } from "./contracts";
+import { HelixError, HelixObjectKeySchema, type HelixLocationReceipt } from "./contracts";
 import {
   createLocationReceipt,
   validateObjectPut,
@@ -8,7 +8,9 @@ import {
   verifyObjectBytes,
   type HelixObjectPutRequest,
   type HelixObjectReadRequest,
-  type HelixObjectStore,
+  type HelixObjectCatalog,
+  type HelixObjectCatalogPage,
+  type HelixObjectCatalogRequest,
 } from "./object-store";
 
 interface StoredMemoryObject {
@@ -37,7 +39,7 @@ export interface MemoryHelixObjectStoreOptions {
   readonly now: () => string;
 }
 
-export class MemoryHelixObjectStore implements HelixObjectStore {
+export class MemoryHelixObjectStore implements HelixObjectCatalog {
   readonly custodian: HelixLocationReceipt["custodian"];
   readonly provider: HelixLocationReceipt["provider"];
   readonly harness: MemoryHelixObjectStoreHarness;
@@ -119,6 +121,20 @@ export class MemoryHelixObjectStore implements HelixObjectStore {
       validated.byteCount,
       this.maximumBytes,
     );
+  }
+
+  async listPage(request: HelixObjectCatalogRequest): Promise<HelixObjectCatalogPage> {
+    if (!Number.isSafeInteger(request.limit) || request.limit < 1 || request.limit > 1_000) {
+      throw new HelixError("CONFIGURATION_MISSING", "Object catalog page limit must be between 1 and 1000");
+    }
+    const offset = request.cursor === null ? 0 : Number(request.cursor);
+    if (!Number.isSafeInteger(offset) || offset < 0) {
+      throw new HelixError("CONFIGURATION_MISSING", "Object catalog cursor is invalid");
+    }
+    const sorted = [...this.objects.keys()].sort().map((key) => HelixObjectKeySchema.parse(key));
+    const objectKeys = sorted.slice(offset, offset + request.limit);
+    const next = offset + objectKeys.length;
+    return { objectKeys, nextCursor: next < sorted.length ? String(next) : null };
   }
 
   private location(

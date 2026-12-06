@@ -71,6 +71,20 @@ export interface HelixIdentityStore {
   appendRecovery(command: HelixRecoveryCommand): Promise<HelixRecoveryResult>;
 }
 
+export interface HelixIdentityCatalogRequest {
+  readonly afterObjectSha256: string | null;
+  readonly limit: number;
+}
+
+export interface HelixIdentityCatalogPage {
+  readonly records: readonly StoredHelixObject[];
+  readonly nextCursor: string | null;
+}
+
+export interface HelixIdentityCatalog extends HelixIdentityStore {
+  listPage(request: HelixIdentityCatalogRequest): Promise<HelixIdentityCatalogPage>;
+}
+
 const LEGAL_TRANSITIONS: Readonly<Record<HelixObjectIdentity["state"], ReadonlySet<HelixObjectIdentity["state"]>>> = {
   REGISTERED: new Set([
     "REMOTE_ONLY",

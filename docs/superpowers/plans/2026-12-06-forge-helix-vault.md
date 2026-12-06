@@ -151,12 +151,12 @@
 - Modify: `.env.example` or `web/.env.example`
 - Create: `docs/operations/forge-helix-vault.md`
 
-- [ ] Write failing tests for dry-run reconciliation, bounded page size, orphan reporting, degraded repair, quarantine reporting, redacted logs, and cold-only disaster recovery.
-- [ ] Add dry-run-by-default commands that reconcile authority/hot/cold evidence without deleting objects.
-- [ ] Require explicit object digest and receipt chain head for any repair; never accept a broad prefix as a destructive target.
-- [ ] Document least-privilege credentials, retention/versioning/object-lock recommendations, max object size, retry caps, provider request budgets, alerts, and rotation/revocation.
-- [ ] Document the exact environment contract without secret values.
-- [ ] Run script tests, the full Helix suite, typecheck, and build.
+- [x] Write failing tests for dry-run reconciliation, bounded page size, orphan reporting, degraded repair, quarantine reporting, redacted logs, and cold-only disaster recovery. RED evidence: the operator suite failed because `./operator` did not exist; both CLI suites then failed because their scripts did not exist; catalog adapter tests failed because no store exposed `listPage`.
+- [x] Add dry-run-by-default commands that reconcile authority/hot/cold evidence without deleting objects.
+- [x] Require explicit object digest and receipt chain head for any repair; never accept a broad prefix as a destructive target.
+- [x] Document least-privilege credentials, retention/versioning/object-lock recommendations, max object size, retry caps, provider request budgets, alerts, and rotation/revocation.
+- [x] Document the exact environment contract without secret values.
+- [x] Run script tests, the full Helix suite, typecheck, and build. Result: 5 operator CLI tests passed; full gate passed 48 test files plus 1 disposable Neon integration skipped (275 passed, 1 skipped); typecheck and production build passed; npm audit reported 0 vulnerabilities.
 
 ### Task 8: Provision, deploy, and prove cold recovery
 

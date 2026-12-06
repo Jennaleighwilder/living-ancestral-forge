@@ -239,6 +239,30 @@ describe("NeonHelixIdentityStore", () => {
     expect(() => (record!.transitions as HelixTransitionReceipt[]).push(command.transition)).toThrow();
   });
 
+  it("lists a bounded authority page in canonical digest order", async () => {
+    const registered = createRegisteredObject({ metadata, registeredAt: T0 });
+    const calls: Array<{ statement: string; parameters: readonly unknown[] }> = [];
+    const query: HelixSqlQuery = async (statement, parameters = []) => {
+      calls.push({ statement, parameters });
+      if (statement.includes("ORDER BY object_sha256")) {
+        return [{ object_sha256: DIGEST_A }, { object_sha256: DIGEST_B }];
+      }
+      return [{
+        identity_json: registered.identity,
+        hot_json: null,
+        cold_json: null,
+        transitions: [],
+        recoveries: [],
+      }];
+    };
+    const page = await new NeonHelixIdentityStore(query).listPage({
+      afterObjectSha256: null,
+      limit: 1,
+    });
+    expect(page).toEqual({ records: [registered], nextCursor: DIGEST_A });
+    expect(calls[0].parameters).toEqual([null, 2]);
+  });
+
   it("validates a command before invoking the durable CAS function", async () => {
     const registered = createRegisteredObject({ metadata, registeredAt: T0 });
     const command = verifiedTransition(registered.identity);

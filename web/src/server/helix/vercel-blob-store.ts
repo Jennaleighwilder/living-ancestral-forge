@@ -3,10 +3,11 @@ import { Buffer } from "node:buffer";
 import {
   BlobPreconditionFailedError,
   get as blobGet,
+  list as blobList,
   put as blobPut,
 } from "@vercel/blob";
 
-import { HelixError, type HelixLocationReceipt } from "./contracts";
+import { HelixError, HelixObjectKeySchema, type HelixLocationReceipt } from "./contracts";
 import {
   collectBoundedWebStream,
   createLocationReceipt,
@@ -15,7 +16,9 @@ import {
   verifyObjectBytes,
   type HelixObjectPutRequest,
   type HelixObjectReadRequest,
-  type HelixObjectStore,
+  type HelixObjectCatalog,
+  type HelixObjectCatalogPage,
+  type HelixObjectCatalogRequest,
   type ValidatedHelixObjectPut,
 } from "./object-store";
 
@@ -45,12 +48,23 @@ export interface HelixBlobGetResult {
   };
 }
 
+export interface HelixBlobListResult {
+  readonly pathnames: readonly string[];
+  readonly cursor?: string;
+  readonly hasMore: boolean;
+}
+
 export interface HelixBlobClient {
   put(pathname: string, body: Uint8Array, options: HelixBlobPutOptions): Promise<HelixBlobPutResult>;
   get(
     pathname: string,
     options: { readonly access: "private"; readonly useCache: false },
   ): Promise<HelixBlobGetResult | null>;
+  list?(options: {
+    readonly prefix: "helix/v1/sha256/";
+    readonly limit: number;
+    readonly cursor?: string;
+  }): Promise<HelixBlobListResult>;
 }
 
 export interface VercelBlobHelixStoreOptions {
@@ -81,6 +95,14 @@ const defaultClient: HelixBlobClient = {
       },
     };
   },
+  async list(options) {
+    const result = await blobList(options);
+    return {
+      pathnames: result.blobs.map((blob) => blob.pathname),
+      ...(result.cursor ? { cursor: result.cursor } : {}),
+      hasMore: result.hasMore,
+    };
+  },
 };
 
 function isPreconditionFailure(error: unknown): boolean {
@@ -88,7 +110,7 @@ function isPreconditionFailure(error: unknown): boolean {
     || (error instanceof Error && error.name === "BlobPreconditionFailedError");
 }
 
-export class VercelBlobHelixStore implements HelixObjectStore {
+export class VercelBlobHelixStore implements HelixObjectCatalog {
   readonly custodian = "hot" as const;
   readonly provider = "vercel-blob" as const;
 
@@ -150,6 +172,23 @@ export class VercelBlobHelixStore implements HelixObjectStore {
   async read(request: HelixObjectReadRequest): Promise<Uint8Array> {
     const validated = validateObjectRead(request, this.maximumBytes);
     return (await this.readVerified(validated)).bytes;
+  }
+
+  async listPage(request: HelixObjectCatalogRequest): Promise<HelixObjectCatalogPage> {
+    if (!Number.isSafeInteger(request.limit) || request.limit < 1 || request.limit > 1_000) {
+      throw new HelixError("CONFIGURATION_MISSING", "Private Blob catalog limit must be between 1 and 1000");
+    }
+    if (!this.client.list) throw new HelixError("CONFIGURATION_MISSING", "Private Blob catalog client is unavailable");
+    const result = await this.client.list({
+      prefix: "helix/v1/sha256/",
+      limit: request.limit,
+      ...(request.cursor ? { cursor: request.cursor } : {}),
+    });
+    const objectKeys = result.pathnames.map((pathname) => HelixObjectKeySchema.parse(pathname));
+    if (result.hasMore && !result.cursor) {
+      throw new HelixError("HOT_CUSTODY_FAILED", "Private Blob catalog omitted its continuation cursor");
+    }
+    return { objectKeys, nextCursor: result.hasMore ? result.cursor ?? null : null };
   }
 
   private async readVerified(

@@ -11,6 +11,9 @@
     "media:provenance": "node --test ../scripts/media_provenance.test.mjs ../scripts/runtime_media.test.mjs ../scripts/build_frame_atlases.test.mjs ../scripts/build_twin_inspection_cut_paper_frames.test.mjs ../scripts/build_public_approach_cut_paper_frames.test.mjs ../scripts/public_corridor_media.test.mjs ../scripts/build_chamber_restored_cut_paper_frames.test.mjs ../scripts/restoration_chamber_media.test.mjs ../scripts/build_scribe_arrives_cut_paper_frames.test.mjs ../scripts/build_admission_aborted_cut_paper_frames.test.mjs ../scripts/build_lineage_rooted_cut_paper_frames.test.mjs ../scripts/build_inherited_memory_cut_paper_frames.test.mjs ../scripts/admission_archive_media.test.mjs ../scripts/room_one_audio.test.mjs ../scripts/room_two_media.test.mjs",
     "media:atlas": "node ../scripts/build_frame_atlases.mjs",
     "media:budget": "node ../scripts/check_media_budget.mjs",
+    "helix:reconcile": "tsx ../scripts/helix_reconcile.mjs",
+    "helix:cold-recovery": "tsx ../scripts/helix_cold_recovery.mjs",
+    "helix:operator:test": "node --test ../scripts/helix_reconcile.test.mjs ../scripts/helix_cold_recovery.test.mjs",
     "dev": "next dev",
     "test": "npm run deployment:contract && npm run schemas:check && vitest run",
     "typecheck": "tsc --noEmit",
@@ -38,6 +41,7 @@
     "jsdom": "27.2.0",
     "json-schema-to-ts": "3.1.1",
     "sharp": "0.35.6",
+    "tsx": "4.23.15",
     "typescript": "5.9.3",
     "vitest": "5.1.2"
   },

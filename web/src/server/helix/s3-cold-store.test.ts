@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import {
   GetObjectCommand,
   HeadObjectCommand,
+  ListObjectsV2Command,
   PutObjectCommand,
 } from "@aws-sdk/client-s3";
 import { describe, expect, it } from "vitest";
@@ -235,5 +236,31 @@ describe("S3ColdHelixStore", () => {
       now: () => NOW,
     }).read({ objectSha256: DIGEST, byteCount: BYTES.byteLength }))
       .rejects.toSatisfy(expectCode("OBJECT_TOO_LARGE"));
+  });
+
+  it("lists only canonical Helix keys with the provider continuation token", async () => {
+    const client: HelixS3Client = {
+      async send(command) {
+        expect(command).toBeInstanceOf(ListObjectsV2Command);
+        expect((command as ListObjectsV2Command).input).toEqual({
+          Bucket: "forge-cold-test",
+          Prefix: "helix/v1/sha256/",
+          MaxKeys: 2,
+          ContinuationToken: "next",
+        });
+        return { Contents: [{ Key: KEY }], IsTruncated: true, NextContinuationToken: "after" };
+      },
+    };
+    const store = new S3ColdHelixStore({
+      client,
+      bucket: "forge-cold-test",
+      maximumBytes: 32,
+      serverSideEncryption: "AES256",
+      now: () => NOW,
+    });
+    await expect(store.listPage({ cursor: "next", limit: 2 })).resolves.toEqual({
+      objectKeys: [KEY],
+      nextCursor: "after",
+    });
   });
 });

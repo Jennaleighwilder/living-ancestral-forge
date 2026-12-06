@@ -23,6 +23,9 @@ import {
   type HelixTransitionCommand,
   type HelixTransitionResult,
   type StoredHelixObject,
+  type HelixIdentityCatalog,
+  type HelixIdentityCatalogPage,
+  type HelixIdentityCatalogRequest,
 } from "./identity-store";
 
 export const HELIX_SCHEMA_STATEMENTS = [
@@ -389,6 +392,14 @@ const READ_OBJECT_SQL = `
   WHERE o.object_sha256 = $1
 `;
 
+const LIST_OBJECTS_SQL = `
+  SELECT object_sha256
+  FROM helix_v1_objects
+  WHERE ($1::text IS NULL OR object_sha256 > $1::text)
+  ORDER BY object_sha256 ASC
+  LIMIT $2::integer
+`;
+
 const REGISTER_SQL = `
   SELECT helix_v1_register(
     $1, $2::bigint, $3, $4, $5, $6::integer, $7,
@@ -441,7 +452,7 @@ function parseRecord(row: Record<string, unknown>): StoredHelixObject {
   });
 }
 
-export class NeonHelixIdentityStore implements HelixIdentityStore {
+export class NeonHelixIdentityStore implements HelixIdentityStore, HelixIdentityCatalog {
   readonly durability = "durable" as const;
 
   constructor(
@@ -496,6 +507,26 @@ export class NeonHelixIdentityStore implements HelixIdentityStore {
     const digest = HelixDigestSchema.parse(objectSha256);
     const rows = await this.query(READ_OBJECT_SQL, [digest]);
     return rows.length === 0 ? null : parseRecord(rows[0]);
+  }
+
+  async listPage(request: HelixIdentityCatalogRequest): Promise<HelixIdentityCatalogPage> {
+    if (!Number.isSafeInteger(request.limit) || request.limit < 1 || request.limit > 100) {
+      throw new TypeError("Helix authority page limit must be between 1 and 100");
+    }
+    const after = request.afterObjectSha256 === null
+      ? null
+      : HelixDigestSchema.parse(request.afterObjectSha256);
+    const rows = await this.query(LIST_OBJECTS_SQL, [after, request.limit + 1]);
+    const selected = rows.slice(0, request.limit).map((row) => HelixDigestSchema.parse(row.object_sha256));
+    const records = await Promise.all(selected.map(async (digest) => {
+      const record = await this.read(digest);
+      if (!record) throw new Error("Helix object vanished during catalog read");
+      return record;
+    }));
+    return {
+      records,
+      nextCursor: rows.length > request.limit ? selected.at(-1) ?? null : null,
+    };
   }
 
   async compareAndSwap(command: HelixTransitionCommand): Promise<HelixTransitionResult> {
