@@ -10,9 +10,9 @@ from api.forge_runtime import handler
 
 
 class WebApiTests(unittest.TestCase):
-    def test_vercel_entrypoint_targets_the_stateless_handler(self):
+    def test_vercel_uses_file_based_api_functions_instead_of_one_catch_all_entrypoint(self):
         pyproject = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
-        self.assertEqual(pyproject["tool"]["vercel"]["entrypoint"], "api.forge_runtime:handler")
+        self.assertNotIn("vercel", pyproject.get("tool", {}))
 
     @classmethod
     def setUpClass(cls):

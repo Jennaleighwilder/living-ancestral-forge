@@ -8,9 +8,6 @@ version = "0.1.0"
 description = "Evidence-bound evolutionary program foundry vertical slice"
 requires-python = ">=3.11"
 
-[tool.vercel]
-entrypoint = "api.forge_runtime:handler"
-
 [tool.setuptools.packages.find]
 where = ["src"]
 
