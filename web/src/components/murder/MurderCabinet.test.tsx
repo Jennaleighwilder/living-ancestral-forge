@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { createHash } from "node:crypto";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type {
@@ -8,7 +9,11 @@ import type {
   MurderSession,
   MurderVerificationKey,
 } from "../../lib/murder/contracts";
-import { MurderCabinet, type MurderCabinetTransport } from "./MurderCabinet";
+import {
+  fetchMurderCabinetTransport,
+  MurderCabinet,
+  type MurderCabinetTransport,
+} from "./MurderCabinet";
 
 const RUN_ID = `sha256:${"1".repeat(64)}`;
 const SESSION_ID = `sha256:${"2".repeat(64)}`;
@@ -82,6 +87,8 @@ function transport(overrides: Partial<MurderCabinetTransport> = {}): MurderCabin
       filename: "full-murder-fixture.wren-gift",
       archiveSha256: "a".repeat(64),
       giftRootSha256: "b".repeat(64),
+      custodyObjectSha256: "a".repeat(64),
+      custodyReceiptId: "c".repeat(64),
     })),
     ...overrides,
   };
@@ -89,9 +96,63 @@ function transport(overrides: Partial<MurderCabinetTransport> = {}): MurderCabin
 
 const transform = vi.fn(async () => Array.from({ length: 33 }, (_, index) => `voice-${index + 1}`));
 
-afterEach(() => window.sessionStorage.clear());
+afterEach(() => {
+  window.sessionStorage.clear();
+  vi.unstubAllGlobals();
+});
 
 describe("signed Russian-doll Murder cabinet", () => {
+  it("refuses a final gift response that is not bound to verified dual custody", async () => {
+    const bytes = new TextEncoder().encode("sealed-final-gift");
+    const sha256 = createHash("sha256").update(bytes).digest("hex");
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(bytes, {
+      status: 200,
+      headers: {
+        "content-type": "application/vnd.wrentech.wren-gift",
+        "content-disposition": 'attachment; filename="full-murder-fixture.wren-gift"',
+        "x-wren-gift-sha256": `sha256:${sha256}`,
+        "x-wren-gift-root": `sha256:${"b".repeat(64)}`,
+      },
+    })));
+
+    await expect(fetchMurderCabinetTransport.artifact(
+      SESSION_ID,
+      "browser-session-custody",
+      { run_id: RUN_ID },
+    )).rejects.toThrow(/dual custody/i);
+  });
+
+  it("accepts the final gift only when Wren bytes and Helix custody receipts agree", async () => {
+    const bytes = new TextEncoder().encode("sealed-final-gift");
+    const sha256 = createHash("sha256").update(bytes).digest("hex");
+    const custodyReceiptId = "c".repeat(64);
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(bytes, {
+      status: 200,
+      headers: {
+        "content-type": "application/vnd.wrentech.wren-gift",
+        "content-disposition": 'attachment; filename="full-murder-fixture.wren-gift"',
+        "x-wren-gift-sha256": `sha256:${sha256}`,
+        "x-wren-gift-root": `sha256:${"b".repeat(64)}`,
+        "x-helix-object-sha256": `sha256:${sha256}`,
+        "x-helix-receipt-id": `sha256:${custodyReceiptId}`,
+        "x-helix-custody": "dual",
+      },
+    })));
+    const createObjectURL = vi.fn(() => "blob:dual-custody-gift");
+    vi.stubGlobal("URL", { ...URL, createObjectURL });
+
+    await expect(fetchMurderCabinetTransport.artifact(
+      SESSION_ID,
+      "browser-session-custody",
+      { run_id: RUN_ID },
+    )).resolves.toMatchObject({
+      href: "blob:dual-custody-gift",
+      archiveSha256: sha256,
+      custodyObjectSha256: sha256,
+      custodyReceiptId,
+    });
+  });
+
   it("conducts Room Seven only with the verified Mirror pre-seal and six resumed room receipts", async () => {
     let chain = HEAD;
     const admitted = Array.from({ length: 6 }, (_, index) => {
@@ -190,6 +251,7 @@ describe("signed Russian-doll Murder cabinet", () => {
     const download = await screen.findByRole("link", { name: "Download full-murder-fixture.wren-gift" });
     expect(download).toHaveAttribute("href", "blob:sealed-wren-gift");
     expect(download).toHaveAttribute("download", "full-murder-fixture.wren-gift");
+    expect(screen.getByText(`dual-custody:${"c".repeat(64)}`)).toBeVisible();
     expect(cabinetTransport.artifact).toHaveBeenCalledWith(
       SESSION_ID,
       "browser-session-conductor",

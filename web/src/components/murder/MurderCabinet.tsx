@@ -71,6 +71,8 @@ export interface MurderCabinetTransport {
     readonly filename: string;
     readonly archiveSha256: string;
     readonly giftRootSha256: string;
+    readonly custodyObjectSha256: string;
+    readonly custodyReceiptId: string;
   }>;
 }
 
@@ -162,14 +164,28 @@ export const fetchMurderCabinetTransport: MurderCabinetTransport = {
       }
       throw new Error(message);
     }
+    if (response.headers.get("x-helix-custody") !== "dual") {
+      throw new Error("Final Murder gift response did not prove dual custody");
+    }
+    if (response.headers.get("content-type")?.split(";", 1)[0]
+      !== "application/vnd.wrentech.wren-gift") {
+      throw new Error("Final Murder gift response has the wrong artifact type");
+    }
     const disposition = /^attachment; filename="([A-Za-z0-9._-]+\.wren-gift)"$/
       .exec(response.headers.get("content-disposition") ?? "");
     const archive = /^sha256:([0-9a-f]{64})$/
       .exec(response.headers.get("x-wren-gift-sha256") ?? "");
     const root = /^sha256:([0-9a-f]{64})$/
       .exec(response.headers.get("x-wren-gift-root") ?? "");
-    if (!disposition || !archive || !root) {
+    const custodyObject = /^sha256:([0-9a-f]{64})$/
+      .exec(response.headers.get("x-helix-object-sha256") ?? "");
+    const custodyReceipt = /^sha256:([0-9a-f]{64})$/
+      .exec(response.headers.get("x-helix-receipt-id") ?? "");
+    if (!disposition || !archive || !root || !custodyObject || !custodyReceipt) {
       throw new Error("Final Murder gift response did not carry its signed download identity");
+    }
+    if (custodyObject[1] !== archive[1]) {
+      throw new Error("Final Murder gift and Helix custody digests disagree");
     }
     const bytes = await response.arrayBuffer();
     const observed = await crypto.subtle.digest("SHA-256", bytes);
@@ -183,6 +199,8 @@ export const fetchMurderCabinetTransport: MurderCabinetTransport = {
       filename: disposition[1],
       archiveSha256: archive[1],
       giftRootSha256: root[1],
+      custodyObjectSha256: custodyObject[1],
+      custodyReceiptId: custodyReceipt[1],
     };
   },
 };
@@ -342,6 +360,8 @@ export function MurderCabinet({
     filename: string;
     archiveSha256: string;
     giftRootSha256: string;
+    custodyObjectSha256: string;
+    custodyReceiptId: string;
   }> | null>(null);
   const [sensoryByRoom, setSensoryByRoom] = useState<Readonly<Partial<Record<RoomNumber, {
     readonly plan: MurderCuePlan;
@@ -701,6 +721,7 @@ export function MurderCabinet({
           <>
             <a href={artifactDownload.href} download={artifactDownload.filename}>Download {artifactDownload.filename}</a>
             <small><code>sha256:{artifactDownload.archiveSha256}</code></small>
+            <small><code>dual-custody:{artifactDownload.custodyReceiptId}</code></small>
           </>
         ) : null}
       </div>
