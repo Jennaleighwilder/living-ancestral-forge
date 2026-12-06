@@ -7,6 +7,9 @@ name = "ancestral-program-forge"
 version = "0.1.0"
 description = "Evidence-bound evolutionary program foundry vertical slice"
 requires-python = ">=3.11"
+dependencies = [
+  "cryptography==50.0.2",
+]
 
 [tool.vercel]
 entrypoint = "api.runtime:handler"

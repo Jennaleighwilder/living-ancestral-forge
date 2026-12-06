@@ -4,6 +4,7 @@ import io
 import hashlib
 import json
 import threading
+import tomllib
 import unittest
 import urllib.error
 import urllib.request
@@ -18,6 +19,15 @@ from tests.test_mirror_gift import _digest, _observations, _reflection_batch
 
 
 class MirrorWebApiTests(unittest.TestCase):
+    def test_python_package_declares_the_signature_verifier_dependency(self) -> None:
+        pyproject = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
+
+        dependencies = pyproject["project"].get("dependencies", [])
+        self.assertTrue(
+            any(dependency.startswith("cryptography") for dependency in dependencies),
+            "the deployed Mirror runtime must install cryptography before importing the Murder capsule",
+        )
+
     def test_vercel_runs_the_gift_compiler_with_the_same_bounded_python_contract(self) -> None:
         config = json.loads(Path("vercel.json").read_text(encoding="utf-8"))
 
