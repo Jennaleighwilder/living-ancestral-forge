@@ -4,6 +4,7 @@ import test from "node:test";
 
 const packageJsonUrl = new URL("../web/package.json", import.meta.url);
 const environmentExampleUrl = new URL("../web/.env.example", import.meta.url);
+const vercelConfigUrl = new URL("../vercel.json", import.meta.url);
 
 test("production build regenerates and verifies derived evidence before compiling", async () => {
   const packageJson = JSON.parse(await readFile(packageJsonUrl, "utf8"));
@@ -32,4 +33,14 @@ test("production environment example declares every Murder authority boundary", 
     ].filter((name) => !declared.has(name)),
     [],
   );
+});
+
+test("Python engine functions exclude presentation media from their bundles", async () => {
+  const config = JSON.parse(await readFile(vercelConfigUrl, "utf8"));
+  for (const route of ["api/forge_runtime.py", "api/mirror_runtime.py"]) {
+    const excluded = config.functions?.[route]?.excludeFiles;
+    assert.equal(typeof excluded, "string", `${route} must declare excludeFiles`);
+    assert.match(excluded, /(?:^|[,{])media\/\*\*(?:[,}]|$)/u, `${route} must exclude media/**`);
+    assert.match(excluded, /(?:^|[,{])web\/\*\*(?:[,}]|$)/u, `${route} must exclude web/**`);
+  }
 });

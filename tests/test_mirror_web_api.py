@@ -23,7 +23,7 @@ class MirrorWebApiTests(unittest.TestCase):
 
         self.assertEqual(config["functions"]["api/mirror_runtime.py"], {
             "maxDuration": 60,
-            "excludeFiles": "{docs/**,media-production/**,scripts/**,tests/**,web/**}",
+            "excludeFiles": "{docs/**,kernel/**,media/**,media-production/**,scripts/**,tests/**,web/**}",
         })
 
     @classmethod
