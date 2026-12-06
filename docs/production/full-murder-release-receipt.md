@@ -2,13 +2,28 @@
 
 Date: 2026-12-06
 
-Source commit: `b0b9221d492cf45dfec792f7e905a3934c1029c4`
+Implementation commit: `b0b9221d492cf45dfec792f7e905a3934c1029c4`
+
+Preview source commit: `3cafc37`
 
 Branch: `forge-helix-vault`
 
 ## Release status
 
-`[PARTIAL]` The complete local authority path is verified. A production preview, durable production ledger, real Mirror-engine verification, Helix deposit, and downloadable production `.wren-gift` have not yet been exercised together. This receipt does not call the build deployed or the final artifact released.
+`[PARTIAL]` The complete local authority path is verified and the exact receipt commit has built successfully as a protected Vercel preview. The preview deliberately fails closed because its durable production ledger, signing authority, scramble secret, and Helix vault are not configured. Real Mirror-engine verification, Helix deposit, and a downloadable production `.wren-gift` have therefore not yet been exercised together. This receipt calls the preview deployed; it does not call the production authority commissioned or the final artifact released.
+
+## `[VERIFIED]` Protected Vercel preview and fail-closed boundary
+
+- Deployment: `dpl_AzrZScNKdqYZ5aT6DQQHbuo7NHkP`.
+- URL: `https://living-ancestral-forge-aerftyeen.vercel.app`.
+- Target: Vercel Preview, protected by Vercel Authentication.
+- Git source: `Jennaleighwilder/living-ancestral-forge`, branch `forge-helix-vault`, commit `3cafc37`.
+- Vercel cloned the exact branch and commit and reported `READY` after a 41-second build.
+- The optimized deployment compiled the root page and every Murder, Mirror, render, recovery, evidence, bundle, and artifact route.
+- An authenticated preview request returned HTTP 200 and rendered `Living Ancestral Forge` and `Murder Lock`.
+- An authenticated commission request to `POST /api/murder/sessions` returned HTTP 503 with `Murder authority unavailable`.
+- That refusal is the intended integrity boundary: the preview emitted no session, receipt, verification key, or artifact while durable storage and signing material were absent.
+- Vercel Authentication remains enabled. No automation bypass secret remains on the project.
 
 ## `[VERIFIED]` Murder kernel and signed room lifecycle
 
@@ -82,4 +97,4 @@ The remaining production proof requires all of the following in one preview depl
 5. the configured Helix vault and retention policy;
 6. one clean browser run through six rooms, seven Mirror observations, signed `HARMONY`, artifact deposit, download, offline `murder/verify.mjs`, and recorded deployment/artifact hashes.
 
-Until that path is run, the accurate release state is local-core verified and production release pending.
+Until that path is run, the accurate release state is local core verified, protected preview verified/fail-closed, and production release pending.
