@@ -1,0 +1,305 @@
+{
+  "schema": "living_ancestral_forge_asset_receipt/v1",
+  "contract_id": "scar-applied-archived",
+  "cue_map_version": 1,
+  "cue_id": "scar-applied",
+  "event_type": "public.case_failed",
+  "actor": "candidate",
+  "states": {
+    "beginning": "PUBLIC_CASE_ACTIVE",
+    "irreversible": "SCAR_APPLIED",
+    "end": "SCAR_ARCHIVED"
+  },
+  "frame_count": 36,
+  "fps": 12,
+  "safe_cuts": [
+    {
+      "cut_id": "beginning",
+      "frame": 0,
+      "state_id": "PUBLIC_CASE_ACTIVE"
+    },
+    {
+      "cut_id": "scar-applied",
+      "frame": 17,
+      "state_id": "SCAR_APPLIED"
+    },
+    {
+      "cut_id": "end",
+      "frame": 35,
+      "state_id": "SCAR_ARCHIVED"
+    }
+  ],
+  "dope_sheet": {
+    "path": "dope-sheets/scar-applied.json",
+    "sha256": "994d532dfeeeab9ce245da1dc8ba20f1f3edd2d6457ed47d7ba460533f7866a5"
+  },
+  "capture": {
+    "method": "authored_cut_paper",
+    "camera": "locked macro body 02",
+    "exposure": "authored fixed paper palette",
+    "lighting": "registered red side light"
+  },
+  "source_frames": [
+    {
+      "frame": 0,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0000.png",
+      "sha256": "02c735038af9ba853382e60c2960ec817f166b4c0330c44d912cfdea4a2c5014"
+    },
+    {
+      "frame": 1,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0001.png",
+      "sha256": "02c735038af9ba853382e60c2960ec817f166b4c0330c44d912cfdea4a2c5014"
+    },
+    {
+      "frame": 2,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0002.png",
+      "sha256": "02c735038af9ba853382e60c2960ec817f166b4c0330c44d912cfdea4a2c5014"
+    },
+    {
+      "frame": 3,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0003.png",
+      "sha256": "7defbb550570e6d1b4248fb82b78b755b01ed8c6ba2d0532863edef92ac10c54"
+    },
+    {
+      "frame": 4,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0004.png",
+      "sha256": "7defbb550570e6d1b4248fb82b78b755b01ed8c6ba2d0532863edef92ac10c54"
+    },
+    {
+      "frame": 5,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0005.png",
+      "sha256": "46a27d38fb226de8f9b561027527f5e66b468c36040a4519edfd4f8476705dc5"
+    },
+    {
+      "frame": 6,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0006.png",
+      "sha256": "17b54895b5b06a01f3b4d168d35f36be874d494d33f5ef76def51ad0c5d475f0"
+    },
+    {
+      "frame": 7,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0007.png",
+      "sha256": "17b54895b5b06a01f3b4d168d35f36be874d494d33f5ef76def51ad0c5d475f0"
+    },
+    {
+      "frame": 8,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0008.png",
+      "sha256": "7918d4d1304027cd68ea885a6bc2490ea914a1cf78b378b702ddb64481eac608"
+    },
+    {
+      "frame": 9,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0009.png",
+      "sha256": "cf581d1cdd3776b575202a6c35755c2fda3e0a4965ee30a068e05b0412ed65eb"
+    },
+    {
+      "frame": 10,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0010.png",
+      "sha256": "cf581d1cdd3776b575202a6c35755c2fda3e0a4965ee30a068e05b0412ed65eb"
+    },
+    {
+      "frame": 11,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0011.png",
+      "sha256": "2badc7b531f5d44afefc0a27a0bf25ec3da75f225f3789bd9e143b56fbc649c1"
+    },
+    {
+      "frame": 12,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0012.png",
+      "sha256": "df027ef367f41c1366fd4b3a30a7c9f5b0a631c5080d4b1041d3987d1e8f8846"
+    },
+    {
+      "frame": 13,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0013.png",
+      "sha256": "df027ef367f41c1366fd4b3a30a7c9f5b0a631c5080d4b1041d3987d1e8f8846"
+    },
+    {
+      "frame": 14,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0014.png",
+      "sha256": "1618829fdd06074a146cce44fc02ec649168755fbe070a87be3ecfd090f5249a"
+    },
+    {
+      "frame": 15,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0015.png",
+      "sha256": "20c6002e73ff58ba2d8f60df44a27763467a50d519843a32e2077105735ef7e5"
+    },
+    {
+      "frame": 16,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0016.png",
+      "sha256": "20c6002e73ff58ba2d8f60df44a27763467a50d519843a32e2077105735ef7e5"
+    },
+    {
+      "frame": 17,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0017.png",
+      "sha256": "8ec1930eff21056630665e2066955be9921dfe7cafef6c78158ad2558ddc3ad0"
+    },
+    {
+      "frame": 18,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0018.png",
+      "sha256": "85172153c01dca2924bc4d1ad21d9c5800ecbd202b4bbd84647a5c67e80d7f80"
+    },
+    {
+      "frame": 19,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0019.png",
+      "sha256": "85172153c01dca2924bc4d1ad21d9c5800ecbd202b4bbd84647a5c67e80d7f80"
+    },
+    {
+      "frame": 20,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0020.png",
+      "sha256": "b9fb9bc63047be7ad85879d815e0822fb3cf073d8c17972a4c054006bfccbc92"
+    },
+    {
+      "frame": 21,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0021.png",
+      "sha256": "b9fb9bc63047be7ad85879d815e0822fb3cf073d8c17972a4c054006bfccbc92"
+    },
+    {
+      "frame": 22,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0022.png",
+      "sha256": "ed6d3daf74fbdba2ebbe8e1f6207bdb843784cd1d7dfa48fb877e5338acd0060"
+    },
+    {
+      "frame": 23,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0023.png",
+      "sha256": "ed6d3daf74fbdba2ebbe8e1f6207bdb843784cd1d7dfa48fb877e5338acd0060"
+    },
+    {
+      "frame": 24,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0024.png",
+      "sha256": "f24c7952185aa954fbb19770adef924a346692098d0df231de7ec3727ef696db"
+    },
+    {
+      "frame": 25,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0025.png",
+      "sha256": "f24c7952185aa954fbb19770adef924a346692098d0df231de7ec3727ef696db"
+    },
+    {
+      "frame": 26,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0026.png",
+      "sha256": "b1134e0c688c1bab6f4670547efb40c76be3b3266f500c857886a9ce20fc5f10"
+    },
+    {
+      "frame": 27,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0027.png",
+      "sha256": "b1134e0c688c1bab6f4670547efb40c76be3b3266f500c857886a9ce20fc5f10"
+    },
+    {
+      "frame": 28,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0028.png",
+      "sha256": "affc0d34d1eb3229e1a72f1bb965fdf14aeae64110f5af905af2c7efd0bedeb1"
+    },
+    {
+      "frame": 29,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0029.png",
+      "sha256": "affc0d34d1eb3229e1a72f1bb965fdf14aeae64110f5af905af2c7efd0bedeb1"
+    },
+    {
+      "frame": 30,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0030.png",
+      "sha256": "b069884b3f17cfde734420e162f10591257ef9ffe33332ee69d630697dfb5949"
+    },
+    {
+      "frame": 31,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0031.png",
+      "sha256": "b069884b3f17cfde734420e162f10591257ef9ffe33332ee69d630697dfb5949"
+    },
+    {
+      "frame": 32,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0032.png",
+      "sha256": "ed03c3ad9edd0aef6e5350240ea9c9bb8c8e6ee8125b807643f6f9c87658a4c6"
+    },
+    {
+      "frame": 33,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0033.png",
+      "sha256": "ed03c3ad9edd0aef6e5350240ea9c9bb8c8e6ee8125b807643f6f9c87658a4c6"
+    },
+    {
+      "frame": 34,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0034.png",
+      "sha256": "fe3630944bceee34b0bbaf4c94f474997c91594e1ef904ccd6eae9edc8c9c2e9"
+    },
+    {
+      "frame": 35,
+      "path": "media/stop-motion/production/scar-applied/frames/frame-0035.png",
+      "sha256": "96012779031a2ec4487089947c5a2e2d6d5166f538f302c5d1a49dbec021ac61"
+    }
+  ],
+  "exports": [
+    {
+      "kind": "motion",
+      "path": "media/scar-applied-evidence-v1/atlas.webp",
+      "sha256": "c191082e10933e90dc0522615639dbff1ed84db27f312ea56bc6caa8e0501792",
+      "width": 4740,
+      "height": 5056,
+      "byte_count": 907000,
+      "codec": "webp-atlas",
+      "represented_states": [
+        "PUBLIC_CASE_ACTIVE",
+        "SCAR_APPLIED",
+        "SCAR_ARCHIVED"
+      ]
+    },
+    {
+      "kind": "poster",
+      "path": "media/scar-applied-evidence-v1/poster.webp",
+      "sha256": "2e6e4895ebaed8938b41527f7d9cd531a02b338b2ac9ef5281993286db033b90",
+      "width": 948,
+      "height": 632,
+      "byte_count": 27874,
+      "codec": "webp",
+      "represented_states": [
+        "PUBLIC_CASE_ACTIVE"
+      ]
+    },
+    {
+      "kind": "reduced_still",
+      "path": "media/scar-applied-evidence-v1/still-beginning.webp",
+      "sha256": "2e6e4895ebaed8938b41527f7d9cd531a02b338b2ac9ef5281993286db033b90",
+      "width": 948,
+      "height": 632,
+      "byte_count": 27874,
+      "codec": "webp",
+      "represented_states": [
+        "PUBLIC_CASE_ACTIVE"
+      ]
+    },
+    {
+      "kind": "reduced_still",
+      "path": "media/scar-applied-evidence-v1/still-scar-applied.webp",
+      "sha256": "862a2f39beb2d180f8e2369fcb7129591cbaaf8a08ebad0621469f7ac9e64e36",
+      "width": 948,
+      "height": 632,
+      "byte_count": 29012,
+      "codec": "webp",
+      "represented_states": [
+        "SCAR_APPLIED"
+      ]
+    },
+    {
+      "kind": "reduced_still",
+      "path": "media/scar-applied-evidence-v1/still-end.webp",
+      "sha256": "f9f3fc662b4b7b34c8b0059fb12e6dfcaa2e4b011902ff272460e8c720c6dbc4",
+      "width": 948,
+      "height": 632,
+      "byte_count": 29122,
+      "codec": "webp",
+      "represented_states": [
+        "SCAR_ARCHIVED"
+      ]
+    }
+  ],
+  "licenses": [
+    {
+      "asset": "Room III failure archive, candidate, two witnesses, one case plate, and one SCAR mechanism",
+      "holder": "Wren Research project",
+      "terms": "original locally authored project asset; no external pixel sources"
+    }
+  ],
+  "evidence_mapping": {
+    "event_ids": [
+      "sha256:455d41e04cf8a733c8b70893653019d28d0c4db92fba6d664f4432b3b80f1f50"
+    ],
+    "evidence_refs": [
+      "event:public.case_failed",
+      "field:expected",
+      "field:actual"
+    ]
+  }
+}

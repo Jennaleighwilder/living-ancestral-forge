@@ -117,6 +117,29 @@
       "proof_layers": []
     },
     {
+      "cue_id": "scar-applied",
+      "event_type": "public.case_failed",
+      "accessible_event_text": "One durable red registry mark is applied to the failed public case plate and archived while the candidate remains unchanged and physically unharmed.",
+      "loading": "lazy",
+      "variants": [
+        {
+          "path": "media/scar-applied-evidence-v1/atlas.webp",
+          "codec": "webp-atlas",
+          "columns": 5,
+          "rows": 8,
+          "frame_width": 948,
+          "frame_height": 632
+        }
+      ],
+      "poster": "media/scar-applied-evidence-v1/poster.webp",
+      "reduced_stills": [
+        "media/scar-applied-evidence-v1/still-beginning.webp",
+        "media/scar-applied-evidence-v1/still-scar-applied.webp",
+        "media/scar-applied-evidence-v1/still-end.webp"
+      ],
+      "proof_layers": []
+    },
+    {
       "cue_id": "chamber-restored",
       "event_type": "rollback.restored",
       "accessible_event_text": "Four custodians return six displaced fragments, lock the restored chamber, and close the equality seal only when the recorded before and after hashes match.",

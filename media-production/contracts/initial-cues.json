@@ -99,7 +99,7 @@
         { "cut_id": "end", "frame": 35, "state_id": "SCAR_ARCHIVED" }
       ],
       "dope_sheet_path": "dope-sheets/scar-applied.json",
-      "capture": { "method": "photographed_practical", "camera": "locked macro body 02", "exposure": "manual fixed exposure", "lighting": "registered red side light" },
+      "capture": { "method": "authored_cut_paper", "camera": "locked macro body 02", "exposure": "authored fixed paper palette", "lighting": "registered red side light" },
       "evidence_mapping": { "evidence_view": "public-case", "evidence_refs": ["event:public.case_failed", "field:expected", "field:actual"] }
     },
     {
