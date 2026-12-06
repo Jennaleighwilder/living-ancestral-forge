@@ -94,6 +94,25 @@ export async function POST(
         verification_key: runtimeState.authority.verificationKey(),
       },
     });
+    const objectSha256 = `sha256:${artifact.archiveSha256}` as const;
+    const custody = await runtimeState.artifactVault.deposit({
+      bytes: artifact.bytes,
+      metadata: {
+        object_sha256: objectSha256,
+        byte_count: artifact.bytes.byteLength,
+        media_type: "application/vnd.wrentech.wren-gift",
+        semantic_role: "wren-gift",
+        run_id: input.run_id,
+        generation: 1,
+        parent_object_sha256: `sha256:${artifact.parentArchiveSha256}`,
+      },
+    });
+    if (custody.identity.object_sha256 !== objectSha256
+      || custody.identity.state !== "MATERIALIZED_VERIFIED"
+      || custody.transition.object_sha256 !== objectSha256
+      || custody.transition.to_state !== "MATERIALIZED_VERIFIED") {
+      throw new Error("Final Murder gift custody did not reach dual verified state");
+    }
     return new Response(new Uint8Array(artifact.bytes).buffer, {
       status: 200,
       headers: {
@@ -105,6 +124,9 @@ export async function POST(
         "x-parent-wren-gift-sha256": `sha256:${artifact.parentArchiveSha256}`,
         "x-parent-wren-gift-root": `sha256:${artifact.parentGiftRootSha256}`,
         "x-murder-capsule-sha256": `sha256:${artifact.murderCapsuleSha256}`,
+        "x-helix-object-sha256": custody.identity.object_sha256,
+        "x-helix-receipt-id": custody.transition.receipt_id,
+        "x-helix-custody": "dual",
       },
     });
   } catch (error) {

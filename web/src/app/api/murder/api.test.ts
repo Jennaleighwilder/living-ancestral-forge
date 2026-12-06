@@ -27,6 +27,7 @@ const BROWSER_SESSION = "murder-api-browser-session";
 const SENTENCE = "Four silver rivers cross four old valleys before sunrise.";
 const FIXTURE_EVENTS = DomainEventV1Schema.array().parse(pythonProducedEvents);
 const FIXTURE_BUNDLE = RunBundleV1Schema.parse(pythonProducedBundle);
+const depositArtifact = vi.fn();
 
 function digest(value: string): string {
   return createHash("sha256").update(value, "utf8").digest("hex");
@@ -101,6 +102,7 @@ describe("Forge-bound Murder API", () => {
           };
         },
       },
+      artifactVault: { deposit: depositArtifact },
     });
     roomOneEventIds = expectedRoomEventIds(FIXTURE_EVENTS, 1);
   });
@@ -382,7 +384,7 @@ describe("Forge-bound Murder API", () => {
     session = body.session;
   });
 
-  it("downloads a final gift assembled only from the sealed server ledger", async () => {
+  it("withholds a compiled gift until dual custody commits, then retries with identical bytes", async () => {
     const artifactBytes = new TextEncoder().encode("sealed-generation-one-wren-gift");
     const artifactSha = digest("sealed-generation-one-wren-gift");
     const engine = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
@@ -406,9 +408,52 @@ describe("Forge-bound Murder API", () => {
       });
     });
     vi.stubGlobal("fetch", engine);
+    depositArtifact.mockReset();
+    depositArtifact
+      .mockRejectedValueOnce(new Error("private Blob custody unavailable"))
+      .mockRejectedValueOnce(new Error("independent cold custody unavailable"))
+      .mockRejectedValueOnce(new Error("authority custody commit unavailable"))
+      .mockResolvedValueOnce({
+        identity: {
+          object_sha256: `sha256:${artifactSha}`,
+          state: "MATERIALIZED_VERIFIED",
+        },
+        transition: {
+          receipt_id: `sha256:${"6".repeat(64)}`,
+          object_sha256: `sha256:${artifactSha}`,
+          to_state: "MATERIALIZED_VERIFIED",
+        },
+      });
     const previousOrigin = process.env.FORGE_ENGINE_ORIGIN;
     process.env.FORGE_ENGINE_ORIGIN = "https://forge.example";
     try {
+      const artifactRequest = () => request(`/api/murder/sessions/${session.session_id}/artifact`, {
+        run_id: session.run_id,
+        sentence: SENTENCE,
+        mirror_preseal: {
+          seed: 33,
+          narrative_focus: "lineage",
+          run_id: session.run_id,
+          observations: Array.from({ length: 7 }, () => ({})),
+          reflection_batch: {},
+          human_subject_token: `sha256:${"9".repeat(64)}`,
+          consent: {
+            displayed_before_capture: true,
+            verbatim_export_authorized: true,
+            derived_export_authorized: true,
+            ai_handoff_authorized: true,
+          },
+        },
+      });
+      for (const expectedFailure of ["private Blob", "independent cold", "authority"]) {
+        const withheld = await downloadArtifact(
+          artifactRequest(),
+          { params: Promise.resolve({ sessionId: session.session_id }) },
+        );
+        expect(withheld.status, expectedFailure).toBe(503);
+        expect(await withheld.json()).toMatchObject({ error: expect.stringMatching(/custody|unavailable/i) });
+      }
+
       const response = await downloadArtifact(
         request(`/api/murder/sessions/${session.session_id}/artifact`, {
           run_id: session.run_id,
@@ -433,6 +478,24 @@ describe("Forge-bound Murder API", () => {
       expect(response.status).toBe(200);
       expect(new Uint8Array(await response.arrayBuffer())).toEqual(artifactBytes);
       expect(response.headers.get("content-disposition")).toContain("full-murder-api-fixture.wren-gift");
+      expect(response.headers.get("x-helix-object-sha256")).toBe(`sha256:${artifactSha}`);
+      expect(response.headers.get("x-helix-receipt-id")).toBe(`sha256:${"6".repeat(64)}`);
+      expect(response.headers.get("x-helix-custody")).toBe("dual");
+      expect([...response.headers.entries()].join("\n")).not.toMatch(/blob|s3|bucket|store_helix_hot/i);
+      expect(engine).toHaveBeenCalledTimes(4);
+      expect(depositArtifact).toHaveBeenCalledTimes(4);
+      for (const [deposit] of depositArtifact.mock.calls) {
+        expect(deposit.bytes).toEqual(artifactBytes);
+        expect(deposit.metadata).toEqual({
+          object_sha256: `sha256:${artifactSha}`,
+          byte_count: artifactBytes.byteLength,
+          media_type: "application/vnd.wrentech.wren-gift",
+          semantic_role: "wren-gift",
+          run_id: session.run_id,
+          generation: 1,
+          parent_object_sha256: `sha256:${"3".repeat(64)}`,
+        });
+      }
       const engineRequest = JSON.parse(String(engine.mock.calls[0]?.[1]?.body));
       expect(engineRequest.murder.room_receipts).toHaveLength(6);
       expect(engineRequest.murder.conductor_receipt.verdict).toBe("HARMONY");

@@ -131,13 +131,13 @@
 - Modify: `web/src/app/api/murder/sessions/[sessionId]/artifact/route.ts`
 - Modify: `web/src/app/api/murder/api.test.ts`
 
-- [ ] Write failing runtime tests for missing Blob, cold-S3, max-size, and custody-required configuration; prove production refuses a memory identity store.
-- [ ] Write failing API tests proving a compiled gift is withheld when either custodian or the authority commit fails, and that retry returns the identical gift after custody reconciliation.
-- [ ] Construct the production vault lazily from `DATABASE_URL`, Vercel OIDC/Blob store identity, and cold-S3 settings.
-- [ ] After `FinalGiftCompiler` verifies/reassembles the gift, deposit the exact bytes with role `wren-gift`, run/generation/parent bindings, and the final archive digest.
-- [ ] Return the existing gift bytes only after `MATERIALIZED_VERIFIED`; add non-secret `x-helix-object-sha256`, `x-helix-receipt-id`, and `x-helix-custody: dual` headers.
-- [ ] Preserve all existing Wren/Murder headers and exact byte output; do not expose storage URLs or provider IDs.
-- [ ] Run the focused API/runtime suites, full Helix suite, `npm run typecheck`, and `npm run build`.
+- [x] Write failing runtime tests for missing Blob, cold-S3, max-size, and custody-required configuration; prove production refuses a memory identity store. RED evidence: the focused suite failed because `./runtime` did not exist.
+- [x] Write failing API tests proving a compiled gift is withheld when either custodian or the authority commit fails, and that retry returns the identical gift after custody reconciliation. RED evidence: the route returned `200` while the custody double was rejecting.
+- [x] Construct the production vault lazily from `DATABASE_URL`, Vercel OIDC/Blob store identity, and cold-S3 settings.
+- [x] After `FinalGiftCompiler` verifies/reassembles the gift, deposit the exact bytes with role `wren-gift`, run/generation/parent bindings, and the final archive digest.
+- [x] Return the existing gift bytes only after `MATERIALIZED_VERIFIED`; add non-secret `x-helix-object-sha256`, `x-helix-receipt-id`, and `x-helix-custody: dual` headers.
+- [x] Preserve all existing Wren/Murder headers and exact byte output; do not expose storage URLs or provider IDs.
+- [x] Run the focused API/runtime suites, full Helix suite, `npm run typecheck`, and `npm run build`. Result: 10 focused files passed plus 1 live Neon integration skipped (76 passed, 1 skipped); full gate passed 47 files plus 1 skipped (268 passed, 1 skipped); typecheck and production build passed; npm audit reported 0 vulnerabilities.
 
 ### Task 7: Reconciliation, cost guards, and operator receipts
 

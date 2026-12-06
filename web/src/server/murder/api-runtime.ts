@@ -1,4 +1,6 @@
 import { getRunTransport } from "../run-transport/singleton";
+import type { HelixDepositRequest, HelixDepositResult } from "../helix/contracts";
+import { getProductionHelixVault } from "../helix/runtime";
 import { createProductionAuthority, type MurderAuthority } from "./authority";
 import { ForgeBinding } from "./forge-binding";
 import { MirrorEvidenceVerifier } from "./mirror-evidence-verifier";
@@ -27,6 +29,10 @@ export interface MurderConductorEvidenceVerifier {
   ): Promise<MurderConductorEvidenceDecision>;
 }
 
+export interface MurderArtifactVault {
+  deposit(request: HelixDepositRequest): Promise<HelixDepositResult>;
+}
+
 const missingMirrorEngineVerifier: MurderConductorEvidenceVerifier = {
   async verify() {
     throw new Error("FORGE_ENGINE_ORIGIN is required to verify the Mirror pre-seal");
@@ -43,10 +49,17 @@ export interface MurderApiRuntime {
   readonly forge: ForgeBinding;
   readonly rateLimiter: MurderRateLimiter;
   readonly conductorVerifier: MurderConductorEvidenceVerifier;
+  readonly artifactVault: MurderArtifactVault;
 }
 
 let configured: MurderApiRuntime | null = null;
 let production: Promise<MurderApiRuntime> | null = null;
+
+const lazyProductionArtifactVault: MurderArtifactVault = {
+  async deposit(request) {
+    return (await getProductionHelixVault()).deposit(request);
+  },
+};
 
 export function configureMurderApiRuntime(runtime: MurderApiRuntime): void {
   configured = runtime;
@@ -59,6 +72,7 @@ export async function getMurderApiRuntime(): Promise<MurderApiRuntime> {
     forge: new ForgeBinding(getRunTransport()),
     rateLimiter: authority,
     conductorVerifier: productionConductorVerifier(),
+    artifactVault: lazyProductionArtifactVault,
   }));
   return production;
 }
