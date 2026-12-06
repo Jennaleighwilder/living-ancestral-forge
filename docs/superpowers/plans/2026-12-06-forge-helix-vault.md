@@ -61,12 +61,12 @@
 - Create: `web/src/server/helix/identity-store.contract.test.ts`
 - Create: `web/src/server/helix/neon-identity-store.test.ts`
 
-- [ ] Write failing contract tests for idempotent registration, conflicting digest metadata, stale chain heads, illegal state transitions, append-only receipts, duplicate receipt IDs, and concurrent compare-and-swap.
-- [ ] Implement one identity-store interface and a deterministic in-memory implementation used as a real contract target, not as production substitution.
-- [ ] Create Neon tables for objects, semantic bindings, locations, transitions, and recoveries; reject UPDATE/DELETE of receipt/history tables with triggers.
-- [ ] Implement registration and transition SQL functions that row-lock the object, compare the expected chain head, validate the legal transition graph, and append the new receipt atomically.
-- [ ] Make schema migration idempotent and fail when production receives a non-durable authority.
-- [ ] Run the memory contract suite; run Neon integration tests only against an explicitly configured disposable database and record `SKIPPED` with the missing variable when unavailable.
+- [x] Write failing contract tests for idempotent registration, conflicting digest metadata, stale chain heads, illegal state transitions, append-only receipts, duplicate receipt IDs, concurrent compare-and-swap, and cold-to-hot recovery append. RED evidence: the first recovery contract failed with `TypeError: store.appendRecovery is not a function`; durable tests then failed on the absent receipt registry, semantic-binding table, registration function, and recovery function.
+- [x] Implement one identity-store interface and a deterministic in-memory implementation used as a real contract target, not as production substitution.
+- [x] Create Neon tables for objects, immutable semantic bindings, a global receipt registry, locations, transitions, and recoveries; reject UPDATE/DELETE of semantic/evidence/history tables with triggers.
+- [x] Implement registration, transition, and recovery SQL functions that row-lock the object where state changes occur, compare the expected chain head, validate the legal transition graph, and append the new receipt atomically.
+- [x] Make schema migration idempotent and expose durability on the authority interface so production runtime can reject memory authority when Task 6 binds configuration.
+- [x] Run the memory and SQL contract suites: 2 files passed, 13 tests passed. The disposable Neon integration test was `SKIPPED` because `HELIX_TEST_DATABASE_URL` and `HELIX_TEST_DATABASE_DISPOSABLE=1` were not configured. `npm run typecheck` passed.
 
 ### Task 3: Implement immutable hot and cold payload adapters
 
