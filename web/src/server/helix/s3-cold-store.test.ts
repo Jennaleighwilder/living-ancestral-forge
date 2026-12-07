@@ -174,12 +174,12 @@ describe("S3ColdHelixStore", () => {
   });
 
   it("rejects missing versioning, checksum, metadata, and encryption evidence", async () => {
-    for (const drift of [
-      { VersionId: undefined },
-      { ChecksumSHA256: undefined },
-      { ServerSideEncryption: undefined },
-      { Metadata: {} },
-    ]) {
+    for (const [drift, missingField] of [
+      [{ VersionId: undefined }, "VersionId"],
+      [{ ChecksumSHA256: undefined }, "ChecksumSHA256"],
+      [{ ServerSideEncryption: undefined }, "ServerSideEncryption"],
+      [{ Metadata: {} }, "Metadata.helix-sha256"],
+    ] as const) {
       const client: HelixS3Client = {
         async send(command) {
           if (command instanceof PutObjectCommand) return {};
@@ -194,7 +194,11 @@ describe("S3ColdHelixStore", () => {
         maximumBytes: 32,
         serverSideEncryption: "AES256",
         now: () => NOW,
-      }).put(request())).rejects.toSatisfy(expectCode("OBJECT_CORRUPT"));
+      }).put(request())).rejects.toSatisfy((error: unknown) => (
+        error instanceof HelixError
+        && error.code === "OBJECT_CORRUPT"
+        && error.message.includes(missingField)
+      ));
     }
   });
 

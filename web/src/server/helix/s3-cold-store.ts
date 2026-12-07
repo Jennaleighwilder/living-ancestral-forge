@@ -84,19 +84,41 @@ function metadataMatches(
   ETag: string;
   VersionId: string;
 } {
-  return output.ContentLength === request.byteCount
-    && (expectedMediaType === undefined || output.ContentType === expectedMediaType)
-    && typeof output.ContentType === "string"
-    && output.ContentType.length > 0
-    && typeof output.ETag === "string"
-    && output.ETag.length > 0
-    && typeof output.VersionId === "string"
-    && output.VersionId.length > 0
-    && output.ServerSideEncryption === expectedEncryption
-    && (expectedKmsKeyId === undefined || output.SSEKMSKeyId === expectedKmsKeyId)
-    && output.ChecksumSHA256 === checksum
-    && output.Metadata?.["helix-sha256"] === request.objectSha256
-    && output.Metadata?.["helix-byte-count"] === String(request.byteCount);
+  return metadataMismatchFields(
+    output,
+    request,
+    checksum,
+    expectedEncryption,
+    expectedMediaType,
+    expectedKmsKeyId,
+  ).length === 0;
+}
+
+function metadataMismatchFields(
+  output: HeadObjectCommandOutput | GetObjectCommandOutput,
+  request: HelixObjectReadRequest,
+  checksum: string,
+  expectedEncryption: string,
+  expectedMediaType?: string,
+  expectedKmsKeyId?: string,
+): string[] {
+  const fields: string[] = [];
+  if (output.ContentLength !== request.byteCount) fields.push("ContentLength");
+  if (typeof output.ContentType !== "string"
+    || output.ContentType.length === 0
+    || (expectedMediaType !== undefined && output.ContentType !== expectedMediaType)) {
+    fields.push("ContentType");
+  }
+  if (typeof output.ETag !== "string" || output.ETag.length === 0) fields.push("ETag");
+  if (typeof output.VersionId !== "string" || output.VersionId.length === 0) fields.push("VersionId");
+  if (output.ServerSideEncryption !== expectedEncryption) fields.push("ServerSideEncryption");
+  if (expectedKmsKeyId !== undefined && output.SSEKMSKeyId !== expectedKmsKeyId) fields.push("SSEKMSKeyId");
+  if (output.ChecksumSHA256 !== checksum) fields.push("ChecksumSHA256");
+  if (output.Metadata?.["helix-sha256"] !== request.objectSha256) fields.push("Metadata.helix-sha256");
+  if (output.Metadata?.["helix-byte-count"] !== String(request.byteCount)) {
+    fields.push("Metadata.helix-byte-count");
+  }
+  return fields;
 }
 
 async function boundedS3Body(body: unknown, maximumBytes: number): Promise<Uint8Array> {
@@ -238,15 +260,16 @@ export class S3ColdHelixStore implements HelixObjectCatalog {
       if (isMissing(error)) throw new HelixError("OBJECT_MISSING", "Cold object is missing", { cause: error });
       throw new HelixError("COLD_CUSTODY_FAILED", "Cold metadata verification failed", { cause: error });
     }
-    if (!metadataMatches(
+    const headMismatches = metadataMismatchFields(
       head,
       request,
       checksum,
       this.serverSideEncryption,
       expectedMediaType,
       this.sseKmsKeyId,
-    )) {
-      throw new HelixError("OBJECT_CORRUPT", "Cold metadata does not match the Helix identity");
+    );
+    if (headMismatches.length > 0) {
+      throw new HelixError("OBJECT_CORRUPT", `Cold metadata mismatch: ${headMismatches.join(", ")}`);
     }
 
     let object: GetObjectCommandOutput;
