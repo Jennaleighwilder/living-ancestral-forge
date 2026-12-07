@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { ZodError } from "zod";
 
+import { HelixError } from "../helix/contracts";
 import { MurderAuthorityError } from "./authority";
 import { ForgeBindingError } from "./forge-binding";
 import type { MurderApiRuntime } from "./api-runtime";
@@ -77,6 +78,7 @@ export function murderErrorResponse(error: unknown): Response {
   }
   console.error("Murder API request failed", {
     name: error instanceof Error ? error.name : "UnknownError",
+    ...(error instanceof HelixError ? { code: error.code } : {}),
   });
   return Response.json({ error: "Murder authority unavailable" }, { status: 503 });
 }
