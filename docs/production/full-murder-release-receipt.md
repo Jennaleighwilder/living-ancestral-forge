@@ -84,15 +84,15 @@ The local browser authority uses the real WASM kernel, real `MurderAuthority`, E
 - Production configuration fails closed without the database, signing key, scramble secret, and Forge engine boundary.
 - Production rejects a non-durable Murder store.
 
-## `[PARTIAL]` Python laboratory suite
+## `[VERIFIED]` Python laboratory suite
 
 Command: `PYTHONPATH=src python3 -m unittest discover -s tests`
 
-Result: 214/215 tests passed. The single error is not a computational-kernel failure. It requires the unavailable authored presentation file:
+Result: 221/221 tests passed in 156.831 seconds.
 
-`media/stop-motion/preproduction/previsual-manifest-v1.json`
+The previously unavailable authored previsual packet was recovered byte-for-byte from the earlier Full Murder worktree rather than reconstructed. The packet includes `previsual-manifest-v1.json`, both parent motion sources, both extracted endpoint images, all 30 authored collage frames, and the retained Room II source plate. One dataless iCloud frame was explicitly materialized through Finder before copy; every recovered file was then byte-compared against its source. The recovered manifest SHA-256 is `339ba3ab0b748a4b073633b12fcd7a7951117f626cc75e62828c046d47f85ed7`.
 
-No authoritative copy was found, so the file was not reconstructed or guessed. The 39 previously affected instrumentation, parity, and trace tests passed after the sealed Seed-33 reference was regenerated with the project command.
+The formerly failing collage-provenance integration test passed 7/7 before the entire suite was run. The full suite also exercised real local Mirror-final, Mirror-runtime, Forge-runtime, rejection-boundary, and receipt-chain cases. The intentionally invalid receipt and manifest fixtures still report `INVALID` as their expected test evidence; the suite result is clean.
 
 Regenerated reference hashes:
 

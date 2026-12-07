@@ -1,0 +1,446 @@
+{
+  "schema": "living_ancestral_forge_previsual_manifest/v1",
+  "status": "PREVISUAL_ONLY",
+  "production_boundary": "Generated stills and motion tests may guide silhouette, pose, timing, and practical fabrication. They are not runtime production media. Any shipped motion must be rebuilt as photographed practical stop motion or individually authored cut-paper frames with a dope sheet and source-frame custody.",
+  "visual_reference": {
+    "path": "media/stop-motion/preproduction/reference/cabinet-world-v2.png",
+    "sha256": "7d67b7fa5e1cdf35f1de8fceafb563b65cab345f9de474691939faa391bfe2fa",
+    "dimensions": "1672x941",
+    "approval_role": "cabinet-world north star"
+  },
+  "prototype_excluded_from_identity_lock": {
+    "path": "media/stop-motion/preproduction/approved-creature-puppet-kit-v1.png",
+    "sha256": "2d8a7e632563353dc9164d6807d72f87a536feed9c4ef7a9fb3cb3cb8dc7678a",
+    "reason": "exploratory cutout only; superseded for Midjourney-to-Grok previsualization"
+  },
+  "identity_contract": {
+    "actor": "candidate child",
+    "body": "bone-white matte paper-clay hare-moth replacement puppet",
+    "eyes": "exactly three gold bead eyes in a triangular arrangement",
+    "ears": "exactly two long asymmetrical ears",
+    "wings": "exactly four vellum wings with stable black vein geometry",
+    "tail": "one thin tail filament ending in one pearl",
+    "prohibited_drift": [
+      "changed eye count or layout",
+      "changed ear count or silhouette",
+      "changed wing count or vein map",
+      "added or missing limbs",
+      "changed tail terminal",
+      "new costume or ornament",
+      "additional creature"
+    ]
+  },
+  "midjourney": {
+    "identity_batch": {
+      "job_id": "d547b87d-9533-4612-b00a-413777ed83c6",
+      "candidate_count": 4,
+      "selected_index_zero_based": 2,
+      "selected_path": "media/stop-motion/preproduction/midjourney/candidate-child-identity-lock-v1.png",
+      "selected_sha256": "a09d0d41b577ff625450281e9c902b51b8007f713b651ef03a1f50321cf044b8",
+      "selected_dimensions": "1344x896",
+      "selection_reason": "strongest three-eye triangle, four-wing silhouette, pearl-tail read, and cabinet material match"
+    },
+    "room_01_start_batch": {
+      "job_id": "8cdf2ada-29a4-4d75-a391-ee325ec0531e",
+      "candidate_count": 4,
+      "selected_index_zero_based": 1,
+      "selected_path": "media/stop-motion/preproduction/midjourney/room-01-commission-start-v1.png",
+      "selected_sha256": "7f5d9f9b4f5ecfef9a9ed712162b3657823e51a50569fa28dc38a6a3485d6dfd",
+      "selected_dimensions": "1344x896",
+      "selection_reason": "cleanest sleeping silhouette, folded-wing read, attached pearl tail, stable cradle, and least scene drift"
+    },
+    "room_01_end_batch_one": {
+      "job_id": "adf01822-05cb-433b-9f4f-fd2a4010febc",
+      "candidate_count": 4,
+      "status": "REJECTED",
+      "reason": "all four candidates lost the locked three-eye triangular identity"
+    },
+    "room_01_end_batch_two": {
+      "job_id": "8ead3a3a-29bc-40e0-835a-8575a4aa6eff",
+      "candidate_count": 4,
+      "status": "REJECTED",
+      "inspected_index_zero_based": 2,
+      "inspected_path": "media/stop-motion/preproduction/midjourney/room-01-end-rejected-eye-drift-v1.png",
+      "inspected_sha256": "5a86ae70deb1bfbc6490dd5a273a5e4357c2169238f8304310233eaa61313c04",
+      "reason": "the strongest scene match rendered six eye beads instead of the locked three"
+    },
+    "room_01_awakening_endpoint_batch_one": {
+      "job_id": "6ee35b61-5e6a-41f5-9d92-fdc6202044c3",
+      "candidate_count": 4,
+      "status": "REJECTED",
+      "retained_paths": [
+        "media/stop-motion/preproduction/midjourney/room-01-awakening-endpoint-candidate-index1-v1.png",
+        "media/stop-motion/preproduction/midjourney/room-01-awakening-endpoint-candidate-index2-v1.png",
+        "media/stop-motion/preproduction/midjourney/room-01-awakening-endpoint-candidate-v1.png"
+      ],
+      "retained_sha256": [
+        "fd095303fee6c0631973342db485ba40a278b416ead27d2df8576aefdd888084",
+        "ff4df1e79e83b63825521d5416c6ab73135b0c0b0914607c094dec966ac8612f",
+        "2a991bf70b989dabdc4889672907fb0734abbd5a3d3f868ccb4945e5bd072b62"
+      ],
+      "rejection_reasons": [
+        "no candidate preserved exactly three gold eyes in the locked triangle",
+        "two candidates added a fifth or sixth wing",
+        "one candidate rendered malformed digits instead of a clean 33"
+      ]
+    },
+    "room_01_awakening_endpoint_batch_two": {
+      "job_id": "10d8cafa-473d-4424-988e-42e89b11f12b",
+      "candidate_count": 4,
+      "status": "REJECTED",
+      "rejection_reasons": [
+        "no candidate preserved exactly three gold eyes in the locked triangle",
+        "one candidate added a third ear-like head appendage",
+        "the batch cannot serve as a Grok source under the identity contract"
+      ]
+    }
+  },
+  "grok": {
+    "room_01_motion_test_v1": {
+      "chat_id": "922f4572-d63f-4673-874d-39384980c7d3",
+      "request_id": "c1294ef5-1da3-4e70-b659-36258bcee3b9",
+      "source_path": "media/stop-motion/preproduction/midjourney/room-01-commission-start-v1.png",
+      "requested_duration_seconds": 6,
+      "requested_aspect_ratio": "3:2",
+      "requested_audio": false,
+      "status": "REJECTED",
+      "output_path": "media/stop-motion/preproduction/grok/room-01-commission-motion-test-v1.mp4",
+      "output_sha256": "e6768f809fe17e980c490120f4a876ff6b35e4fb322838154c1e2446b5412f3e",
+      "output_dimensions": "1728x1152",
+      "output_duration_seconds": 6.041667,
+      "output_bytes": 6663244,
+      "contact_sheet_path": "media/stop-motion/preproduction/review/room-01/contact-sheet-2fps.png",
+      "contact_sheet_sha256": "27b9c60a2688a8c4580bbb24e30ee196bcaf0df6a892c257793dcf4bb71d99b1",
+      "rejection_reasons": [
+        "the etched 33 begins before the required two-second hold",
+        "the final actor has four visible gold eyes instead of the locked three",
+        "the MP4 contains a nonzero AAC audio stream despite the silent-video request"
+      ]
+    },
+    "room_01_motion_test_v2": {
+      "chat_id": "d6200540-978e-4d3a-bd4d-1475cf67922d",
+      "request_id": "92e667b7-8411-43c7-a9b4-2660d98601bd",
+      "source_paths": [
+        "media/stop-motion/preproduction/midjourney/room-01-commission-start-v1.png",
+        "media/stop-motion/preproduction/midjourney/candidate-child-identity-lock-v1.png"
+      ],
+      "requested_duration_seconds": 6,
+      "requested_aspect_ratio": "3:2",
+      "requested_audio": false,
+      "status": "REJECTED",
+      "output_path": "media/stop-motion/preproduction/grok/room-01-commission-motion-test-v2.mp4",
+      "output_sha256": "fcb72595d567de7f361cd653e5691fcaebfb6a9db7aae79e76c4c7758752eef8",
+      "output_dimensions": "688x464",
+      "output_duration_seconds": 6.041667,
+      "output_bytes": 1207799,
+      "contact_sheet_path": "media/stop-motion/preproduction/review/room-01/contact-sheet-v2-2fps.png",
+      "contact_sheet_sha256": "01201c67a7e96e1e7a1891c349f8d754f6e0365bb0686c9bef759921ca0ecef7",
+      "rejection_reasons": [
+        "the etched 33 appears before the required two-second hold completes",
+        "the final actor resolves to four visible gold eyes instead of the locked three",
+        "the output is 688x464, below the selected source and V1 motion-test dimensions",
+        "the MP4 contains a nonzero AAC audio stream despite the silent-video request"
+      ]
+    },
+    "room_01_etching_microshot_raw_v1": {
+      "chat_id": "215bfc9c-566d-4abc-b951-28ed2dde72de",
+      "request_id": "3c88102c-30a6-4408-aa25-50846a5070ad",
+      "source_path": "media/stop-motion/preproduction/midjourney/room-01-commission-start-v1.png",
+      "requested_action": "etch 33 only while the sleeping actor and camera remain locked",
+      "status": "REJECTED_RAW_RETAINED_FOR_AUTHORED_RETIMING",
+      "output_path": "media/stop-motion/preproduction/grok/room-01-etching-microshot-v1.mp4",
+      "output_sha256": "338492e50ca40c420d1da995c9d78d765462a2e254fbea1114a1ac43804c6574",
+      "output_dimensions": "1152x768",
+      "output_duration_seconds": 6.041667,
+      "output_bytes": 2084324,
+      "contact_sheet_path": "media/stop-motion/preproduction/review/room-01/contact-sheet-etching-v1-2fps.png",
+      "contact_sheet_sha256": "f7f9418f6737afdd3b47f6290cf3f55abac1a45cbe4c60766810856d3608eaab",
+      "rejection_reasons": [
+        "the 33 begins approximately one second before the requested cue",
+        "the MP4 contains a nonzero AAC audio stream despite the silent-video request"
+      ],
+      "retained_strengths": [
+        "the creature remains asleep with stable visible anatomy",
+        "the 33 resolves cleanly once and remains readable",
+        "the camera and cabinet remain visually stable"
+      ]
+    },
+    "room_01_etching_microshot_authored_v1": {
+      "source_path": "media/stop-motion/preproduction/grok/room-01-etching-microshot-v1.mp4",
+      "assembly": "two-second held first frame, raw etching interval retimed to the two-second cue, then held completed frame; audio removed",
+      "status": "PREVISUAL_ACCEPTED",
+      "output_path": "media/stop-motion/preproduction/grok/room-01-etching-microshot-authored-v1.mp4",
+      "output_sha256": "070c793b69ed8ef6d5ceed2a2cc417b4e8117178f0cd2dcbabd5151b9dce1cc9",
+      "output_dimensions": "1152x768",
+      "output_duration_seconds": 6.0,
+      "output_bytes": 1145391,
+      "audio_streams": 0,
+      "contact_sheet_path": "media/stop-motion/preproduction/review/room-01/contact-sheet-etching-authored-v1-2fps.png",
+      "contact_sheet_sha256": "319ff18bcf85c7ab9547736596bf01f6101f2c774b52dd5db7939d43deca68e1",
+      "acceptance_scope": "previsual etching segment only; not runtime production media"
+    },
+    "room_01_ear_twitch_microshot_v1": {
+      "chat_id": "f184f70e-d599-4c45-bd8f-1a2151417dbf",
+      "request_id": "69a49679-8a11-4924-ab50-2d901d83c7d1",
+      "source_path": "media/stop-motion/preproduction/review/room-01/etching-v1-end-frame.png",
+      "requested_action": "two-ear twitch only",
+      "status": "REJECTED",
+      "output_path": "media/stop-motion/preproduction/grok/room-01-ear-twitch-microshot-v1.mp4",
+      "output_sha256": "a9865934490a169d1262b350412c8cf64bf1a69fef3c145c8a4aff28da619e7b",
+      "output_dimensions": "1728x1152",
+      "output_duration_seconds": 6.041667,
+      "output_bytes": 8687685,
+      "contact_sheet_path": "media/stop-motion/preproduction/review/room-01/contact-sheet-ear-twitch-v1-2fps.png",
+      "contact_sheet_sha256": "84e8c839169babbffa61d55bcf59ce7815fe479bacb7ed4ae5dc91c8e172a82b",
+      "rejection_reasons": [
+        "a generated close-up/camera lunge breaks the locked plate during the action interval",
+        "the MP4 contains a nonzero AAC audio stream despite the silent-video request"
+      ]
+    },
+    "room_01_ear_twitch_microshot_v2": {
+      "chat_id": "c2bd951f-a92a-4e99-8876-d550f17d7962",
+      "request_id": "a89f4ad6-6b91-45aa-8159-662ecf51e3f1",
+      "source_path": "media/stop-motion/preproduction/review/room-01/etching-v1-end-frame.png",
+      "requested_action": "two-degree ear-tip twitch with a return to the source pose",
+      "status": "REJECTED",
+      "output_path": "media/stop-motion/preproduction/grok/room-01-ear-twitch-microshot-v2.mp4",
+      "output_sha256": "6677d42c8f9704f38511a3e6e050d84d4d50a5db760f6d7f1e9f9a0b1c01cc90",
+      "output_dimensions": "1152x768",
+      "output_duration_seconds": 6.041667,
+      "output_bytes": 1310986,
+      "contact_sheet_path": "media/stop-motion/preproduction/review/room-01/contact-sheet-ear-twitch-v2-4fps.png",
+      "contact_sheet_sha256": "2be208ee96c0a77e6641b382496506f99700c9b3eb8014308136067acde56046",
+      "rejection_reasons": [
+        "the ears change material and silhouette, becoming smooth pink upright ears",
+        "the ears do not return to the original pose",
+        "the MP4 contains a nonzero AAC audio stream despite the silent-video request"
+      ]
+    },
+    "room_01_ear_twitch_microshot_v3": {
+      "chat_id": "27216790-c23e-4faf-b468-1766c9589536",
+      "request_id": "b02e9cc5-ece9-4280-aaae-620805879955",
+      "requested_action": "two-state ear-tip replacement frame",
+      "status": "ABANDONED_BY_USER_DIRECTION_BEFORE_DOWNLOAD_OR_REVIEW",
+      "reason": "an isolated micro-twitch is not visually important enough to justify additional generation credit"
+    },
+    "room_01_major_awakening_from_midjourney_v1": {
+      "chat_id": "9d96106f-ddd7-46ef-9615-f43ea85bb1fc",
+      "request_id": "9558b091-28ba-4518-a9c6-cd9b9e01bae8",
+      "source_paths": [
+        "media/stop-motion/preproduction/midjourney/room-01-commission-start-v1.png",
+        "media/stop-motion/preproduction/midjourney/candidate-child-identity-lock-v1.png"
+      ],
+      "source_roles": [
+        "immutable first frame and cabinet scene",
+        "immutable actor identity and countable anatomy"
+      ],
+      "requested_action": "major cabinet illumination, four-wing opening, head lift, and three-eye reveal",
+      "status": "FAILED_NO_VIDEO",
+      "reason": "Grok chat finished after irrelevant research and tool retries without returning a video"
+    },
+    "room_01_major_awakening_two_source_retry_v1": {
+      "chat_id": "8f88c1fa-2919-4e26-8c87-04ab3ad7a01d",
+      "request_id": "55ffe043-2e76-4456-ab54-b3fab97401f3",
+      "source_paths": [
+        "media/stop-motion/preproduction/midjourney/room-01-commission-start-v1.png",
+        "media/stop-motion/preproduction/midjourney/candidate-child-identity-lock-v1.png"
+      ],
+      "requested_action": "major cabinet illumination, four-wing opening, head lift, and three-eye reveal",
+      "status": "FAILED_NO_VIDEO",
+      "reason": "the second two-source Grok chat completed without returning a video"
+    },
+    "room_01_major_awakening_single_source_raw_v1": {
+      "chat_id": "9b76572b-a2a6-40aa-bd0b-ab96214faea9",
+      "request_id": "f2b2e152-b920-4264-a116-964b98eb09b3",
+      "source_path": "media/stop-motion/preproduction/midjourney/room-01-commission-start-v1.png",
+      "requested_action": "major cabinet illumination, gold root circuitry, four-wing opening, head lift, and three-eye reveal",
+      "status": "REJECTED_RAW_RETAINED_FOR_AUTHORED_TRIM",
+      "output_path": "media/stop-motion/preproduction/grok/room-01-major-awakening-from-midjourney-v1.mp4",
+      "output_sha256": "6cb4e804305c886688498344b7e24d1c5e6c2b0ef383f410ee5cf7d641db0b71",
+      "output_dimensions": "672x448",
+      "output_duration_seconds": 6.041667,
+      "output_bytes": 1639334,
+      "contact_sheet_path": "media/stop-motion/preproduction/review/room-01/contact-sheet-major-awakening-v1-4fps.png",
+      "contact_sheet_sha256": "5ab4db7e30f0b531caa157516a6e5e6dde878bb9dfad493e2aace5e4210a1dac",
+      "rejection_reasons": [
+        "four visible gold eyes appear after approximately 4.5 seconds instead of the locked three",
+        "the MP4 contains a nonzero AAC audio stream despite the silent-video request",
+        "the 672x448 output is below the selected Midjourney source dimensions"
+      ],
+      "retained_strengths": [
+        "the first scene is derived directly from the accepted Midjourney room still",
+        "the etched 33 remains stable and readable",
+        "gold root circuitry visibly illuminates the cabinet",
+        "exactly four wings open before the eye-count drift begins"
+      ]
+    },
+    "room_01_major_awakening_authored_v1": {
+      "source_path": "media/stop-motion/preproduction/grok/room-01-major-awakening-from-midjourney-v1.mp4",
+      "assembly": "raw interval 0.0-4.25 seconds followed by a held 4.25-second pre-eye frame through 6.0 seconds; audio removed",
+      "status": "PREVISUAL_ACCEPTED",
+      "output_path": "media/stop-motion/preproduction/grok/room-01-major-awakening-authored-v1.mp4",
+      "output_sha256": "043c541301aeea2715c6fb0ff2cb36b57ba31e650e67baa0f960df3ece3cd345",
+      "output_dimensions": "672x448",
+      "output_duration_seconds": 6.0,
+      "output_bytes": 1364821,
+      "audio_streams": 0,
+      "contact_sheet_path": "media/stop-motion/preproduction/review/room-01/contact-sheet-major-awakening-authored-v1-4fps.png",
+      "contact_sheet_sha256": "228d9bde999181ccbf9e7d051f4eeed32e69c4fc73084253dd71ab1b824c3913",
+      "acceptance_scope": "previsual cabinet-root illumination and four-wing awakening only; the separate locked three-eye reveal is recorded under room_01_three_eye_reveal_authored_v1"
+    },
+    "room_01_three_eye_reveal_raw_v1": {
+      "chat_id": "86812da3-6946-4cf0-92b1-84c927e4cfef",
+      "request_id": "eeaad071-9b2f-4a72-9fef-f00401bd32cf",
+      "source_path": "media/stop-motion/preproduction/midjourney/candidate-child-identity-lock-v1.png",
+      "requested_action": "three existing gold eyes ignite in their locked triangle, exactly four wings lift in discrete poses, and one pearl-tipped tail traces a gold arc",
+      "status": "REJECTED_RAW_RETAINED_FOR_AUDIO_REMOVAL",
+      "output_path": "media/stop-motion/preproduction/grok/room-01-three-eye-reveal-from-midjourney-v1.mp4",
+      "output_sha256": "0dbf7aaaffec8576507202ccefd283993ca5ebede6d13ca44f155ac91606f3fd",
+      "output_dimensions": "672x448",
+      "output_duration_seconds": 6.041667,
+      "output_bytes": 928418,
+      "contact_sheet_path": "media/stop-motion/preproduction/review/room-01/contact-sheet-three-eye-reveal-v1-4fps.png",
+      "contact_sheet_sha256": "505c5766486ddd20a207a9bca1e8445c7510d961dbdd3baf48ac88c6cdaaee7a",
+      "rejection_reasons": [
+        "the MP4 contains a nonzero AAC audio stream despite the silent-video request"
+      ],
+      "retained_strengths": [
+        "exactly three gold eyes remain in a stable triangular arrangement",
+        "exactly two ears and four vellum wings remain countable",
+        "one tail filament retains one pearl terminal",
+        "the camera and cabinet composition remain visually stable"
+      ]
+    },
+    "room_01_three_eye_reveal_authored_v1": {
+      "source_path": "media/stop-motion/preproduction/grok/room-01-three-eye-reveal-from-midjourney-v1.mp4",
+      "assembly": "full primary H.264 picture stream preserved; AAC and attached-picture streams removed",
+      "status": "PREVISUAL_ACCEPTED",
+      "output_path": "media/stop-motion/preproduction/grok/room-01-three-eye-reveal-authored-v1.mp4",
+      "output_sha256": "744b3f5cb72c36788f6665e2bc07de81a8163486aa6a4cec71e8d64fbce8f853",
+      "output_dimensions": "672x448",
+      "output_duration_seconds": 6.041667,
+      "output_bytes": 746277,
+      "audio_streams": 0,
+      "contact_sheet_path": "media/stop-motion/preproduction/review/room-01/contact-sheet-three-eye-reveal-authored-v1-4fps.png",
+      "contact_sheet_sha256": "758d6d17b2e0251f3d18e35fcb15da7f629d6ddb60f00c97da48e76ce557980d",
+      "acceptance_scope": "previsual three-eye identity reveal; its pose discontinuity is resolved by the separately receipted authored collage bridge"
+    },
+    "room_01_full_review_assembly_v1": {
+      "source_paths": [
+        "media/stop-motion/preproduction/grok/room-01-etching-microshot-authored-v1.mp4",
+        "media/stop-motion/preproduction/grok/room-01-major-awakening-authored-v1.mp4",
+        "media/stop-motion/preproduction/grok/room-01-three-eye-reveal-authored-v1.mp4"
+      ],
+      "assembly": "three accepted standalone previsual beats concatenated with visible hard cuts and normalized to 1152x768; no audio",
+      "status": "SUPERSEDED_REVIEW_ONLY",
+      "output_path": "media/stop-motion/preproduction/grok/room-01-full-review-assembly-v1.mp4",
+      "output_sha256": "565e71e401cd5fd99f12ee3f38721397af9228b485f6989d9e44c0a4571e778b",
+      "output_dimensions": "1152x768",
+      "output_duration_seconds": 18.041667,
+      "output_bytes": 4628387,
+      "audio_streams": 0,
+      "contact_sheet_path": "media/stop-motion/preproduction/review/room-01/contact-sheet-full-review-assembly-v1-1fps.png",
+      "contact_sheet_sha256": "8e83ff27bf58f356e176d378550a41fd2dad84869cc0e1b5516f2803bdee7313",
+      "known_discontinuity": "the awakening endpoint is a frontal seated pose while the reveal opens on a standing three-quarter pose; the hard cut exposes this mismatch for bridge-shot design",
+      "superseded_by": "authored_collage.room_01_collage_film_authored_v2"
+    }
+  },
+  "authored_collage": {
+    "room_01_major_awakening_continuity_v1": {
+      "source_path": "media/stop-motion/preproduction/grok/room-01-major-awakening-authored-v1.mp4",
+      "assembly": "discard the first 1.5 seconds in which the etched 33 is absent, preserving the first frame where the same readable 33 and sleeping actor coexist",
+      "status": "PREVISUAL_ACCEPTED",
+      "output_path": "media/stop-motion/preproduction/authored/room-01-collage-bridge-v1/room-01-major-awakening-continuity-v1.mp4",
+      "output_sha256": "da78d858dbcb45a5e5fab880c3bedba99cf8ae79b726ed8cb99d34c0eed4eeb7",
+      "output_dimensions": "672x448",
+      "output_duration_seconds": 4.5,
+      "output_bytes": 789639,
+      "audio_streams": 0,
+      "first_frame_path": "media/stop-motion/preproduction/review/room-01/major-awakening-continuity-first-v1.png",
+      "first_frame_sha256": "b25f61ad80f14e27855752055018b9753f7c02acfc10d13c3037eb1332993117"
+    },
+    "room_01_collage_bridge_authored_v1": {
+      "generator_path": "scripts/media/build_collage_bridge.py",
+      "test_path": "tests/test_collage_bridge.py",
+      "source_paths": [
+        "media/stop-motion/preproduction/review/room-01/collage-bridge-old-endpoint-v1.png",
+        "media/stop-motion/preproduction/review/room-01/collage-bridge-new-endpoint-v1.png"
+      ],
+      "source_sha256": [
+        "417ab851f0f698af4f36ca30bf120fc08f4d341c45169616405f5bc8d927a943",
+        "f7dbb9d5ef922e78da0cfea8f1b0228db045f4ef53a9fc1a13c031479fa0ed68"
+      ],
+      "assembly": "thirty individually rendered 12fps frames replace a shared irregular 3x3 mesh from the seated endpoint to the standing endpoint; gold seams and slight fragment misregistration make the pose change an intentional torn-paper event",
+      "status": "PREVISUAL_ACCEPTED",
+      "frame_count": 30,
+      "authored_frame_rate": 12,
+      "encoded_frame_rate": 24,
+      "output_path": "media/stop-motion/preproduction/authored/room-01-collage-bridge-v1/room-01-collage-bridge-authored-v1.mp4",
+      "output_sha256": "8541986f3bad6c1259803e05bd777e2f034d73c2276a24152c751efb62fc2816",
+      "output_dimensions": "1152x768",
+      "output_duration_seconds": 2.5,
+      "output_bytes": 439753,
+      "audio_streams": 0,
+      "scaling_recipe": "scale=1152:768:force_original_aspect_ratio=increase,crop=1152:768",
+      "endpoint_provenance": {
+        "old": {
+          "parent_video_path": "media/stop-motion/preproduction/grok/room-01-major-awakening-authored-v1.mp4",
+          "parent_video_sha256": "043c541301aeea2715c6fb0ff2cb36b57ba31e650e67baa0f960df3ece3cd345",
+          "frame_index_zero_based": 143,
+          "extraction_recipe": "decode primary video stream and select frame n=143",
+          "endpoint_path": "media/stop-motion/preproduction/review/room-01/collage-bridge-old-endpoint-v1.png",
+          "endpoint_sha256": "417ab851f0f698af4f36ca30bf120fc08f4d341c45169616405f5bc8d927a943",
+          "native_rgb_md5": "30ba5b98c60c4fc48ca466ee5471a505",
+          "scaled_frame_path": "media/stop-motion/preproduction/authored/room-01-collage-bridge-v1/frames/frame-0000.png",
+          "scaled_rgb_md5": "efe58209b5d0a0f89a97025aa72eaf02"
+        },
+        "new": {
+          "parent_video_path": "media/stop-motion/preproduction/grok/room-01-three-eye-reveal-authored-v1.mp4",
+          "parent_video_sha256": "744b3f5cb72c36788f6665e2bc07de81a8163486aa6a4cec71e8d64fbce8f853",
+          "frame_index_zero_based": 0,
+          "extraction_recipe": "decode primary video stream and select frame n=0",
+          "endpoint_path": "media/stop-motion/preproduction/review/room-01/collage-bridge-new-endpoint-v1.png",
+          "endpoint_sha256": "f7dbb9d5ef922e78da0cfea8f1b0228db045f4ef53a9fc1a13c031479fa0ed68",
+          "native_rgb_md5": "a87f9d334fad9d7b075060294139a0dc",
+          "scaled_frame_path": "media/stop-motion/preproduction/authored/room-01-collage-bridge-v1/frames/frame-0029.png",
+          "scaled_rgb_md5": "ccb76e2435ea2857664747c0d049a71d"
+        }
+      },
+      "endpoint_raw_md5": {
+        "old_scaled_and_frame_0000": "efe58209b5d0a0f89a97025aa72eaf02",
+        "new_scaled_and_frame_0029": "ccb76e2435ea2857664747c0d049a71d"
+      },
+      "contact_sheet_path": "media/stop-motion/preproduction/review/room-01/contact-sheet-collage-bridge-authored-v1-4fps.png",
+      "contact_sheet_sha256": "0162e848be6abce2cf753eb4ca94151cb1b8693b45bf99c3c128c0bf13ecdb51"
+    },
+    "room_01_collage_film_authored_v2": {
+      "source_paths": [
+        "media/stop-motion/preproduction/grok/room-01-etching-microshot-authored-v1.mp4",
+        "media/stop-motion/preproduction/authored/room-01-collage-bridge-v1/room-01-major-awakening-continuity-v1.mp4",
+        "media/stop-motion/preproduction/authored/room-01-collage-bridge-v1/room-01-collage-bridge-authored-v1.mp4",
+        "media/stop-motion/preproduction/grok/room-01-three-eye-reveal-authored-v1.mp4"
+      ],
+      "assembly": "etching, continuity-trimmed awakening, authored torn-paper bridge, and three-eye reveal normalized to 1152x768 with no audio",
+      "status": "PREVISUAL_ACCEPTED",
+      "output_path": "media/stop-motion/preproduction/authored/room-01-collage-bridge-v1/room-01-collage-film-authored-v2.mp4",
+      "output_sha256": "0cf921c4f65e347b5015d4b5090b9ea681d603032cf60ccedf767c24993059da",
+      "output_dimensions": "1152x768",
+      "output_duration_seconds": 19.041667,
+      "output_bytes": 4548044,
+      "audio_streams": 0,
+      "contact_sheet_path": "media/stop-motion/preproduction/review/room-01/contact-sheet-collage-film-authored-v2-2fps.png",
+      "contact_sheet_sha256": "7c6f7566bcffeff0ba1d3bff1e5ea6bb9297162b2073e66a86f30a93ebbd6ac0"
+    }
+  },
+  "motion_acceptance_gates": [
+    "first frame preserves the selected Midjourney source",
+    "locked camera and unchanged cabinet architecture",
+    "seed 33 appears once, remains readable, and does not mutate",
+    "the four wings unfold in discrete held replacement-puppet steps that read clearly at room scale",
+    "three eyes open in the same triangular positions",
+    "no anatomical, texture, lighting, or object drift",
+    "no liquid morphing or continuous floating camera motion",
+    "final awake pose holds long enough to register as the next-room state",
+    "no captions, logo, speech, music, or generated audio"
+  ]
+}

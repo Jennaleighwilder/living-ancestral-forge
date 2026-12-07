@@ -190,6 +190,6 @@
 - [x] Exercise commission through HARMONY in a clean browser and verify every room receipt.
 - [x] Exercise SCAR, LOCKJAW, recovery, stale tab, replay, tamper, refresh, reconnect, reduced motion, and negative artifact paths.
 - [x] Prove production rejects an absent signing key and non-durable store.
-- [x] Run native tests, reproducible WASM build, parity tests, Python suite, web suite, typecheck, build, media checks, and Playwright. The full Python tree is 214/215 because the unavailable authored `previsual-manifest-v1.json` remains honestly uncreated; all computational and Murder gates pass.
+- [x] Run native tests, reproducible WASM build, parity tests, Python suite, web suite, typecheck, build, media checks, and Playwright. The authored previsual packet was recovered byte-for-byte from the earlier Full Murder worktree, its one dataless iCloud frame was materialized rather than recreated, the collage-provenance test passed 7/7, and the full Python tree now passes 221/221.
 - [ ] Deploy a preview, verify browser -> authority -> Forge -> artifact end-to-end, and record exact deployment and artifact hashes.
 - [ ] Request code review, address findings, rerun the complete release gate, and commit the final receipt.
