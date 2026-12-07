@@ -20,6 +20,7 @@ describe("murderErrorResponse", () => {
     expect(errorLog).toHaveBeenCalledWith("Murder API request failed", {
       name: "HelixError",
       code: "COLD_CUSTODY_FAILED",
+      reason: "provider detail that must stay server-side",
     });
   });
 });

@@ -78,7 +78,7 @@ export function murderErrorResponse(error: unknown): Response {
   }
   console.error("Murder API request failed", {
     name: error instanceof Error ? error.name : "UnknownError",
-    ...(error instanceof HelixError ? { code: error.code } : {}),
+    ...(error instanceof HelixError ? { code: error.code, reason: error.message } : {}),
   });
   return Response.json({ error: "Murder authority unavailable" }, { status: 503 });
 }
