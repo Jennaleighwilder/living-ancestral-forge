@@ -711,7 +711,7 @@ export function MurderCabinet({
     );
   } else {
     active = (
-      <div className="murder-artifact-heart" aria-label="Sealed Murder artifact heart">
+      <div className="murder-artifact-heart" role="region" aria-label="Sealed Murder artifact heart">
         <span aria-hidden="true">✤</span>
         <strong role="status">{conductorReceipt?.verdict ?? "SEALED"}</strong>
         <small>The signed Conductor receipt is ready for final artifact assembly.</small>

@@ -249,7 +249,8 @@ describe("signed Russian-doll Murder cabinet", () => {
     const artifactButton = screen.getByRole("button", { name: "Assemble the final .wren-gift" });
     expect(artifactButton).toBeEnabled();
     fireEvent.click(artifactButton);
-    const download = await screen.findByRole("link", { name: "Download full-murder-fixture.wren-gift" });
+    const artifactHeart = await screen.findByRole("region", { name: "Sealed Murder artifact heart" });
+    const download = within(artifactHeart).getByRole("link", { name: "Download full-murder-fixture.wren-gift" });
     expect(download).toHaveAttribute("href", "blob:sealed-wren-gift");
     expect(download).toHaveAttribute("download", "full-murder-fixture.wren-gift");
     expect(screen.getByText(`dual-custody:${"c".repeat(64)}`)).toBeVisible();
@@ -390,7 +391,8 @@ describe("signed Russian-doll Murder cabinet", () => {
     fireEvent.click(screen.getByRole("button", { name: "Conduct the sealed chain" }));
     expect(await screen.findByText("HARMONY")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Assemble the final .wren-gift" }));
-    expect(await screen.findByRole("link", { name: "Download full-murder-fixture.wren-gift" })).toBeVisible();
+    const artifactHeart = await screen.findByRole("region", { name: "Sealed Murder artifact heart" });
+    expect(within(artifactHeart).getByRole("link", { name: "Download full-murder-fixture.wren-gift" })).toBeVisible();
     expect(cabinetTransport.attempt).toHaveBeenCalledTimes(6);
     expect(cabinetTransport.conduct).toHaveBeenCalledTimes(1);
     expect(cabinetTransport.artifact).toHaveBeenCalledTimes(1);

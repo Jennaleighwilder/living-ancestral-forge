@@ -125,7 +125,8 @@ test("the protected deployment completes Full Murder and attempts the dual-custo
     throw new Error(`final dual-custody artifact was withheld with HTTP ${artifactStatus}: ${JSON.stringify(artifactFailure)}`);
   }
 
-  const finalLink = page.getByRole("link", { name: /^Download .*\.wren-gift$/u });
+  const artifactHeart = page.getByRole("region", { name: "Sealed Murder artifact heart" });
+  const finalLink = artifactHeart.getByRole("link", { name: /^Download [A-Za-z0-9._-]+\.wren-gift$/u });
   await expect(finalLink).toBeVisible();
   const finalDownloadPromise = page.waitForEvent("download");
   await finalLink.click();
