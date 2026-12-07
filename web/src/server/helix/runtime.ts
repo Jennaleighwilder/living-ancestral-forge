@@ -66,6 +66,7 @@ function requiredOneOf(env: NodeJS.ProcessEnv, names: readonly string[]): string
 }
 
 function parseConfiguration(env: NodeJS.ProcessEnv): HelixRuntimeConfig {
+  const hasVercelRequestContextOidc = env.VERCEL === "1";
   if (env.HELIX_CUSTODY_REQUIRED !== "1") {
     throw new HelixError(
       "CONFIGURATION_MISSING",
@@ -78,7 +79,9 @@ function parseConfiguration(env: NodeJS.ProcessEnv): HelixRuntimeConfig {
     throw new HelixError("CONFIGURATION_MISSING", "DATABASE_URL must use PostgreSQL");
   }
   const blobStoreId = required(env, "BLOB_STORE_ID");
-  if (!env.VERCEL_OIDC_TOKEN?.trim() && !env.BLOB_READ_WRITE_TOKEN?.trim()) {
+  if (!hasVercelRequestContextOidc
+    && !env.VERCEL_OIDC_TOKEN?.trim()
+    && !env.BLOB_READ_WRITE_TOKEN?.trim()) {
     throw new HelixError(
       "CONFIGURATION_MISSING",
       "Blob authentication requires VERCEL_OIDC_TOKEN or BLOB_READ_WRITE_TOKEN",
@@ -107,7 +110,7 @@ function parseConfiguration(env: NodeJS.ProcessEnv): HelixRuntimeConfig {
         roleArn: required(env, "AWS_ROLE_ARN"),
         clientConfig: { region },
       });
-  if (!accessKeyId && !env.VERCEL_OIDC_TOKEN?.trim()) {
+  if (!accessKeyId && !hasVercelRequestContextOidc && !env.VERCEL_OIDC_TOKEN?.trim()) {
     throw new HelixError(
       "CONFIGURATION_MISSING",
       "VERCEL_OIDC_TOKEN is required for managed Amazon S3 custody",

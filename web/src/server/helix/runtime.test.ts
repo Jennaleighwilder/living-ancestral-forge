@@ -68,6 +68,24 @@ describe("production Helix runtime", () => {
     await expect(initializeHelixVaultFromEnvironment(env, durableFactories())).rejects.toThrow(/Blob authentication/u);
   });
 
+  it("accepts request-context OIDC inside a Vercel Function without an environment token", async () => {
+    const env: NodeJS.ProcessEnv = { ...COMPLETE_ENV, VERCEL: "1" };
+    delete env.VERCEL_OIDC_TOKEN;
+    delete env.HELIX_COLD_S3_BUCKET;
+    delete env.HELIX_COLD_S3_REGION;
+    delete env.HELIX_COLD_S3_ACCESS_KEY_ID;
+    delete env.HELIX_COLD_S3_SECRET_ACCESS_KEY;
+    env.S3_BUCKET_NAME = "managed-helix-cold";
+    env.AWS_REGION = "us-east-2";
+    env.AWS_ROLE_ARN = "arn:aws:iam::123456789012:role/vercel-marketplace-s3";
+    const factories = durableFactories();
+
+    await initializeHelixVaultFromEnvironment(env, factories);
+
+    expect(factories.createHot).toHaveBeenCalledOnce();
+    expect(factories.createCold).toHaveBeenCalledOnce();
+  });
+
   it("rejects an unbounded or malformed maximum artifact size", async () => {
     await expect(initializeHelixVaultFromEnvironment({
       ...COMPLETE_ENV,
